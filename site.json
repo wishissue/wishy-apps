@@ -17,7 +17,13 @@
       "tagline": "Frame-by-frame 2D animation for Android. No ads.",
       "about": "Draw, animate, add sound and export. No ads, no paywalls, no subscriptions and no tracking. Your projects stay on your device."
     },
-    "wishtube": { "name": "WishTube" },
+    "wishtube": {
+      "name": "WishTube",
+      "tagline": "One app for open video. No account, no tracking, no cloud."
+    },
+    "WishyBrowser": {
+      "about": "Built for the couch: drive it with your remote, keep your browsing to yourself. Free, open source and only a few MB."
+    },
     "wishwa": { "tagline": "A design editor that runs in your browser, with templates, text effects, image tools and layers." },
     "telewish": { "tagline": "Peer-to-peer chat with end-to-end encryption, right in your browser." },
     "WishiFiles": {

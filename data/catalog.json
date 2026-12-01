@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-30T15:13:11.195Z",
+  "generated": "2026-12-01T10:05:06.000Z",
   "schema": 2,
-  "site": "2.4",
+  "site": "2.5",
   "apps": [
     {
       "slug": "wishyclip",
@@ -71,11 +71,11 @@
     {
       "slug": "wishtube",
       "name": "WishTube",
-      "tagline": "Android media client.",
+      "tagline": "One app for open video. No account, no tracking, no cloud.",
       "about": "Android media client. It pulls PeerTube, Odysee, Internet Archive, media.ccc.de and Wikimedia Commons into one interface. Search everything at once, watch it, save it. Your profile, history, playlists and notes never leave your phone.",
       "platform": "Android",
       "beta": false,
-      "iconUrl": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/icon.png",
+      "iconUrl": "https://raw.githubusercontent.com/wishissue/wishtube/master/wishtube.svg",
       "shots": [
         {
           "url": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/home.png",
@@ -153,10 +153,10 @@
       "slug": "wishybrowser",
       "name": "WishyBrowser",
       "tagline": "A minimal, privacy-first web browser for Android TV and Fire TV.",
-      "about": "",
+      "about": "Built for the couch: drive it with your remote, keep your browsing to yourself. Free, open source and only a few MB.",
       "platform": "Android TV",
       "beta": false,
-      "iconUrl": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/icon.png",
+      "iconUrl": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/icon.svg",
       "shots": [
         {
           "url": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/home.png",
@@ -241,7 +241,7 @@
       "about": "Free, browser-based design editor with templates, text effects, image tools and layers. No account, no backend, no build step. Plain HTML, CSS and JS.",
       "platform": "Web",
       "beta": false,
-      "iconUrl": "https://raw.githubusercontent.com/wishissue/wishwa/main/icon.jpg",
+      "iconUrl": "https://raw.githubusercontent.com/wishissue/wishwa/main/wishwa.svg",
       "shots": [
         {
           "url": "https://raw.githubusercontent.com/wishissue/wishwa/main/screenshots/main-ui.webp",
@@ -281,7 +281,7 @@
       "about": "Telewish is a free, open-source peer-to-peer chat app with end-to-end AES-256 encryption. No servers, no accounts just direct WebRTC messaging.",
       "platform": "Android",
       "beta": false,
-      "iconUrl": "https://raw.githubusercontent.com/wishissue/telewish/main/icon.png",
+      "iconUrl": "https://raw.githubusercontent.com/wishissue/telewish/main/telewish.svg",
       "shots": [
         {
           "url": "https://raw.githubusercontent.com/wishissue/telewish/main/main.png",
@@ -338,7 +338,7 @@
       "about": "Browse storage, send files to and from any phone over your home Wi-Fi, and inspect APKs before you install them. No ads, no accounts, no cloud, and the whole app is under 200 KB.",
       "platform": "Android",
       "beta": false,
-      "iconUrl": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/icon.png",
+      "iconUrl": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/wishifiles1.svg",
       "shots": [
         {
           "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/tv-home.png",

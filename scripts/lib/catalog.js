@@ -51,7 +51,16 @@ function parseReadme(md) {
   return out;
 }
 
-function pickIcon(files) {
+// Root, or one of the usual folders for artwork. Deeper folders hold README art and Android resources.
+function inIconFolder(path) {
+  const dir = path.split('/').slice(0, -1).join('/');
+  return dir === '' || /^(images|assets|icons?|branding|art)$/i.test(dir);
+}
+
+function pickIcon(files, repoName) {
+  // An icon file named after the app (wishtube.svg, telewish.svg, wishifiles1.svg) counts too,
+  // because many repos keep it as "<repo>.svg" in the root or in images/.
+  const appKey = norm(repoName || '');
   let best = null;
   let bestScore = 0;
   for (const path of files) {
@@ -59,9 +68,13 @@ function pickIcon(files) {
     const stem = path.split('/').pop().toLowerCase().replace(/\.[^.]+$/, '');
     if (/foreground|background|monochrome|round|banner|splash|notification|screenshot|preview|feature|cover/.test(stem)) continue;
     if (/node_modules|\/androidtest\/|\/test\//i.test(path)) continue;
+    // README artwork (hero, buttons, section icons) is never the app icon.
+    if (/(^|\/)(readme|assets\/icons)\//i.test(path)) continue;
+    if (/^(hero|btn|tile|nav|section|divider|footer|stats)[-_]/.test(stem)) continue;
 
     let score;
     if (/^(app[-_]?icon|icon|logo|ic_logo|ic_launcher|favicon)$/.test(stem)) score = 100;
+    else if (appKey && inIconFolder(path) && new RegExp('^' + appKey + '\\d*$').test(norm(stem))) score = 98;
     else if (/icon|logo/.test(stem)) score = 40;
     else continue;
 
@@ -71,7 +84,8 @@ function pickIcon(files) {
     if (/xxxhdpi/.test(path)) score += 6;
     else if (/xxhdpi/.test(path)) score += 4;
     else if (/xhdpi/.test(path)) score += 2;
-    if (/\.svg$/i.test(path)) score -= 8;
+    // SVG is sharp at every size, so it wins over a raster icon of the same kind.
+    if (/\.svg$/i.test(path)) score += 5;
 
     if (score > bestScore) { best = path; bestScore = score; }
   }
@@ -206,7 +220,7 @@ function buildApp(entry, repo, releases, tree, readmeText) {
     else if (homepage) platform = 'Web';
   }
 
-  const iconPath = entry.icon ? null : pickIcon(files);
+  const iconPath = entry.icon ? null : pickIcon(files, repo.name);
   const iconUrl = entry.icon
     ? (/^https?:\/\//i.test(entry.icon) ? entry.icon : rawUrl(repo, entry.icon.replace(/^\.?\//, '')))
     : (iconPath ? rawUrl(repo, iconPath) : '');
@@ -248,4 +262,4 @@ function buildApp(entry, repo, releases, tree, readmeText) {
 }
 
 
-module.exports = { buildApp, capitalize, norm, RAW };
+module.exports = { buildApp, capitalize, norm, pickIcon, pickShots, parseReadme, RAW };

@@ -33,7 +33,7 @@ const { loadConfig, readJSON, writeIfChanged } = require('./lib/config.js');
 const { buildFeed } = require('./lib/feed.js');
 const posts = require('./lib/posts.js');
 
-const VERSION = '2.4';
+const VERSION = '2.5';
 const SCHEMA = 2;
 const MARKER = '.github/workflows/wishy-publish.yml';
 const API = process.env.GITHUB_API || 'https://api.github.com';

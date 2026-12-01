@@ -42,7 +42,7 @@ Publish a **GitHub Release** (a tag alone does not count; drafts are ignored). A
 The build finds these by itself:
 
 - **Name and tagline:** the repo description and the README's first heading. Override anything in `site.json` under `overrides`.
-- **Icon:** a file named `icon.png`, `logo.png` or `app-icon.png` (or an Android launcher icon).
+- **Icon:** a file named `icon`, `logo` or `app-icon` (SVG, PNG, JPG or WebP), or one named after the repo, such as `myapp.svg`, in the repo root or in `images/`. SVG is preferred over a raster file because it stays sharp at every size. An Android launcher icon works as a last resort.
 - **Screenshots:** images in a `screenshots/` or `images/` folder, or images in the README.
 - **Downloads:** release files (`.apk`, `.exe`, `.dmg`, `.AppImage`, `.zip` and so on). Names containing `arm64` are chosen first for Android.
 
@@ -68,7 +68,7 @@ Delete its `wishy-publish.yml` (gone within 30 minutes), or add its name to `"hi
 
 | Part | Version |
 | --- | --- |
-| Site and build | 2.4 |
+| Site and build | 2.5 |
 | `wishy-publish.yml` (app repos) | 1.0 |
 | `data/catalog.json` schema | 2 |
 | This guide | 1.0 |
