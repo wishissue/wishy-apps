@@ -1,0 +1,39 @@
+# wishy-publish v1.0
+# Put this file, unchanged, at .github/workflows/wishy-publish.yml in any app repo.
+# Having this file is what lists the app on the Wishy site. When you publish a release,
+# it tells the site to refresh within a minute or two (the site also checks every 30 minutes
+# on its own, so a missing secret only makes updates slower, never breaks anything).
+# Needs one repository secret named WISHY_TOKEN. See docs/ADD-AN-APP.md in wishy-apps.
+name: Wishy publish
+
+on:
+  release:
+    types: [published, edited, deleted]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Let release files finish uploading
+        if: github.event_name == 'release'
+        run: sleep 60
+
+      - name: Tell the Wishy site to refresh
+        env:
+          WISHY_TOKEN: ${{ secrets.WISHY_TOKEN }}
+        run: |
+          if [ -z "$WISHY_TOKEN" ]; then
+            echo "::warning::The WISHY_TOKEN secret is not set. The site will still pick this app up within about 30 minutes."
+            exit 0
+          fi
+          curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer $WISHY_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/wishissue/wishy-apps/actions/workflows/update-site.yml/dispatches \
+            -d '{"ref":"main"}'
+          echo "Site refresh requested."

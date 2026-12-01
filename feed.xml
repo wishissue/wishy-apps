@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Wishissue updates</title>
+  <subtitle>News and new releases from free, open source Wishissue apps.</subtitle>
+  <link href="https://wishissue.github.io/wishy-apps/"/>
+  <link rel="self" type="application/atom+xml" href="https://wishissue.github.io/wishy-apps/feed.xml"/>
+  <id>https://wishissue.github.io/wishy-apps/</id>
+  <updated>2026-11-30T04:32:48.000Z</updated>
+  <author><name>Wishissue</name></author>
+  <entry>
+    <title>WishyClip 1.2.17</title>
+    <link href="https://github.com/wishissue/WishyClip/releases/tag/v1.2.17"/>
+    <id>https://github.com/wishissue/WishyClip/releases/tag/v1.2.17</id>
+    <published>2026-11-30T04:32:48.000Z</published>
+    <updated>2026-11-30T04:32:48.000Z</updated>
+    <category term="release"/>
+    <content type="text">Users can now cut copy and paste using lasso tools</content>
+  </entry>
+  <entry>
+    <title>WishyClip 1.2.8</title>
+    <link href="https://github.com/wishissue/WishyClip/releases/tag/v1.2.8"/>
+    <id>https://github.com/wishissue/WishyClip/releases/tag/v1.2.8</id>
+    <published>2026-11-29T05:43:16.000Z</published>
+    <updated>2026-11-29T05:43:16.000Z</updated>
+    <category term="release"/>
+    <content type="text">Release notes
+
+Fill tool: No more pale halo around outlines; fills now blend cleanly under soft edges.
+Floating panels: Drag the tool rail, tool info, brush menu and layers panel by touch, with no long-press needed.
+Docking: Panels snap to screen edges and re-flow into a vertical strip, horizontal strip, or compact corner form.
+Tool info panel: Appears only when useful and hides while you draw.
+Color picker: Five styles (Wheel, Classic, Harmony, Value, Swatch).
+Opacity: New opacity slider with a transparency checkerboard preview.
+Canvas: Crisp, hard pixels when zoomed in past 2x.
+Settings: New &quot;Support WishyClip&quot; section with a donation link.
+and these was a bug in the previous version that made some things very hard to use</content>
+  </entry>
+  <entry>
+    <title>WishyClip 1.2.7</title>
+    <link href="https://github.com/wishissue/WishyClip/releases/tag/v1.2.7"/>
+    <id>https://github.com/wishissue/WishyClip/releases/tag/v1.2.7</id>
+    <published>2026-11-29T04:59:32.000Z</published>
+    <updated>2026-11-29T04:59:32.000Z</updated>
+    <category term="release"/>
+    <content type="text">**Release notes**
+
+- **Fill tool:** No more pale halo around outlines; fills now blend cleanly under soft edges.
+- **Floating panels:** Drag the tool rail, tool info, brush menu and layers panel by touch, with no long-press needed.
+- **Docking:** Panels snap to screen edges and re-flow into a vertical strip, horizontal strip, or compact corner form.
+- **Tool info panel:** Appears only when useful and hides while you draw.
+- **Color picker:** Five styles (Wheel, Classic, Harmony, Value, Swatch).
+- **Opacity:** New opacity slider with a transparency checkerboard preview.
+- **Canvas:** Crisp, hard pixels when zoomed in past 2x.
+- **Settings:** New &quot;Support WishyClip&quot; section with a donation link.</content>
+  </entry>
+  <entry>
+    <title>WishyClip 1.2.6</title>
+    <link href="https://github.com/wishissue/WishyClip/releases/tag/v1.2.6"/>
+    <id>https://github.com/wishissue/WishyClip/releases/tag/v1.2.6</id>
+    <published>2026-11-28T12:18:11.000Z</published>
+    <updated>2026-11-28T12:18:11.000Z</updated>
+    <category term="release"/>
+    <content type="text">- Fixed the update checker, so new versions are found again
+- One universal app now works on every phone
+- Update notes now show properly</content>
+  </entry>
+  <entry>
+    <title>WishyClip 1.2.5</title>
+    <link href="https://github.com/wishissue/WishyClip/releases/tag/v1.2.5"/>
+    <id>https://github.com/wishissue/WishyClip/releases/tag/v1.2.5</id>
+    <published>2026-11-28T11:44:33.000Z</published>
+    <updated>2026-11-28T11:44:33.000Z</updated>
+    <category term="release"/>
+    <content type="text">**Full Changelog**: https://github.com/wishissue/WishyClip/compare/v1.2.2...v1.2.5</content>
+  </entry>
+  <entry>
+    <title>WishyClip 1.2.4</title>
+    <link href="https://github.com/wishissue/WishyClip/releases/tag/v1.2.4"/>
+    <id>https://github.com/wishissue/WishyClip/releases/tag/v1.2.4</id>
+    <published>2026-11-28T11:42:06.000Z</published>
+    <updated>2026-11-28T11:42:06.000Z</updated>
+    <category term="release"/>
+    <content type="text">**Full Changelog**: https://github.com/wishissue/WishyClip/compare/v1.2.2...v1.2.4</content>
+  </entry>
+  <entry>
+    <title>WishyClip 1.2.3</title>
+    <link href="https://github.com/wishissue/WishyClip/releases/tag/v1.2.3"/>
+    <id>https://github.com/wishissue/WishyClip/releases/tag/v1.2.3</id>
+    <published>2026-11-28T11:41:03.000Z</published>
+    <updated>2026-11-28T11:41:03.000Z</updated>
+    <category term="release"/>
+    <content type="text">**Full Changelog**: https://github.com/wishissue/WishyClip/compare/v1.2.2...v1.2.3</content>
+  </entry>
+  <entry>
+    <title>WishyClip 1.2.2</title>
+    <link href="https://github.com/wishissue/WishyClip/releases/tag/v1.2.2"/>
+    <id>https://github.com/wishissue/WishyClip/releases/tag/v1.2.2</id>
+    <published>2026-11-28T06:01:36.000Z</published>
+    <updated>2026-11-28T06:01:36.000Z</updated>
+    <category term="release"/>
+    <content type="text">**Full Changelog**: https://github.com/wishissue/WishyClip/compare/v1...v1.2.2</content>
+  </entry>
+  <entry>
+    <title>WishyClip Release 1</title>
+    <link href="https://github.com/wishissue/WishyClip/releases/tag/v1"/>
+    <id>https://github.com/wishissue/WishyClip/releases/tag/v1</id>
+    <published>2026-11-28T05:50:59.000Z</published>
+    <updated>2026-11-28T05:50:59.000Z</updated>
+    <category term="release"/>
+    <content type="text">**Full Changelog**: https://github.com/wishissue/WishyClip/compare/beta1.1.0...v1</content>
+  </entry>
+  <entry>
+    <title>WishyClip 1.1.0</title>
+    <link href="https://github.com/wishissue/WishyClip/releases/tag/beta1.1.0"/>
+    <id>https://github.com/wishissue/WishyClip/releases/tag/beta1.1.0</id>
+    <published>2026-11-01T06:25:53.000Z</published>
+    <updated>2026-11-01T06:25:53.000Z</updated>
+    <category term="release"/>
+    <content type="text">delivers a complete UI redesign adhering to WishIssue guidelines featuring new Wishy light and dark themes, Plus Jakarta Sans typography, and clean flat panels. It introduces sixteen original built-in starter brushes with pressure-to-flow response, a sparse layer architecture to prevent memory overhead, an absolute scheduling playback clock for smooth un-drifted animation up to 60 FPS, and extensive accessibility and string localization improvements.</content>
+  </entry>
+  <entry>
+    <title>WishyBrowser YouTube Ad Blocking &amp; Privacy Upgrade</title>
+    <link href="https://github.com/wishissue/WishyBrowser/releases/tag/4.3.1"/>
+    <id>https://github.com/wishissue/WishyBrowser/releases/tag/4.3.1</id>
+    <published>2026-10-30T05:45:15.000Z</published>
+    <updated>2026-10-30T05:45:15.000Z</updated>
+    <category term="release"/>
+    <content type="text">Wishy Browser v4.3.1 introduces a rebuilt, multi-stage YouTube ad blocking engine that filters pre-roll, mid-roll, feed, search, and banner ads directly from incoming network data before the player processes it, alongside automated handling for anti-adblock pop-ups. This release also adds a per-site Shields toggle to unblock individual pages that break, WebRTC leak protection, extended GPU and audio fingerprint noise, link-ping stripping, and an automated adblock test suite, all packaged in a single universal release APK signed under application ID wishissue.wishybrowser.</content>
+  </entry>
+  <entry>
+    <title>Wishi Files better ui and ux</title>
+    <link href="https://github.com/wishissue/wishifiles/releases/tag/v1.4%2C0"/>
+    <id>https://github.com/wishissue/wishifiles/releases/tag/v1.4%2C0</id>
+    <published>2026-10-30T05:40:41.000Z</published>
+    <updated>2026-10-30T05:40:41.000Z</updated>
+    <category term="release"/>
+    <content type="text">now app can ask for all files access and ui ux is better improved to go with wishy design flow</content>
+  </entry>
+  <entry>
+    <title>Wishy Browser v4.2.1</title>
+    <link href="https://github.com/wishissue/WishyBrowser/releases/tag/v4.2.1"/>
+    <id>https://github.com/wishissue/WishyBrowser/releases/tag/v4.2.1</id>
+    <published>2026-10-30T03:09:44.000Z</published>
+    <updated>2026-10-30T03:09:44.000Z</updated>
+    <category term="release"/>
+    <content type="text"># Wishy Browser v4.2.1
+
+A major update focused on performance, usability, privacy, and design. This release introduces a built-in download manager, full-screen browsing, flexible toolbar positioning, and a refreshed Wishy Blue design for Android TV.
+
+---
+
+### Built-in Download Manager
+
+A new download system powered by OkHttp 4.12.0.
+
+- **Background Downloads:** Download files while using other apps with background and foreground services (`dataSync`).
+- **Full Download Control:** Pause, resume, cancel, and retry downloads.
+- **Connection Recovery:** Resume supported downloads after connection drops.
+- **Progress Notifications:** Track downloads without opening the browser.
+- **Privacy First:** Cookies are read live per request and never saved to disk.
+- **Secure Redirects:** Redirects are sanitized and HTTPS-to-HTTP downgrades are blocked.
+- **Session Cleanup:** Download history is cleared along with session data.
+- **User Consent:** Added an &quot;Ask before downloading&quot; setting.
+
+---
+
+### Full-Screen Mode
+
+A cleaner browsing experience with more screen space.
+
+- Hide the toolbar and system bars completely.
+- Enable full-screen mode from Settings &gt; Layout.
+- Reveal the floating toolbar by:
+  - Dragging inward from the screen edge.
+  - Pushing the D-pad pointer against the screen edge.
+  - Pressing `SEARCH`.
+  - Holding `MENU`.
+
+---
+
+### Flexible Toolbar Positions
+
+Choose where the browser toolbar appears.
+
+- **Four Layout Options:** Top, Bottom, Left, and Right.
+- **Side Rails:**</content>
+  </entry>
+  <entry>
+    <title>WishyBrowser native+</title>
+    <link href="https://github.com/wishissue/WishyBrowser/releases/tag/native%2B"/>
+    <id>https://github.com/wishissue/WishyBrowser/releases/tag/native%2B</id>
+    <published>2026-10-29T08:01:18.000Z</published>
+    <updated>2026-10-29T08:01:18.000Z</updated>
+    <category term="release"/>
+    <content type="text"># Wishy Browser v4.2.0
+
+A major update focused on downloads, immersive browsing, and a refreshed Wishy Blue interface.
+
+### What&#39;s New
+
+- **Built-in Download Manager** — Added an OkHttp-powered download manager with pause, resume, cancel, retry, progress notifications, and foreground service support.
+- **Download Privacy** — Added download confirmation, live cookie handling, safer redirect policies, and support for Global Privacy Control (GPC) and Do Not Track (DNT).
+- **Full-Screen Mode** — Browse without toolbars or system bars, with a floating toolbar that appears when needed without reloading or resizing the webpage.
+- **Flexible Toolbar Positioning** — Move the toolbar to the top, bottom, left, or right. Side layouts use compact vertical icon rails.
+- **Wishy Blue UI Refresh** — Updated the color system with the new Wishy Blue branding, Plus Jakarta Sans typography, and Bagel Fat One headings.
+- **Redesigned Home Screen** — Added a cleaner clock, 12/24-hour time format support, and quick-access shortcuts.
+- **Cleaner Interface** — Removed in-app logo graphics for a more minimal browsing experience.
+
+### Changed
+
+- **Package ID** — Updated to `wishissue.wishybrowser`.
+- **Architecture-Specific Builds** — Available as separate APKs for `arm64-v8a`, `armeabi-v7a`, and `x86_64`.
+
+### Important
+
+- Full-screen mode and toolbar positioning can be configured under **Settings → Layout**.
+- Downloaded files are cleared when using the relevant browsing-data cleanup options, includi</content>
+  </entry>
+  <entry>
+    <title>Wishi Files v1</title>
+    <link href="https://github.com/wishissue/wishifiles/releases/tag/v1"/>
+    <id>https://github.com/wishissue/wishifiles/releases/tag/v1</id>
+    <published>2026-10-28T06:06:26.000Z</published>
+    <updated>2026-10-28T06:06:26.000Z</updated>
+    <category term="release"/>
+    <content type="text">version one simple neat and easy to use</content>
+  </entry>
+  <entry>
+    <title>WishyBrowser native</title>
+    <link href="https://github.com/wishissue/WishyBrowser/releases/tag/native"/>
+    <id>https://github.com/wishissue/WishyBrowser/releases/tag/native</id>
+    <published>2026-10-27T04:51:34.000Z</published>
+    <updated>2026-10-27T04:51:34.000Z</updated>
+    <category term="release"/>
+    <content type="text"># Wishy Browser 4.0 — Major Update
+
+Wishy Browser 4.0 is here with a lighter browser engine, improved privacy controls, and more customization.
+
+### What&#39;s New
+
+- ⚡ **Lighter Engine** — Switched from GeckoView to Android System WebView.
+-  **Privacy Controls** — Configure cookies, location, pop-ups, mixed content, and more.
+-  **45 Themes** — Keep customizing your browser your way.
+-  **Custom Cursors** — Add cursor packs using an index file, local file, or URL.
+-  **Ad &amp; Tracker Blocking** — Domain blocking and ad-frame hiding.
+-  **Update Checker** — Check GitHub Releases for new versions.
+-  **TV-Friendly Navigation** — Remote controls and spatial navigation remain supported.
+-  **Session Cleanup** — Browser data cleanup options.
+
+### Important
+
+Wishy Browser now uses Android System WebView instead of bundling GeckoView. This reduces bundled components, but extensions like uBlock Origin are no longer included, and some ads may still appear.</content>
+  </entry>
+  <entry>
+    <title>Telewish v1</title>
+    <link href="https://github.com/wishissue/telewish/releases/tag/v1"/>
+    <id>https://github.com/wishissue/telewish/releases/tag/v1</id>
+    <published>2026-10-03T08:18:03.000Z</published>
+    <updated>2026-10-03T08:18:03.000Z</updated>
+    <category term="release"/>
+    <content type="text">this is just a webwrapper of the og file still can be used like a app</content>
+  </entry>
+  <entry>
+    <title>WishTube v1</title>
+    <link href="https://github.com/wishissue/wishtube/releases/tag/v1"/>
+    <id>https://github.com/wishissue/wishtube/releases/tag/v1</id>
+    <published>2026-10-02T09:35:18.000Z</published>
+    <updated>2026-10-02T09:35:18.000Z</updated>
+    <category term="release"/>
+    <content type="text">## WishTube v0.1.0
+
+The first public release of WishTube, a local-first Android client for open video. It searches PeerTube, Odysee, Internet Archive, media.ccc.de and Wikimedia Commons in one place. No account, no tracking, no cloud.
+
+&gt; **Heads up:** this is an early release. WishTube may not detect whether a video is available, and some videos may not play.
+
+### What&#39;s in it
+- Search across all sources at once
+- License and reuse badges on videos
+- Playback with HLS and DASH, subtitles, Picture-in-Picture and background play
+- Local library: Watch Later, Saved, Liked, notes and playlists
+- Add, remove and reorder sources, including your own PeerTube instances
+
+### Known issues
+- Availability may be wrong. A video can show as available when it isn&#39;t, or the reverse.
+- Some videos may not play, for example if the source removed them, the instance is offline, or the format isn&#39;t supported.
+- If a source is slow or down, its results may be missing.
+
+### Install
+Download the APK below and open it on your Android device (Android 8.0 or newer). You may need to allow installs from your browser or file manager.
+
+Found a problem? [Open an issue](https://github.com/wishissue/wishtube/issues) with the source and the video link.</content>
+  </entry>
+  <entry>
+    <title>WishyBrowser v3</title>
+    <link href="https://github.com/wishissue/WishyBrowser/releases/tag/v3"/>
+    <id>https://github.com/wishissue/WishyBrowser/releases/tag/v3</id>
+    <published>2026-09-23T05:12:38.000Z</published>
+    <updated>2026-09-23T05:12:38.000Z</updated>
+    <category term="release"/>
+    <content type="text">## [v3.0.0] 
+
+### Added
+- **uBlock Origin + HTTPS-Only + DoH** — closes tracking/security gaps beyond built-in protection
+- **Anti-fingerprinting + strict cookie rejection** — blocks cross-session identification
+- **Spatial Navigation Engine** — D-pad now works on regular (non-TV) websites
+- **Magnetic cursor snapping** — pointer mode usable without pixel-precise aim
+- **Reader View** — clean reading from the couch, no zoom/pan needed
+- **Overscan margins + bigger tap targets** — nothing cut off or missed on TV screens
+
+### Changed
+- Gecko memory/process tuning — smoother on low-RAM TV boxes
+- R8 full mode + pruned resources — smaller, faster release builds
+- Split into `arm32` / `arm64` / `universal` flavors (+ x86_64 emulator support) — right-sized APK per device instead of one bloated build
+
+---
+*Same browser, sharper edges.*</content>
+  </entry>
+  <entry>
+    <title>WishyBrowser v2 more optimized code</title>
+    <link href="https://github.com/wishissue/WishyBrowser/releases/tag/optimized"/>
+    <id>https://github.com/wishissue/WishyBrowser/releases/tag/optimized</id>
+    <published>2026-09-21T06:32:17.000Z</published>
+    <updated>2026-09-21T06:32:17.000Z</updated>
+    <category term="release"/>
+    <content type="text">Per-architecture builds. Instead of one universal APK, this release ships three flavors so you can pick the smallest, fastest option for your device:
+
+## Downloads
+
+![arm32](https://img.shields.io/badge/ARM32-86MB-brightgreen?style=for-the-badge)
+**For older or budget devices** — Fire TV Stick Lite, older Fire TV sticks, and other 32-bit ARM boxes.
+
+![arm64](https://img.shields.io/badge/ARM64-89MB-blue?style=for-the-badge)
+**For newer TVs** — Nvidia Shield, Google TV, Chromecast with Google TV, and most Android TVs sold in the last several years.
+
+![universal](https://img.shields.io/badge/UNIVERSAL-157MB-lightgrey?style=for-the-badge)
+**For everyone else** — includes both architectures in one file. Larger download, but works regardless of your device&#39;s CPU. Use this if you&#39;re not sure which one you need.</content>
+  </entry>
+  <entry>
+    <title>WishyBrowser v1</title>
+    <link href="https://github.com/wishissue/WishyBrowser/releases/tag/major"/>
+    <id>https://github.com/wishissue/WishyBrowser/releases/tag/major</id>
+    <published>2026-09-21T03:44:08.000Z</published>
+    <updated>2026-09-21T03:44:08.000Z</updated>
+    <category term="release"/>
+    <content type="text"># WishyBrowser V1
+
+&gt; A lightweight, privacy-focused web browser made for Android TV.
+
+**WishyBrowser** is built with **Mozilla GeckoView**, keeping the browsing experience simple, fast, and free from unnecessary bloat.
+
+### Highlights
+
+- Built for **Android TV**
+- Privacy-focused
+- Lightweight and simple
+- Powered by **Mozilla GeckoView**
+- Designed for **TV remote and D-pad navigation**
+
+Made by **[WishIssue](https://github.com/wishissue)**.</content>
+  </entry>
+</feed>

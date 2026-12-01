@@ -1,0 +1,50 @@
+# posts v1.0
+# When compose.md is pushed, turn it into a post / edit / delete, update the feed,
+# and reset compose.md. See docs/POSTS.md.
+name: Posts
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - compose.md
+
+# Shares a queue with "Update site" so the two never write at the same time.
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  posts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Process compose.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            node scripts/posts.js || exit 1
+            git add data feed.xml POSTS.md compose.md
+            if git diff --cached --quiet; then
+              echo "No changes."
+              exit 0
+            fi
+            git commit -m "Posts: update"
+            git push && exit 0
+            # Someone pushed in between. Start again from the newest version.
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+          done
+          echo "Could not push after 3 tries." >&2
+          exit 1

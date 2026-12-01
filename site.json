@@ -1,0 +1,29 @@
+{
+  "version": "2.0",
+  "owner": "wishissue",
+  "title": "Wishissue",
+  "heading": "Apps by Wishissue",
+  "intro": "Pick an app and tap Get. Downloads come straight from GitHub, and you don't need an account.",
+  "siteUrl": "https://wishissue.github.io/wishy-apps/",
+  "links": {
+    "discord": "https://discord.com/invite/B5scEa987Y",
+    "youtube": "https://www.youtube.com/@wishismachine"
+  },
+  "include": ["WishyClip", "wishtube", "WishyBrowser", "wishwa", "telewish", "WishiFiles"],
+  "hide": [],
+  "order": ["WishyClip", "wishtube", "WishyBrowser", "wishwa", "telewish", "WishiFiles"],
+  "overrides": {
+    "WishyClip": {
+      "tagline": "Frame-by-frame 2D animation for Android. No ads.",
+      "about": "Draw, animate, add sound and export. No ads, no paywalls, no subscriptions and no tracking. Your projects stay on your device."
+    },
+    "wishtube": { "name": "WishTube" },
+    "wishwa": { "tagline": "A design editor that runs in your browser, with templates, text effects, image tools and layers." },
+    "telewish": { "tagline": "Peer-to-peer chat with end-to-end encryption, right in your browser." },
+    "WishiFiles": {
+      "name": "Wishi Files",
+      "tagline": "A tiny, private file manager for Android TV and phones.",
+      "about": "Browse storage, send files to and from any phone over your home Wi-Fi, and inspect APKs before you install them. No ads, no accounts, no cloud, and the whole app is under 200 KB."
+    }
+  }
+}

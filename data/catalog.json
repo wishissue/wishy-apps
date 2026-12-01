@@ -1,0 +1,388 @@
+{
+  "generated": "2026-11-30T15:13:11.195Z",
+  "schema": 2,
+  "site": "2.4",
+  "apps": [
+    {
+      "slug": "wishyclip",
+      "name": "WishyClip",
+      "tagline": "Frame-by-frame 2D animation for Android. No ads.",
+      "about": "Draw, animate, add sound and export. No ads, no paywalls, no subscriptions and no tracking. Your projects stay on your device.",
+      "platform": "Android",
+      "beta": false,
+      "iconUrl": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/icon.png",
+      "shots": [
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/home.png",
+          "alt": "Project list"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/editor2.png",
+          "alt": "Editor with onion skin and the tool dock"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/brushes.png",
+          "alt": "Brush picker"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/projectsettings.png",
+          "alt": "New project screen"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/text.png",
+          "alt": "Text editor"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/settings.png",
+          "alt": "Settings"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/editor.png",
+          "alt": ""
+        }
+      ],
+      "downloads": [
+        {
+          "name": "WishyClip-1.2.17.apk",
+          "url": "https://github.com/wishissue/WishyClip/releases/download/v1.2.17/WishyClip-1.2.17.apk",
+          "size": 5473923,
+          "os": "Android",
+          "rank": 2,
+          "hint": ""
+        }
+      ],
+      "primary": {
+        "href": "https://github.com/wishissue/WishyClip/releases/download/v1.2.17/WishyClip-1.2.17.apk",
+        "label": "Get",
+        "long": "Download for Android",
+        "external": false
+      },
+      "forced": false,
+      "web": "",
+      "version": "v1.2.17",
+      "updated": "2026-11-30T04:32:48Z",
+      "size": 5473923,
+      "license": "Apache-2.0",
+      "repoUrl": "https://github.com/wishissue/WishyClip",
+      "releasesUrl": "https://github.com/wishissue/WishyClip/releases",
+      "issuesUrl": "https://github.com/wishissue/WishyClip/issues",
+      "androidApk": true
+    },
+    {
+      "slug": "wishtube",
+      "name": "WishTube",
+      "tagline": "Android media client.",
+      "about": "Android media client. It pulls PeerTube, Odysee, Internet Archive, media.ccc.de and Wikimedia Commons into one interface. Search everything at once, watch it, save it. Your profile, history, playlists and notes never leave your phone.",
+      "platform": "Android",
+      "beta": false,
+      "iconUrl": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/icon.png",
+      "shots": [
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/home.png",
+          "alt": "Home"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/serch.png",
+          "alt": "Search"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/video.png",
+          "alt": "Video page"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/videoplayer.png",
+          "alt": "Player"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/resources.png",
+          "alt": "Sources settings"
+        }
+      ],
+      "downloads": [
+        {
+          "name": "WishTube-arm64-v8a.apk",
+          "url": "https://github.com/wishissue/wishtube/releases/download/v1/WishTube-arm64-v8a.apk",
+          "size": 3206183,
+          "os": "Android",
+          "rank": 1,
+          "hint": "Best for most phones and tablets"
+        },
+        {
+          "name": "WishTube-universal.apk",
+          "url": "https://github.com/wishissue/wishtube/releases/download/v1/WishTube-universal.apk",
+          "size": 3256256,
+          "os": "Android",
+          "rank": 2,
+          "hint": "Works on any device (larger file)"
+        },
+        {
+          "name": "WishTube-armeabi-v7a.apk",
+          "url": "https://github.com/wishissue/wishtube/releases/download/v1/WishTube-armeabi-v7a.apk",
+          "size": 3203341,
+          "os": "Android",
+          "rank": 3,
+          "hint": "Older 32-bit devices"
+        },
+        {
+          "name": "WishTube-x86_64.apk",
+          "url": "https://github.com/wishissue/wishtube/releases/download/v1/WishTube-x86_64.apk",
+          "size": 3206844,
+          "os": "Android",
+          "rank": 4,
+          "hint": "Emulators and Intel devices"
+        }
+      ],
+      "primary": {
+        "href": "https://github.com/wishissue/wishtube/releases/download/v1/WishTube-arm64-v8a.apk",
+        "label": "Get",
+        "long": "Download for Android",
+        "external": false
+      },
+      "forced": false,
+      "web": "",
+      "version": "v1",
+      "updated": "2026-10-02T09:35:18Z",
+      "size": 3206183,
+      "license": "MIT",
+      "repoUrl": "https://github.com/wishissue/wishtube",
+      "releasesUrl": "https://github.com/wishissue/wishtube/releases",
+      "issuesUrl": "https://github.com/wishissue/wishtube/issues",
+      "androidApk": true
+    },
+    {
+      "slug": "wishybrowser",
+      "name": "WishyBrowser",
+      "tagline": "A minimal, privacy-first web browser for Android TV and Fire TV.",
+      "about": "",
+      "platform": "Android TV",
+      "beta": false,
+      "iconUrl": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/icon.png",
+      "shots": [
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/home.png",
+          "alt": "Home screen with clock and quick access tiles"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/menu.png",
+          "alt": "Quick menu with actions"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/privacy.png",
+          "alt": "Privacy page"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/Screenshot_20261027_094636.png",
+          "alt": "Theme picker"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/settings.png",
+          "alt": "Settings page"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/Screenshot_20261027_094659.png",
+          "alt": "Cursor picker"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/downloads.png",
+          "alt": "Download manager"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/wishy%20home.png",
+          "alt": "Home screen with the toolbar on the left"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/cat.png",
+          "alt": ""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/Screenshot_20261027_094732.png",
+          "alt": ""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/Screenshot_20261027_094745.png",
+          "alt": ""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/Screenshot_20261027_094831.png",
+          "alt": ""
+        }
+      ],
+      "downloads": [
+        {
+          "name": "wishybrowse.apk",
+          "url": "https://github.com/wishissue/WishyBrowser/releases/download/4.3.1/wishybrowse.apk",
+          "size": 2368211,
+          "os": "Android",
+          "rank": 2,
+          "hint": ""
+        }
+      ],
+      "primary": {
+        "href": "https://github.com/wishissue/WishyBrowser/releases/download/4.3.1/wishybrowse.apk",
+        "label": "Get",
+        "long": "Download for Android",
+        "external": false
+      },
+      "forced": false,
+      "web": "",
+      "version": "4.3.1",
+      "updated": "2026-10-30T05:45:15Z",
+      "size": 2368211,
+      "license": "GPL-3.0",
+      "repoUrl": "https://github.com/wishissue/WishyBrowser",
+      "releasesUrl": "https://github.com/wishissue/WishyBrowser/releases",
+      "issuesUrl": "https://github.com/wishissue/WishyBrowser/issues",
+      "androidApk": true
+    },
+    {
+      "slug": "wishwa",
+      "name": "Wishwa",
+      "tagline": "A design editor that runs in your browser, with templates, text effects, image tools and layers.",
+      "about": "Free, browser-based design editor with templates, text effects, image tools and layers. No account, no backend, no build step. Plain HTML, CSS and JS.",
+      "platform": "Web",
+      "beta": false,
+      "iconUrl": "https://raw.githubusercontent.com/wishissue/wishwa/main/icon.jpg",
+      "shots": [
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishwa/main/screenshots/main-ui.webp",
+          "alt": "Wishwa main interface with the template gallery"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishwa/main/screenshots/effects-tab.webp",
+          "alt": "Effects studio with looks, glow and shadow stacks"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishwa/main/screenshots/asset-search.webp",
+          "alt": "Asset search showing photos and icons with license credits"
+        }
+      ],
+      "downloads": [],
+      "primary": {
+        "href": "https://wishissue.github.io/wishwa/",
+        "label": "Open",
+        "long": "Open app",
+        "external": true
+      },
+      "forced": false,
+      "web": "",
+      "version": "",
+      "updated": "2026-11-08T06:30:53Z",
+      "size": 0,
+      "license": "",
+      "repoUrl": "https://github.com/wishissue/wishwa",
+      "releasesUrl": "https://github.com/wishissue/wishwa/releases",
+      "issuesUrl": "https://github.com/wishissue/wishwa/issues",
+      "androidApk": false
+    },
+    {
+      "slug": "telewish",
+      "name": "Telewish",
+      "tagline": "Peer-to-peer chat with end-to-end encryption, right in your browser.",
+      "about": "Telewish is a free, open-source peer-to-peer chat app with end-to-end AES-256 encryption. No servers, no accounts just direct WebRTC messaging.",
+      "platform": "Android",
+      "beta": false,
+      "iconUrl": "https://raw.githubusercontent.com/wishissue/telewish/main/icon.png",
+      "shots": [
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/telewish/main/main.png",
+          "alt": "Telewish home screen"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/telewish/main/chats.png",
+          "alt": "A conversation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/telewish/main/qr.png",
+          "alt": "QR pairing"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/telewish/main/detecting.png",
+          "alt": "Detecting nearby devices"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/telewish/main/music.png",
+          "alt": "Listen together with lyrics"
+        }
+      ],
+      "downloads": [
+        {
+          "name": "telewish.apk",
+          "url": "https://github.com/wishissue/telewish/releases/download/v1/telewish.apk",
+          "size": 2114142,
+          "os": "Android",
+          "rank": 2,
+          "hint": ""
+        }
+      ],
+      "primary": {
+        "href": "https://github.com/wishissue/telewish/releases/download/v1/telewish.apk",
+        "label": "Get",
+        "long": "Download for Android",
+        "external": false
+      },
+      "forced": false,
+      "web": "https://wishissue.github.io/telewish/",
+      "version": "v1",
+      "updated": "2026-10-03T08:18:03Z",
+      "size": 2114142,
+      "license": "GPL-3.0",
+      "repoUrl": "https://github.com/wishissue/telewish",
+      "releasesUrl": "https://github.com/wishissue/telewish/releases",
+      "issuesUrl": "https://github.com/wishissue/telewish/issues",
+      "androidApk": true
+    },
+    {
+      "slug": "wishifiles",
+      "name": "Wishi Files",
+      "tagline": "A tiny, private file manager for Android TV and phones.",
+      "about": "Browse storage, send files to and from any phone over your home Wi-Fi, and inspect APKs before you install them. No ads, no accounts, no cloud, and the whole app is under 200 KB.",
+      "platform": "Android",
+      "beta": false,
+      "iconUrl": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/icon.png",
+      "shots": [
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/tv-home.png",
+          "alt": "Home screen with Files, Transfer, Install, Theme and About tiles"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/tv-files.png",
+          "alt": "Storage and shortcuts"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/tv-folder.png",
+          "alt": "Inside a folder"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/tv-transfer.png",
+          "alt": "Transfer"
+        }
+      ],
+      "downloads": [
+        {
+          "name": "WishiFiles-1.4.0.apk",
+          "url": "https://github.com/wishissue/wishifiles/releases/download/v1.4%2C0/WishiFiles-1.4.0.apk",
+          "size": 193513,
+          "os": "Android",
+          "rank": 2,
+          "hint": ""
+        }
+      ],
+      "primary": {
+        "href": "https://github.com/wishissue/wishifiles/releases/download/v1.4%2C0/WishiFiles-1.4.0.apk",
+        "label": "Get",
+        "long": "Download for Android",
+        "external": false
+      },
+      "forced": false,
+      "web": "",
+      "version": "v1.4,0",
+      "updated": "2026-10-30T05:40:41Z",
+      "size": 193513,
+      "license": "GPL-3.0",
+      "repoUrl": "https://github.com/wishissue/wishifiles",
+      "releasesUrl": "https://github.com/wishissue/wishifiles/releases",
+      "issuesUrl": "https://github.com/wishissue/wishifiles/issues",
+      "androidApk": true
+    }
+  ]
+}

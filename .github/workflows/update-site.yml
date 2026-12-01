@@ -1,0 +1,63 @@
+# update-site v2.0
+# Rebuilds data/catalog.json, data/releases.json and feed.xml from GitHub.
+# Runs: when an app repo pings it (see docs/ADD-AN-APP.md), every 30 minutes as a safety net,
+# when site.json or the build scripts change, and by hand from the Actions tab.
+name: Update site
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - site.json
+      - scripts/**
+      - .github/workflows/update-site.yml
+
+# One build at a time. A run that is waiting is replaced by a newer one, which is fine
+# because every run rebuilds everything.
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Check out the newest commit of the branch, not the commit that triggered this run.
+      # A run that waited in the queue would otherwise build from an old copy and then
+      # overwrite newer files (this is what left feed.xml half old, half new).
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build catalog and feed, then commit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            node scripts/build.js || exit 1
+            git add data feed.xml POSTS.md
+            if git diff --cached --quiet; then
+              echo "No changes."
+              exit 0
+            fi
+            git commit -m "Update site data"
+            git push && exit 0
+            # Someone pushed in between. Never merge generated files: start again from
+            # the newest version and rebuild.
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            sleep 5
+          done
+          echo "Could not push after 3 tries." >&2
+          exit 1

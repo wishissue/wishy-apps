@@ -1,0 +1,17 @@
+name: Request or idea
+description: Ask for a feature, a fix, or a new app
+labels: ["request"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app?
+      options: [WishyClip, WishTube, WishyBrowser, wishwa, telewish, WishiFiles, A new app, The website]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
