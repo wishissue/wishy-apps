@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T10:05:06.000Z",
+  "generated": "2026-12-01T10:12:36.431Z",
   "schema": 2,
   "site": "2.5",
   "apps": [
@@ -266,7 +266,7 @@
       "forced": false,
       "web": "",
       "version": "",
-      "updated": "2026-11-08T06:30:53Z",
+      "updated": "2026-12-01T07:54:29Z",
       "size": 0,
       "license": "",
       "repoUrl": "https://github.com/wishissue/wishwa",
