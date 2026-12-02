@@ -1049,3 +1049,56 @@ footer a{padding:9px 0}
 /* "You're all caught up": the line box was exactly one font-size tall, so overflow:hidden clipped the descenders (p, g, y).
    Give it a real line height and a little room, and keep the strip's own height fixed. */
 .tk-idle{line-height:1.4;padding-block:2px}
+
+/* ---- per-blog colour themes (posts-ui.js adds "bt bt-<name>" to a blog's card and to its opened page) ----
+   Each theme is a hue (--h), how vivid it is (--v, 0..1) and how dark its accent is in light mode (--al).
+   The roles are the same ones the news area already uses (--n-a, --n-on, --n-c, --n-oc, --n-dot), so the blob,
+   the dots, the initial and focus rings follow the theme with no extra rules. --n-card and --n-panel tint the surfaces. */
+.bt-ocean{--h:212;--v:.85;--al:42%}
+.bt-coral{--h:12;--v:.9;--al:46%}
+.bt-sage{--h:142;--v:.55;--al:32%}
+.bt-plum{--h:286;--v:.6;--al:40%}
+.bt-sun{--h:38;--v:1;--al:38%}
+.bt-teal{--h:178;--v:.8;--al:30%}
+.bt-rose{--h:340;--v:.8;--al:46%}
+.bt-berry{--h:256;--v:.7;--al:50%}
+.bt{
+--n-a:hsl(var(--h) calc(30% + var(--v)*45%) var(--al));--n-on:#fff;
+--n-c:hsl(var(--h) calc(30% + var(--v)*50%) 87%);--n-oc:hsl(var(--h) 60% 15%);
+--n-card:hsl(var(--h) calc(25% + var(--v)*40%) 92.5%);--n-card-h:hsl(var(--h) calc(25% + var(--v)*40%) 89.5%);
+--n-panel:hsl(var(--h) calc(40% + var(--v)*40%) 97.5%);--n-dot:hsl(var(--h) 45% 35% / .2);--n-sub:hsl(var(--h) 25% 32%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bt{
+--n-a:hsl(var(--h) calc(45% + var(--v)*35%) 74%);--n-on:hsl(var(--h) 50% 11%);
+--n-c:hsl(var(--h) calc(18% + var(--v)*22%) 25%);--n-oc:hsl(var(--h) 60% 90%);
+--n-card:hsl(var(--h) calc(14% + var(--v)*16%) 15%);--n-card-h:hsl(var(--h) calc(14% + var(--v)*16%) 18%);
+--n-panel:hsl(var(--h) calc(18% + var(--v)*14%) 10%);--n-dot:hsl(var(--h) 50% 75% / .17);--n-sub:hsl(var(--h) 25% 76%)}}
+:root[data-theme=dark] .bt{
+--n-a:hsl(var(--h) calc(45% + var(--v)*35%) 74%);--n-on:hsl(var(--h) 50% 11%);
+--n-c:hsl(var(--h) calc(18% + var(--v)*22%) 25%);--n-oc:hsl(var(--h) 60% 90%);
+--n-card:hsl(var(--h) calc(14% + var(--v)*16%) 15%);--n-card-h:hsl(var(--h) calc(14% + var(--v)*16%) 18%);
+--n-panel:hsl(var(--h) calc(18% + var(--v)*14%) 10%);--n-dot:hsl(var(--h) 50% 75% / .17);--n-sub:hsl(var(--h) 25% 76%)}
+
+/* the card: tinted surface, tinted dotted panel, title in the theme's deep ink, the label as a small coloured chip */
+.bt .pc{background:var(--n-card);color:var(--n-oc)}
+.bt .art{background-color:var(--n-panel)}
+.bt .pc .ex{color:var(--n-sub)}
+.bt .pc .pm{display:inline-flex;padding:6px 12px;border-radius:var(--pill);background:var(--n-c);color:var(--n-oc)}
+@media(hover:hover){.bt .pc:hover{background:var(--n-card-h)}}
+
+/* the opened blog: a soft wash of its colour behind the top of the page, and the theme carried through the text */
+.pdt.bt{position:relative;isolation:isolate}
+.pdt.bt::before{content:"";position:absolute;z-index:-1;left:50%;top:calc(-1*clamp(96px,11vw,128px) - 40px);width:100vw;height:min(760px,92vw + 260px);translate:-50% 0;background:linear-gradient(180deg,var(--n-c),color-mix(in srgb,var(--n-c) 45%,transparent) 55%,transparent);pointer-events:none;animation:none}
+.pdt.bt>.pm{display:inline-flex;padding:7px 14px;border-radius:var(--pill);background:var(--n-a);color:var(--n-on)}
+.pdt.bt h1{color:var(--n-oc)}
+.pdt.bt .rb{background:var(--n-card);color:var(--n-oc)}
+.pdt.bt .art.wide{background-color:var(--n-panel);box-shadow:0 0 0 1px color-mix(in srgb,var(--n-a) 18%,transparent)}
+.pdt.bt .pb h3,.pdt.bt .pb h4{color:var(--n-a)}
+.pdt.bt .pb strong{color:var(--n-oc)}
+.pdt.bt .pb li::marker{color:var(--n-a)}
+.pdt.bt .pb a{text-decoration-color:var(--n-a)}
+.pdt.bt .pb blockquote{border-left-color:var(--n-a);background:var(--n-card);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px}
+.pdt.bt .pb code,.pdt.bt .pb pre,.pdt.bt .pb hr{background:var(--n-c)}
+.pdt.bt .pb hr{background:var(--n-c)}
+.pdt.bt .pb .pics img{background:var(--n-card)}
+.pdt.bt .pact .btn.ink{background:var(--n-a);color:var(--n-on)}
+@media(hover:hover){.pdt.bt .rb:hover{background:var(--n-c)}.pdt.bt .pact .btn.ink:hover{background:var(--n-oc);color:var(--n-card)}}
