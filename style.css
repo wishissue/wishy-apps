@@ -806,3 +806,88 @@ header nav{box-shadow:none;background:color-mix(in srgb,var(--s1) 82%,transparen
 
 /* Patch 02: version, updated and license are one tiny quiet line instead of boxes, and never overflow. */
 .dc .fine{margin-top:auto;padding-top:clamp(22px,4vh,32px);font:500 12.5px/1.4 var(--font);color:var(--on-v);opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* ===== Liquid motion pass =====
+   One family of springs for the whole site, sampled from real spring physics with spring_curve() from the Material 3
+   Expressive kit (github.com/dinoy-raj/material-3-expressive-skill, scripts/build.py), just softer than the kit's own:
+     --liq    damping .62 / stiffness 720  presses and small shapes: squash on press, jelly back on release
+     --liq-m  damping .55 / stiffness 360  menus, dialogs, things that pop in
+     --liq-s  damping .60 / stiffness 190  reveals while scrolling, opening a post
+   Fast: only transform, scale, translate, opacity and border-radius move (no blur or layout in the hot path).
+   Reliable: pure CSS, cubic-bezier fallbacks where linear() is missing, and the reduced-motion rule above switches it all off. */
+:root{--e-liq:cubic-bezier(.34,1.4,.5,1);--e-liq-m:cubic-bezier(.34,1.5,.5,1);--e-liq-s:cubic-bezier(.3,1.35,.45,1);--e-press:cubic-bezier(.2,0,0,1);
+--liq:370ms var(--e-liq);--liq-m:600ms var(--e-liq-m);--liq-s:710ms var(--e-liq-s);--press:120ms var(--e-press);--rad:220ms var(--e-press)}
+@supports (transition-timing-function:linear(0,1)){:root{--e-liq:linear(0, 0.0273, 0.098, 0.1969, 0.3116, 0.4319, 0.55, 0.6605, 0.7595, 0.845, 0.9161, 0.9728, 1.016, 1.047, 1.0674, 1.079, 1.0834, 1.0823, 1.0772, 1.0694, 1.0601, 1.0501, 1.0401, 1.0307, 1.0222, 1.0147, 1.0085, 1.0034, 0.9995, 0.9967, 0.9947, 0.9936, 0.9931, 0.9931, 0.9934, 0.994, 0.9948, 0.9956, 0.9964, 0.9972, 1);--e-liq-m:linear(0, 0.0365, 0.1299, 0.2584, 0.4038, 0.5513, 0.6902, 0.8132, 0.916, 0.997, 1.0564, 1.0958, 1.1181, 1.1261, 1.1233, 1.1126, 1.0971, 1.079, 1.0603, 1.0424, 1.0264, 1.0129, 1.0022, 0.9941, 0.9887, 0.9855, 0.9841, 0.9843, 0.9854, 0.9873, 0.9896, 0.9919, 0.9942, 0.9963, 0.9981, 0.9995, 1.0006, 1.0013, 1.0018, 1.002, 1);--e-liq-s:linear(0, 0.0273, 0.0982, 0.1979, 0.3139, 0.436, 0.5562, 0.6688, 0.7699, 0.8572, 0.9296, 0.9871, 1.0307, 1.0615, 1.0813, 1.0917, 1.0948, 1.0921, 1.0853, 1.0758, 1.0648, 1.0533, 1.0419, 1.0312, 1.0217, 1.0134, 1.0066, 1.0011, 0.997, 0.9941, 0.9923, 0.9913, 0.991, 0.9913, 0.9919, 0.9928, 0.9939, 0.995, 0.996, 0.9971, 1)}}
+
+/* reveals: content arrives a little squashed and springs into shape (the old blur is gone: it was the slowest part) */
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.96,.9)}}
+@keyframes up{from{opacity:0;transform:translateY(22px) scale(.97,.92)}}
+@keyframes pop{from{opacity:0;transform:scale(.86,.72)}}
+@keyframes seatin{from{opacity:0;transform:scale(.6,.45) rotate(-18deg)}}
+@keyframes phin{from{opacity:0;scale:.82 .7}}
+@keyframes dout{to{opacity:0;transform:scale(.92,.82)}}
+.js .rv.in{animation:rise var(--liq-s) var(--d,0s) backwards}
+.rv,.dc>*,.pdt>*{transform-origin:50% 100%}
+
+/* press and release: everything you can tap squashes a little under the finger and wobbles back like a drop */
+.btn,.acts .btn,.icb,.ib,.back,.pdt .rb,.ns-x,.tk-x,.sa,.vw-nav,.opts .opt,.shots2 button,.logo{transition:background-color var(--fx),color var(--fx),opacity var(--fx),box-shadow var(--fx),border-radius var(--rad),transform var(--liq),scale var(--liq),translate var(--liq-m),rotate var(--liq-m)}
+.btn:active,.acts .btn:active,.icb:active,.ib:active,.back:active,.pdt .rb:active,.ns-x:active,.tk-x:active,.sa:active,.vw-nav:active:not(:disabled),.opts .opt:active,.shots2 button:active,.logo:active{scale:.97 .93;transition:background-color var(--fx),color var(--fx),border-radius var(--rad),transform var(--press),scale var(--press),translate var(--press)}
+.icb:active,.ib:active,.ns-x:active,.tk-x:active,.sa:active,.pdt .rb:active{scale:.92 .88}
+.app:active{scale:.975 .95}
+.pc:active,.nc:active{scale:.975 .95}
+.ns-l:active{scale:.97 .9}
+.pc,.nc,.ns-l{transition:background-color var(--fx),translate var(--liq-m),scale var(--liq),border-radius var(--rad)}
+.lgb,.nc .nb{transition:rotate var(--liq),scale var(--liq),border-radius var(--rad)}
+.art .blob{transition:rotate var(--liq-s),scale var(--liq),translate .4s var(--out)}
+.art .bi,.art .bp,.art .bl{transition:scale var(--liq),translate .4s var(--out)}
+
+/* the theme switch: the thumb stretches as it is pressed, then springs across */
+.tgl .th{transition:translate var(--liq-m),rotate var(--liq-s),scale var(--liq),fill var(--fx)}
+.tgl:active .th{scale:1.18 .78}
+
+/* the menu pours out of the logo: stretched thin, then it settles with a wobble; the links follow one by one */
+.drop{transform-origin:28px 0;transform:translateY(-6px) scale(.7,.4);transition:opacity .16s var(--e-press),transform .2s var(--e-press),visibility 0s .2s}
+.drop.open{transform:none;transition:opacity .2s var(--e-press),transform var(--liq-m),visibility 0s}
+.drop a{transform:translateY(14px) scale(.94,.8);transform-origin:0 50%}
+.drop.open a{transform:none;transition:background-color var(--fx),color var(--fx),opacity .3s calc(var(--i)*.035s + .05s),transform var(--liq-m) calc(var(--i)*.035s + .05s)}
+
+/* dialogs (ways to give): pop in like a drop, sink away quickly */
+dialog#dlg[open]{animation:pop var(--liq-m) both}
+dialog#dlg[open]::backdrop{animation:fade .35s var(--e-press) both}
+dialog#dlg.out,dialog#dlg.out::backdrop{animation:dout .2s var(--e-press) forwards}
+dialog#dlg[open] .opt.best{animation:up var(--liq-s) .06s backwards}
+dialog#dlg[open] .opts .opt,dialog#dlg[open] .more a{animation:up var(--liq-s) calc(.1s + var(--n,0)*40ms) backwards}
+@media(max-width:600px){dialog#dlg[open]{animation:sheetin var(--liq-s) both}}
+
+/* the switches and segmented buttons on the news page reuse the same jelly */
+.seg::before{transition:translate var(--liq-m),scale var(--liq)}
+.seg button{transition:color var(--fx),transform var(--liq)}
+.seg button:active{transform:scale(.95,.88);transition:color var(--fx),transform var(--press)}
+
+/* opening and closing a post: the card's picture travels into the header on the same slow spring */
+::view-transition-group(*){animation-duration:710ms;animation-timing-function:var(--e-liq-s)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:var(--e-press)}
+
+/* ---- calmer hovers: shapes soften a little instead of collapsing towards a square, nothing grows much ---- */
+.btn{border-radius:calc(var(--bh)/2)} /* a real half-height pill, so a change of corner is a smooth small step, not a jump from 999px */
+.acts .btn{transition:background-color var(--fx),color var(--fx),border-radius var(--rad),transform var(--liq),scale var(--liq)}
+.acts .btn:active{transition:background-color var(--fx),color var(--fx),border-radius var(--rad),transform var(--press),scale var(--press)}
+.opt.best{transition:transform var(--liq),scale var(--liq),border-radius var(--rad)}
+.app{transition:scale var(--liq),filter var(--fx),translate var(--liq-m),border-radius var(--rad)}
+.js .app.rv,.js .app.rv.in{transition:scale var(--liq),filter var(--fx),translate var(--liq-m),border-radius var(--rad),opacity .4s var(--e-press),transform .45s var(--e-press)}
+@media(hover:hover){
+.btn.big:hover,.acts .btn:hover{border-radius:calc(var(--bh)*.4)}
+.btn.big:hover .fb>svg:first-child{rotate:30deg;scale:1.05}
+.btn.sup:hover .hrt>svg:first-child{rotate:24deg;scale:1.05}
+.icb:hover{border-radius:40%}
+.opt.best:hover{border-radius:24px}
+.app:hover{translate:0 -4px;border-radius:36px 28px 36px 28px}
+.logo:hover .fl,.tgl:hover .th{scale:1.05}
+.app:hover .seat>svg:first-child{scale:1.03}
+.bc:hover .bs{scale:1.04}
+/* news banner: the flower only changes shape (a slow turn); it and the picture stay exactly where they are */
+.pc:hover .blob{rotate:20deg;scale:1}
+.pc:hover .bi,.pc:hover .bp{scale:1}
+}
+.art .blob,.art .bi,.art .bp,.art .bl{translate:none}
+.pc:active .blob{rotate:12deg;scale:1}

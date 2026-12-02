@@ -127,3 +127,16 @@ a.ib.nav-back:active{transform:scale(.92)}
 .bit svg{display:block;width:100%;height:100%}
 @media(prefers-reduced-motion:reduce){.sheet-body,.sheet.open .sheet-body,.sheet::backdrop{transition:none}.qr-wrap.scanning .qr{animation:none}}
 @media(max-width:899px){.dgrid{align-content:start;min-height:100vh;min-height:100svh}}
+
+/* ===== Liquid motion pass (tokens live in style.css) ===== */
+.dn-seg{transition:border-radius var(--liq),background-color var(--fx),scale var(--liq)}
+.dn-seg:active{scale:.96 .88;transition:border-radius 180ms var(--e-press),background-color var(--fx),scale var(--press)}
+.dn-tool:active,a.ib.nav-back:active{scale:.88 .8}
+/* the sheet and its blurred backdrop arrive together: the page softens while the card pops in like a drop */
+.sheet::backdrop{transition:opacity .4s var(--e-press)}
+.sheet-body{scale:.86 .72;transition:opacity .16s var(--e-press),scale .2s var(--e-press)}
+.sheet.open .sheet-body{scale:1;transition:opacity .25s var(--e-press),scale var(--liq-m)}
+.dn-seg{transition:border-radius var(--rad),background-color var(--fx),scale var(--liq)}
+.dn-seg:active{scale:.97 .93}
+.dn-tool,a.ib.nav-back{transition:border-radius var(--rad),background-color var(--fx),color var(--fx),transform var(--liq),scale var(--liq)}
+.dn-tool:active,a.ib.nav-back:active{scale:.92 .88}
