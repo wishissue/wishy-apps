@@ -83,15 +83,15 @@
     var pct = Math.min(raised / goal, 1);
     var left = Math.max(goal - raised, 0);
 
-    $('goal-month').textContent = cfg.month ? '· ' + cfg.month : '';
+    $('goal-month').textContent = cfg.month || 'This month';
     $('goal-target').textContent = money(goal);
     $('meter').setAttribute('aria-valuenow', String(Math.round(pct * 100)));
     $('meter').classList.toggle('done', raised >= goal);
     $('goal-foot').textContent = raised >= goal
-      ? 'Goal reached. Thank you, it means a lot.'
+      ? 'Goal reached. Thank you!'
       : raised === 0
-        ? 'Be the first this month.'
-        : money(left) + ' to go. Thank you to everyone who has chipped in.';
+        ? ''
+        : money(left) + ' to go';
 
     // Milestone badges
     var ol = $('miles');
@@ -151,7 +151,7 @@
     });
     var shown = list.slice(0, 3), more = list.length - shown.length;
     var names = shown.length > 1 ? shown.slice(0, -1).join(', ') + ' and ' + shown[shown.length - 1] : shown[0];
-    $('thanks-text').textContent = 'Thank you ' + names + (more > 0 ? ' and ' + more + ' more' : '') + ' for supporting this month.';
+    $('thanks-text').textContent = 'Thank you ' + names + (more > 0 ? ' + ' + more : '');
     $('supporters').hidden = false;
   }
 
@@ -236,7 +236,7 @@
 
     $('net-note').textContent = n.note || '';
     $('addr').textContent = n.address;
-    $('warn-text').textContent = 'Only send ' + n.coin + ' on the ' + n.name + ' (' + n.tag + ') network. Funds sent on another network can’t be recovered.';
+    $('warn-text').textContent = 'Only ' + n.coin + ' on ' + n.name + ' (' + n.tag + '). Other networks can’t be recovered.';
 
     var chips = $('info-chips');
     chips.textContent = '';
@@ -290,7 +290,7 @@
     var n = cfg.networks[current];
     function ok() {
       $('copy').classList.add('done');
-      $('copy').querySelector('.copy-label').textContent = 'Copied. Thank you!';
+      $('copy').querySelector('.copy-label').textContent = 'Copied';
       $('live').textContent = n.tag + ' address copied';
       burstFrom($('copy'), 26);
       buzz([12, 40, 12]);
@@ -342,7 +342,6 @@
 
     $('kofi-link').addEventListener('click', function (e) { burst(e.clientX, e.clientY, 18, true); buzz(10); });
     $('heart').addEventListener('click', function () { var h = $('heart'); h.classList.remove('beat'); void h.offsetWidth; h.classList.add('beat'); burstFrom(h, 16, true); buzz([10, 30, 10]); });
-    $('share').addEventListener('click', function () { sharePage($('share')); });
     $('link-share').addEventListener('click', function () { sharePage($('link-share')); });
 
     opener.addEventListener('click', openSheet);

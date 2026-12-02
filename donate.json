@@ -25,10 +25,10 @@
       "color": "#eb0029",
       "address": "TUn7M6syjxrgfcUskaxH7UdjnpUngh3fYp",
       "qr": "qr/trc20.svg",
-      "note": "The cheapest way to send. Usually under a dollar in fees.",
+      "note": "",
       "chips": [
         { "icon": "bolt", "text": "Low fees" },
-        { "icon": "clock", "text": "About a minute" },
+        { "icon": "clock", "text": "~1 min" },
         { "icon": "coin", "text": "Min 1 USDT" }
       ]
     },
@@ -40,10 +40,10 @@
       "color": "#627eea",
       "address": "0x7c11cd045bb237e579e8ce58591313aff6f87781",
       "qr": "qr/erc20.svg",
-      "note": "Network fees are higher, so it suits larger amounts.",
+      "note": "",
       "chips": [
         { "icon": "bolt", "text": "Higher fees" },
-        { "icon": "clock", "text": "A few minutes" },
+        { "icon": "clock", "text": "Few min" },
         { "icon": "coin", "text": "Min 1 USDT" }
       ]
     }

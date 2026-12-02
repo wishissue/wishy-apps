@@ -21,7 +21,7 @@
 <button class="logo" id="lg" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="drop" aria-label="Open menu"><svg class="fl" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path data-ck="5,.16,.84"/></svg>Wishissue</button>
 <span class="sp"></span>
 <button class="tgl" id="tgl" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><svg class="th" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path data-ck="8,.14,.84"/></svg></button>
-<a class="btn sm sup" href="donate.html"><span class="hrt"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path data-ck="9,.075,1"/></svg><svg class="i" aria-hidden="true"><use href="#i-favorite"/></svg></span>Support</a>
+<a class="btn sm sup" href="donate.html" aria-label="Support"><span class="hrt"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path data-ck="9,.075,1"/></svg><svg class="i" aria-hidden="true"><use href="#i-favorite"/></svg></span>Support</a>
 <div class="drop" id="drop" role="menu"><a role="menuitem" href="#apps" style="--i:0">Apps</a><a role="menuitem" href="#story" style="--i:1">Story</a><a role="menuitem" href="#promise" style="--i:2">Promise</a><hr><a role="menuitem" data-l="discord" href="https://discord.com/invite/B5scEa987Y" target="_blank" rel="noopener" style="--i:3">Discord</a><a role="menuitem" data-l="youtube" href="https://www.youtube.com/@wishismachine" target="_blank" rel="noopener" style="--i:4">YouTube</a><a role="menuitem" data-l="github" href="https://github.com/wishissue" target="_blank" rel="noopener" style="--i:5">GitHub</a></div>
 </nav></div></header>
 
@@ -305,7 +305,8 @@ var apps=[],ready=false,cfg=null,home=$("home"),det=$("detail"),box=det.firstEle
 var grid=$("grid");
 function skeleton(){grid.innerHTML="";for(var i=0;i<3;i++){var t=document.createElement("span");t.className="app sk";t.innerHTML='<i class="sk-ic"></i><i class="sk-t"></i><i class="sk-l"></i><i class="sk-l s"></i><i class="sk-c"></i>';grid.appendChild(t)}}
 function platIcon(p){p=String(p||"");return /tv/i.test(p)?"tv":/android/i.test(p)?"android":/web/i.test(p)?"language":/windows/i.test(p)?"desktop_windows":/linux/i.test(p)?"terminal":""}
-function platChip(p,cls){var n=platIcon(p);return p?'<span class="pf'+(cls?" "+cls:"")+'">'+(n?ic(n):"")+esc(p)+'</span>':""}
+function platIcons(p){p=String(p||"");var o=[];if(/android/i.test(p))o.push("android");if(/tv/i.test(p))o.push("tv");if(/web/i.test(p))o.push("language");if(/windows/i.test(p))o.push("desktop_windows");if(/linux/i.test(p))o.push("terminal");return o}
+function platChip(p,cls){var o=platIcons(p);if(!p)return"";return o.length?'<span class="pf pi'+(cls?" "+cls:"")+'" role="img" aria-label="'+esc(p)+'" title="'+esc(p)+'">'+o.map(function(n){return ic(n)}).join("")+'</span>':'<span class="pf'+(cls?" "+cls:"")+'">'+esc(p)+'</span>'}
 function chips(a){return platChip(a.platform)+[a.version,a.beta?"Beta":""].filter(Boolean).map(function(t){return"<span>"+esc(t)+"</span>"}).join("")}
 function tile(a,i){var el=document.createElement("a");el.className="app rv t"+(i%3);el.setAttribute("data-slug",a.slug);el.href="#/app/"+a.slug;
  el.innerHTML=seat(a)+'<span class="go">'+ic("arrow_forward")+'</span><h3>'+esc(a.name)+'</h3><p class="tg">'+esc(a.tagline||"")+'</p><div class="chips">'+chips(a)+'</div>';paint(el,a);return el}
@@ -362,19 +363,21 @@ dlg.addEventListener("click",function(e){var l=e.target.closest&&e.target.closes
  var col=getComputedStyle(dlg).getPropertyValue("--a").trim();bits(e.clientX,e.clientY,34,col);
  try{if(navigator.vibrate)navigator.vibrate([12,40,12])}catch(x){}
  setTimeout(function(){dlg.classList.add("ok");var r=dlg.querySelector(".okv .seat").getBoundingClientRect();bits(r.left+r.width/2,r.top+r.height/2,26,col)},260);
- var g=$("getbtn"),gs=g&&g.querySelector("span");if(gs&&curApp){var old=gs.textContent;gs.textContent="Download started";setTimeout(function(){gs.textContent=old},4500)}});
+ var g=$("getbtn"),gs=g&&g.querySelector(".bl");if(gs&&curApp){var old=gs.textContent;gs.textContent="Download started";setTimeout(function(){gs.textContent=old},4500)}});
 $("okc").onclick=shut;
 dlg.addEventListener("close",function(){dlg.classList.remove("ok")});
+function fb(n){return'<span class="fb"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path d="'+flowerPath(9,.075,1)+'"/></svg>'+ic(n)+'</span>'}
+function iconLink(href,n,tip){return'<a class="icb" href="'+esc(href)+'" target="_blank" rel="noopener" aria-label="'+tip+'" data-tip="'+tip+'">'+ic(n)+'</a>'}
 function page(a){closeViewer(true);var dl=a.downloads||[];
- var stats=[["Version",a.version],["Updated",a.updated?SHELF.timeAgo(a.updated):""],["License",a.license]].filter(function(r){return r[1]}).map(function(r){return '<div><b>'+esc(r[1])+'</b><small>'+r[0]+'</small></div>'}).join("");
- var back='<a class="back" href="#apps" style="--k:0">'+ic("arrow_back","")+'All apps</a>';
+ var stats=[["Version",a.version],["Updated",a.updated?SHELF.timeAgo(a.updated):""],["License",a.license]].filter(function(r){return r[1]}).map(function(r){return '<div><b'+(r[0]==="License"?' class="nw"':'')+'>'+esc(r[1])+'</b><small>'+r[0]+'</small></div>'}).join("");
+ var back='<div class="ah" style="--k:0"><a class="icb" href="#apps" aria-label="All apps" data-tip="All apps">'+ic("arrow_back")+'</a>'+platChip(a.platform,"big")+(a.beta?'<span class="pf big beta">Beta</span>':"")+'<span class="ahs">'+seat(a,"sm")+'</span></div>';
  var openOnly=a.primary.external&&!dl.length,
-  dlBtn=openOnly?'<a class="btn" href="'+esc(a.primary.href)+'" target="_blank" rel="noopener">'+ic("open_in_new")+'<span>'+esc(a.primary.long)+'</span></a>':'<button class="btn" type="button" id="getbtn">'+ic("download")+'<span>'+esc(a.primary.long)+'</span></button>';
+  dlBtn=openOnly?'<a class="btn big" href="'+esc(a.primary.href)+'" target="_blank" rel="noopener">'+fb("open_in_new")+'<span class="bl">Open app</span></a>':'<button class="btn big" type="button" id="getbtn">'+fb("download")+'<span class="bl">Download</span></button>';
  var about=a.about&&a.about!==a.tagline?a.about:"",shots=a.shots||[];
  var strip=shots.length?'<div class="shotw"><div class="shots2" id="strip">'+shots.map(function(s,i){return '<button type="button" style="--k:'+i+'" aria-label="View screenshot '+(i+1)+' of '+shots.length+'"><img src="'+esc(s.url)+'" alt="'+esc(s.alt||a.name+" screenshot "+(i+1))+'" decoding="async"></button>'}).join("")+'</div><button type="button" class="sa l" aria-label="Previous screenshots" hidden>'+ic("chevron_left")+'</button><button type="button" class="sa r" aria-label="Next screenshots" hidden>'+ic("chevron_right")+'</button></div>':'';
- box.innerHTML='<div class="dt '+tone(a)+'" data-slug="'+esc(a.slug)+'"><div class="dc">'+back+'<div class="eyebrow" style="--k:1">'+platChip(a.platform,"big")+(a.beta?'<span class="pf big beta">Beta</span>':"")+'</div><h1 style="--k:2"><span>Get yourself</span><em>'+esc(a.name)+'.</em></h1>'+
+ box.innerHTML='<div class="dt '+tone(a)+'" data-slug="'+esc(a.slug)+'"><div class="dc">'+back+'<h1 style="--k:2"><span>Get yourself</span> <em>'+esc(a.name)+'.</em></h1>'+
  ((a.tagline||about)?'<p class="lede" style="--k:3">'+esc(about||a.tagline)+'</p>':'')+
- '<div class="acts" style="--k:4">'+dlBtn+'<a class="btn t" href="'+esc(a.repoUrl)+'" target="_blank" rel="noopener">'+ic("code")+'Source code</a></div><div class="stats" style="--k:5">'+stats+'</div></div>'+
+ '<div class="acts" style="--k:4">'+dlBtn+iconLink(a.repoUrl,"code","Source code")+(a.releasesUrl?iconLink(a.releasesUrl,"sell","Releases"):"")+'</div><div class="stats" style="--k:5">'+stats+'</div></div>'+
  '<div class="db"><div class="dx a"><svg viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path d="'+flowerPath(8,.17,.84)+'"/></svg></div><div class="dx b"><svg viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path d="'+flowerPath(5,.16,.84)+'"/></svg></div><div class="lg">'+seat(a,"xl")+'</div>'+strip+'</div></div>';
  paint(box.querySelector(".dt"),a);
  var gb=$("getbtn");if(gb)gb.onclick=function(){
@@ -398,7 +401,8 @@ function wireStrip(st,a,shots){
  st.addEventListener("scroll",upd,{passive:true});
  if(window.ResizeObserver)new ResizeObserver(upd).observe(st);else addEventListener("resize",upd);
  [].forEach.call(st.children,function(b,i){var im=b.firstElementChild;
-  im.addEventListener("load",upd);
+  function ar(){if(im.naturalWidth&&im.naturalHeight)b.style.setProperty("--ar",(im.naturalWidth/im.naturalHeight).toFixed(3))}
+  im.addEventListener("load",function(){ar();upd()});if(im.complete)ar();
   im.addEventListener("error",function(){
    if(!im.getAttribute("data-r")){im.setAttribute("data-r","1");var u=shots[i].url;im.src=u+(u.indexOf("?")<0?"?":"&")+"retry=1"}
    else{b.hidden=true;upd()}});
