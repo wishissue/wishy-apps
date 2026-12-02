@@ -9,6 +9,8 @@
      its link goes to (Discord, GitHub, YouTube...). Tapping it opens a small popup with the whole note and that link.
    - The notice strip on index.html stays reachable: once you scroll past it, a floating copy docks at the bottom of the screen.
    - An opened blog shows its picture once, at the top; the same picture is not repeated in the text.
+   - Every blog wears its own colour theme (class bt bt-<name>): the card and the opened page share it. The post's
+     `theme` field picks one; otherwise it comes from the post number, so neighbouring blogs never look alike.
 
    Needs the icon sprite of the page (notifications, arrow_back, arrow_forward, close, chevron_left, chevron_right, open_in_new).
    Plain ES5 on purpose, like the rest of the site, so older phones keep working. */
@@ -46,6 +48,14 @@
     [/(^|\.)(reddit\.com|redd\.it)$/, 'reddit'], [/(^|\.)instagram\.com$/, 'instagram'], [/(^|\.)ko-fi\.com$/, 'kofi'],
     [/^play\.google\.com$/, 'googleplay'], [/(^|\.)patreon\.com$/, 'patreon'], [/(^|\.)bsky\.(app|social)$/, 'bluesky']
   ];
+  /* blog colour themes. Keep in sync with THEMES in scripts/lib/posts.js and the .bt-* rules in style.css */
+  var THEMES = ['ocean', 'coral', 'sage', 'plum', 'sun', 'teal', 'rose', 'berry'];
+  function themeOf(p) {
+    var t = String(p && p.theme || '').toLowerCase();
+    if (THEMES.indexOf(t) > -1) return t;
+    return THEMES[Math.abs(p && p.id || 0) % THEMES.length];
+  }
+  function tcls(p) { return p && p.type === 'blog' ? 'bt bt-' + themeOf(p) : ''; }
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- small helpers ---------- */
@@ -215,7 +225,7 @@
     return w;
   }
   function card(p, app, i) {
-    var head = p.title || p.excerpt || 'Update', more = p.title && p.excerpt && p.excerpt !== p.title, w = wrap('', i);
+    var head = p.title || p.excerpt || 'Update', more = p.title && p.excerpt && p.excerpt !== p.title, w = wrap(tcls(p), i);
     w.innerHTML = '<a class="pc" href="#/post/' + p.id + '" data-post="' + p.id + '">' + banner(p, app) +
       '<div class="px"><h3>' + esc(head) + '</h3>' + (more ? '<p class="ex">' + esc(p.excerpt) + '</p>' : '') + meta(p) + '</div></a>';
     observe(w);
@@ -413,7 +423,7 @@
   function detail(p, app, o) {
     var l = safe(p.link), blog = p.type === 'blog', h = blog ? heroOf(p, app) : null;
     o = o || {};
-    return '<article class="pdt' + (blog ? '' : ' plain') + '">' +
+    return '<article class="pdt' + (blog ? ' ' + tcls(p) : ' plain') + '">' +
       '<div class="top"><a class="rb" href="' + esc(o.back || '#news') + '" aria-label="' + esc(o.backLabel || 'Back to news') + '">' + mi('back') + '</a>' + (o.all ? '<a class="nall" href="news.html">All posts' + mi('go') + '</a>' : '') + '</div>' +
       meta(p, true) + (p.title ? '<h1>' + esc(p.title) + '</h1>' : '') + (blog ? banner(p, app, 'wide') : '') +
       '<div class="pb">' + bodyOf(p, h && h.src) + '</div>' +
@@ -470,5 +480,5 @@
   }
   function nudge(rail, dir) { rail.scrollBy({ left: dir * Math.max(240, rail.clientWidth * 0.8), behavior: reduced ? 'auto' : 'smooth' }); }
 
-  window.WishyPosts = { skeleton: skeleton, esc: esc, safe: safe, mi: mi, live: live, appFor: appFor, card: card, notice: notice, ticker: ticker, bar: bar, sheet: sheet, brand: brand, detail: detail, harden: harden, drift: drift, nudge: nudge, observe: observe, ago: ago };
+  window.WishyPosts = { skeleton: skeleton, esc: esc, safe: safe, mi: mi, live: live, appFor: appFor, card: card, notice: notice, ticker: ticker, bar: bar, sheet: sheet, brand: brand, detail: detail, themeOf: themeOf, harden: harden, drift: drift, nudge: nudge, observe: observe, ago: ago };
 })();
