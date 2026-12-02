@@ -28,12 +28,11 @@
 </nav></div></header>
 
 <main id="main" tabindex="-1">
-<div id="list"><section class="npage"><div class="wrap">
+<div id="list"><section class="npage"><div class="nhero"><div class="wrap">
 <h1>News &amp; notes.</h1>
-<p class="lead">Everything I have posted, newest first. Tap one to read it.</p>
-<div class="filt" id="filt" role="group" aria-label="Filter posts"></div>
-<div class="pgrid" id="pgrid" aria-live="polite"></div>
-</div></section></div>
+<p class="lead">Blog posts and short notes from Wishissue, newest first.</p>
+<div class="seg" id="filt" role="group" aria-label="Show"></div>
+</div></div><div class="wrap"><div class="pgrid" id="pgrid" data-n="1" aria-live="polite"></div></div></section></div>
 <section id="one" hidden style="padding:clamp(96px,11vw,128px) 0 0"><div class="wrap"></div></section>
 </main>
 
@@ -58,15 +57,19 @@ document.addEventListener("click",function(e){if(!dr.contains(e.target))set(fals
 addEventListener("keydown",function(e){if(e.key==="Escape"&&dr.classList.contains("open")){set(false);lg.focus()}})})();
 $("made").textContent="\u00a9 "+new Date().getFullYear()+" Wishissue";
 
-var posts=[],apps=[],filter="all",list=$("list"),one=$("one"),POST_KEY="wishy:posts:v1",lastKind="list",routed=0;
-var FILTERS=[["all","All"],["blog","Blog"],["post","Updates"],["notification","Notices"]];
+var posts=[],apps=[],filter="blog",list=$("list"),one=$("one"),POST_KEY="wishy:posts:v1",lastKind="list",routed=0;
+var FILTERS=[["blog","Blogs"],["notes","Notes"]],picked=false;
+function kind(p){return p.type==="blog"?"blog":"notes"}
 function live(){return posts.filter(WP.live)}
-function renderFilters(l){var counts={all:l.length};l.forEach(function(p){counts[p.type]=(counts[p.type]||0)+1});
- $("filt").innerHTML=FILTERS.filter(function(f){return f[0]==="all"||counts[f[0]]}).map(function(f){return '<button type="button" data-f="'+f[0]+'" aria-pressed="'+(filter===f[0])+'">'+f[1]+' <span style="opacity:.6">'+counts[f[0]]+'</span></button>'}).join("")}
-function renderList(){var l=live(),g=$("pgrid"),show=l.filter(function(p){return filter==="all"||p.type===filter});
- renderFilters(l);g.innerHTML="";
- if(!show.length){g.innerHTML='<p class="pempty">Nothing here yet.</p>';return}
- show.forEach(function(p,i){g.appendChild(p.type==="notification"?WP.notice(p,i):WP.card(p,WP.appFor(p,apps),i))})}
+function renderFilters(l){var c={blog:0,notes:0};if(l)l.forEach(function(p){c[kind(p)]++});
+ $("filt").style.setProperty("--i",filter==="notes"?1:0);
+ $("filt").innerHTML=FILTERS.map(function(f){return '<button type="button" data-f="'+f[0]+'" aria-pressed="'+(filter===f[0])+'">'+f[1]+(l?' <b>'+c[f[0]]+'</b>':'')+'</button>'}).join("")}
+function renderList(){var l=live(),g=$("pgrid"),show;
+ if(!picked&&l.length){picked=true;if(!l.some(function(p){return kind(p)==="blog"}))filter="notes"} /* blogs first; notes only if there are no blogs */
+ show=l.filter(function(p){return kind(p)===filter});
+ renderFilters(l);g.className="pgrid"+(filter==="notes"?" notes":"");g.setAttribute("data-n",filter==="blog"?show.length:0);g.innerHTML="";
+ if(!show.length){g.innerHTML='<p class="pempty">'+(filter==="blog"?"No blog posts yet.":"No notes right now.")+'</p>';return}
+ show.forEach(function(p,i){g.appendChild(filter==="notes"?WP.notice(p,i):WP.card(p,WP.appFor(p,apps),i))})}
 $("filt").addEventListener("click",function(e){var b=e.target.closest("button[data-f]");if(!b)return;filter=b.getAttribute("data-f");renderList()});
 function renderOne(id){var p=live().filter(function(x){return x.id===id})[0],w=one.firstElementChild;
  if(!p){w.innerHTML='<div class="pdt"><div class="top"><a class="rb" href="news.html" aria-label="Back to all posts">'+WP.mi("back")+'</a></div><p class="empty">'+(posts.length?"Not found. It may have expired.":"…")+'</p></div>';return}
@@ -85,15 +88,20 @@ document.addEventListener("click",function(e){
  var c=a.closest(".pc"),art=c&&c.querySelector(".art");if(art)art.style.viewTransitionName="post-art"});
 addEventListener("hashchange",route);addEventListener("popstate",route);
 
+var postsDone=false,appsDone=false,listed=false;
+function openPost(){return /^#\/post\/\d+/.test(location.hash)}
+function maybe(){if(postsDone&&appsDone&&!listed){listed=true;renderList()}}
 function use(j){posts=(j&&j.posts||[]).filter(function(p){return p&&p.id&&p.html!=null&&p.created});posts.sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)||Date.parse(b.created)-Date.parse(a.created)});
-renderList();routeNow()}
+postsDone=true;if(openPost())routeNow();maybe()}
 function loadApps(cb){
  function go(c){cb(((c&&c.apps)||[]).map(function(a){return{slug:a.slug,name:a.name,iconUrl:a.iconUrl||""}}))}
  fetch("data/catalog.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(go).catch(function(){var s=null;try{s=JSON.parse(localStorage.getItem("wishy:catalog:v2"))}catch(e){}go(s)})}
+/* placeholders in the same shapes while things load */
+renderFilters(null);$("pgrid").innerHTML=WP.skeleton(3);$("pgrid").setAttribute("data-n",3);
 fetch("data/posts.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){try{localStorage.setItem(POST_KEY,JSON.stringify(j))}catch(e){}use(j)})
  .catch(function(){var s=window.WISHY_POSTS||null;if(!s)try{s=JSON.parse(localStorage.getItem(POST_KEY))}catch(e){}use(s)});
-/* app icons and colours arrive a moment later; cards are drawn again with them (the list only, never an open post) */
-loadApps(function(a){apps=a;if(!posts.length)return;renderList();if(!one.hidden)renderOne(+(location.hash.match(/\d+/)||[0])[0])});
+/* app icons arrive a moment later; the list is drawn once, after both are here (an open post is redrawn with them) */
+loadApps(function(a){apps=a;appsDone=true;if(postsDone&&openPost())renderOne(+(location.hash.match(/\d+/)||[0])[0]);maybe()});
 })();
 </script>
 </body>

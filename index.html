@@ -56,7 +56,7 @@
 <div class="bc b4 rv" style="--d:.24s"><svg class="bs" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path data-ck="5,.16,.84"/></svg><h3>Made for everyone</h3><p>Simple, accessible and light on older devices.</p></div>
 </div></div></section>
 
-<section id="news" hidden style="padding-top:0"><div class="wrap"><div class="nh"><h2 class="rv promise-h">News &amp; notes.</h2><div class="nav2"><button type="button" class="icb" id="rp" aria-label="Scroll news left"><svg class="i" aria-hidden="true"><use href="#i-chevron_left"/></svg></button><button type="button" class="icb" id="rn" aria-label="Scroll news right"><svg class="i" aria-hidden="true"><use href="#i-chevron_right"/></svg></button><a class="btn t" href="news.html">All posts</a></div></div><div class="rail" id="posts"></div></div></section>
+<section id="news" hidden style="padding-top:0"><div class="nband rv"><div class="wrap"><div class="nh"><h2>News &amp; notes.</h2><a class="nall" href="news.html">All posts<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pgrid" id="posts"></div></div></div></section>
 
 <section id="support"><div class="wrap"><div class="give rv"><div><h2>Help keep Wishissue free.</h2><p>Fuel the new update.</p><div class="ggoal" id="goal" hidden><span id="gt"></span><div class="bar"><i id="gf"></i></div></div></div><div class="acts"><a class="btn ink" href="donate.html"><svg class="i" aria-hidden="true"><use href="#i-paid"/></svg>Ways to give</a><a class="icb" id="kofi" href="https://ko-fi.com/wishismachine" target="_blank" rel="noopener" aria-label="Tip on Ko-fi" data-tip="Ko-fi"><svg class="i" aria-hidden="true"><use href="#i-kofi"/></svg></a></div></div></div></section>
 </div>
@@ -502,14 +502,17 @@ function renderSupport(c){c=c||DEF;
 var posts=[],postsReady=false,POST_KEY="wishy:posts:v1",WP=window.WishyPosts;
 function appsLite(){return apps.map(function(a){return{slug:a.slug,name:a.name,iconUrl:iconSrc(a)}})}
 function renderNote(list){WP.bar($("tick"),list)}
+/* show placeholders straight away when there are posts to come, so the area does not pop in late */
+function newsSkeleton(){var s=window.WISHY_POSTS,n=0;try{if(!s)s=JSON.parse(localStorage.getItem(POST_KEY))}catch(e){}
+ n=((s&&s.posts)||[]).filter(function(p){return p&&p.type!=="notification"&&WP.live(p)}).length;if(!n)return;n=Math.min(n,6);
+ $("news").hidden=false;$("posts").setAttribute("data-n",n);$("posts").innerHTML=WP.skeleton(n)}
 function renderPosts(){var list=posts.filter(WP.live),cards=list.filter(function(p){return p.type!=="notification"}),sec=$("news"),rail=$("posts"),al=appsLite(),shown=cards.slice(0,6);
  sec.hidden=!cards.length;
  ["fnews","mnews"].forEach(function(id){var l=$(id);if(l)l.hidden=!cards.length});
- if(rail._d)rail._d();rail.innerHTML="";
+ rail.innerHTML="";
  shown.forEach(function(p,i){rail.appendChild(WP.card(p,WP.appFor(p,al),i))});
- rail.scrollLeft=0;WP.drift(rail);
+ rail.setAttribute("data-n",shown.length);
  renderNote(list)}
-$("rp").onclick=function(){WP.nudge($("posts"),-1)};$("rn").onclick=function(){WP.nudge($("posts"),1)};
 function showPost(id){home.hidden=true;det.hidden=false;scrollTo(0,0);
  var p=posts.filter(function(x){return x.id===id&&WP.live(x)})[0];
  if(!p){box.innerHTML='<div class="pdt"><div class="top"><a class="rb" href="#news" aria-label="Back to news">'+WP.mi("back")+'</a></div><p class="empty">'+(postsReady?"Not found. It may have expired.":"…")+'</p></div>';return}
@@ -537,7 +540,7 @@ var FALLBACK_CFG={owner:"wishissue",title:"Wishissue",apps:[
 {repo:"WishiFiles",name:"Wishi Files",tagline:"A tiny, private file manager for Android TV and phones.",platform:"Android",icon:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect x='0' y='0' width='512' height='512' rx='128' fill='%23FBF6EE' /%3E%3Cpath d='M 76 154 C 76 116 106 86 144 86 L 204 86 C 217 86 229 92 237 102 L 258 130 C 266 140 278 146 291 146 L 396 146 C 418 146 436 164 436 186 L 436 216 L 76 216 Z' fill='%23FFDBCF' /%3E%3Cpath d='M 76 186 C 76 162 96 142 120 142 L 200 142 C 213 142 225 148 233 158 L 252 184 C 260 194 272 200 285 200 L 396 200 C 418 200 436 218 436 240 L 436 384 C 436 408 416 428 392 428 L 120 428 C 96 428 76 408 76 384 Z' fill='%23EBE2D6' stroke='%231F1A16' stroke-width='30' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M 76 186 L 76 150 C 76 114.65 104.65 86 140 86 L 204 86 C 217 86 229 92 237 102 L 258 130 C 266 140 278 146 291 146 L 396 146 C 418 146 436 164 436 186 L 436 240' fill='none' stroke='%231F1A16' stroke-width='30' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='256' cy='312' r='74' fill='%23FFDBCF' stroke='%23A8330F' stroke-width='26' /%3E%3Crect x='215' y='299' width='82' height='26' rx='13' fill='%23A8330F' /%3E%3C/svg%3E"}]};
 function fillIcons(){var m={};FALLBACK_CFG.apps.forEach(function(e){m[e.repo.toLowerCase()]=e.icon});apps.forEach(function(a){if(!a.iconUrl&&m[a.slug])a.iconUrl=m[a.slug]})}
 function offline(){var c=SHELF.normalizeConfig(FALLBACK_CFG);return {cfg:c,apps:c.apps.map(function(e){return SHELF.minimalApp(c,e)})}}
-skeleton();renderSupport(DEF);loadPosts();
+skeleton();renderSupport(DEF);newsSkeleton();loadPosts();
 fetch("donate.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
  j.networks=j.networks&&j.networks.length?j.networks:DEF.networks;j.links=Object.assign({},DEF.links,j.links);renderSupport(j)}).catch(function(){});
 function useConfig(c){cfg=c;
