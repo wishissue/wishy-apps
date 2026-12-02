@@ -166,6 +166,7 @@
   /* ---------- Network picker ---------- */
   function buildTabs() {
     var seg = $('seg');
+    seg.style.setProperty('--n', cfg.networks.length);
     cfg.networks.forEach(function (n, i) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -209,6 +210,7 @@
     current = i;
     var n = cfg.networks[i];
 
+    $('seg').style.setProperty('--i', i);
     $('seg').querySelectorAll('button').forEach(function (b, idx) {
       b.setAttribute('aria-selected', idx === i ? 'true' : 'false');
       b.tabIndex = idx === i ? 0 : -1;
@@ -223,6 +225,7 @@
     wt.appendChild(strong);
     wt.appendChild(document.createTextNode(' (' + n.tag + ')'));
     resetCopy();
+    if (userAction) animateIn($('addr'), [{ opacity: 0 }, { opacity: 1 }]);
 
     var box = $('qr');
     loadQr(n).then(function (text) {

@@ -140,3 +140,27 @@ a.ib.nav-back:active{transform:scale(.92)}
 .dn-seg:active{scale:.97 .93}
 .dn-tool,a.ib.nav-back{transition:border-radius var(--rad),background-color var(--fx),color var(--fx),transform var(--liq),scale var(--liq)}
 .dn-tool:active,a.ib.nav-back:active{scale:.92 .88}
+
+/* ===== Patch 04 ===== */
+/* full-width tonal band behind the headline and the goal card: edge to edge, rounded only at the bottom */
+.dn-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--pri-c);border-radius:0 0 clamp(32px,5vw,64px) clamp(32px,5vw,64px)}
+.dn-deco{position:absolute;z-index:-1;pointer-events:none;width:clamp(320px,56vw,820px);right:-12%;top:50%;margin-top:calc(clamp(320px,56vw,820px)/-2);fill:color-mix(in srgb,var(--pri) 11%,transparent);animation:spin 240s linear infinite}
+.dn-hero .thanks{background:var(--s1);color:var(--on)}
+.dn-hero .avatar{border-color:var(--s1)}
+.dn-hero .dn-bar{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+footer{margin-top:clamp(56px,10svh,120px)}
+
+/* the network switch (Tron / Ethereum): its own class now, so the news page's switch no longer leaks in.
+   One pill slides under the selected tab; nothing else moves. */
+.nets{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;width:max-content;max-width:100%;margin:0 auto;padding:3px;border-radius:var(--pill);background:var(--s3)}
+.nets::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--n,2));border-radius:var(--pill);background:var(--s1);translate:calc(var(--i,0)*100%) 0;transition:translate 380ms var(--e-liq-m)}
+.nets button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 18px 0 12px;border:0;border-radius:var(--pill);background:none;color:var(--on-v);font:600 13px/1 var(--font);cursor:pointer;transition:color var(--fx)}
+.nets button:hover{color:var(--on)}
+.nets button[aria-selected="true"]{background:none;color:var(--on)}
+.nets button:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.nets .net{flex:none;width:20px;height:20px;color:inherit}
+@media(prefers-reduced-motion:reduce){.nets::before{transition:none}.dn-deco{animation:none}}
+
+/* calmer pop-ups and presses on this page */
+.sheet-body{scale:.96 .94}
+.dn-tool:active,a.ib.nav-back:active{scale:.94 .9}

@@ -239,7 +239,7 @@
     if (!dlg || !dlg.open || dlg.classList.contains('out')) return;
     if (reduced) { dlg.close(); return; }
     dlg.classList.remove('in'); dlg.classList.add('out');
-    setTimeout(function () { dlg.classList.remove('out'); if (dlg.open) dlg.close(); }, 230);
+    setTimeout(function () { if (dlg.open) dlg.close(); dlg.classList.remove('out'); }, 320);
   }
   function sheet(p, from) {
     var l = safe(p.link), b = l ? brand(l) : null, r, o, x, y;
@@ -248,6 +248,7 @@
       dlg.className = 'nsheet';
       dlg.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });
       dlg.addEventListener('click', function (e) { if (e.target === dlg || (e.target.closest && e.target.closest('.ns-x'))) shut(); });
+      dlg.addEventListener('close', function () { dlg.classList.remove('out', 'in'); });
       document.body.appendChild(dlg);
     }
     if (typeof dlg.showModal !== 'function') { location.hash = '#/post/' + p.id; return; } /* very old browsers: the post page instead */
@@ -349,10 +350,32 @@
   function clear(el) { if (el._ro) { el._ro.disconnect(); el._ro = null; } el.hidden = true; el.innerHTML = ''; el.removeAttribute('data-pid'); }
   var DIS_KEY = 'wishy:dismissed';
   function dismissed() { try { return JSON.parse(localStorage.getItem(DIS_KEY)) || []; } catch (e) { return []; } }
+  function idle(el, list, again) {
+    if (el.getAttribute('data-pid') === 'idle' && !el.hidden) return;
+    if (el._ro) { el._ro.disconnect(); el._ro = null; }
+    el.setAttribute('data-pid', 'idle');
+    el.className = 'tick idle' + (again ? ' swapin' : '');
+    el.hidden = false;
+    el.innerHTML = '<span class="tk-cap l" aria-hidden="true">' + mi('bell') + '</span>' +
+      '<span class="tk-idle">You\u2019re all caught up</span>' +
+      '<span class="tk-cap r"><button type="button" class="tk-undo">Show again</button></span>';
+    el.querySelector('.tk-undo').onclick = function () {
+      var g = dismissed().filter(function (k) { return !list.some(function (x) { return x.type === 'notification' && k === x.id + ':' + x.updated; }); });
+      try { localStorage.setItem(DIS_KEY, JSON.stringify(g)); } catch (e) { /* storage unavailable: fine */ }
+      el.setAttribute('data-pid', '');
+      el.classList.add('leave');
+      setTimeout(function () { bar(el, list); }, reduced ? 0 : 200);
+    };
+  }
   function bar(el, list) {
-    var gone = dismissed(), d = dockFor(el), p, id, again = el.classList.contains('bye');
+    var gone = dismissed(), d = dockFor(el), p, id, again = el.classList.contains('leave');
     p = list.filter(function (x) { return x.type === 'notification' && gone.indexOf(x.id + ':' + x.updated) < 0; })[0];
-    if (!p) { clear(el); setDock(d, false); clear(d); return; }
+    if (!p) {
+      setDock(d, false); clear(d);
+      /* every notice was dismissed: the strip itself stays, quiet, with a way to bring the notices back */
+      if (list.some(function (x) { return x.type === 'notification'; })) idle(el, list, again); else clear(el);
+      return;
+    }
     id = p.id + ':' + p.updated;
     if (el.getAttribute('data-pid') === id && !el.hidden) return; /* already showing this one: do not restart it */
     el.setAttribute('data-pid', id);
@@ -361,12 +384,12 @@
       try { localStorage.setItem(DIS_KEY, JSON.stringify(g.slice(-50))); } catch (e) { /* storage unavailable: fine */ }
       if (reduced) { bar(el, list); return; }
       /* exit: the strip folds shut and the floating copy sinks away, then the next notice (if any) takes its place */
-      el.classList.add('bye');
+      el.classList.add('leave');
       setDock(d, false);
-      setTimeout(function () { bar(el, list); }, 460);
+      setTimeout(function () { bar(el, list); }, 260);
     }
     ticker(el, p, onDismiss);
-    if (again) { el.classList.add('hi'); }
+    if (again) { el.classList.add('swapin'); }
     ticker(d, p, onDismiss);
     if (d._check) requestAnimationFrame(d._check);
   }

@@ -891,3 +891,148 @@ dialog#dlg[open] .opts .opt,dialog#dlg[open] .more a{animation:up var(--liq-s) c
 }
 .art .blob,.art .bi,.art .bp,.art .bl{translate:none}
 .pc:active .blob{rotate:12deg;scale:1}
+
+/* ===== Calm pass (Patch 03) =====
+   Bold, stable, rigid, with one gentle liquid settle. Rules of this pass:
+   1. One spring family, barely overshooting (3-6%), shorter distances, shorter times.
+   2. Few things move at once: constant loops only run on hover; reveals use small offsets and short staggers.
+   3. Backdrops fade by opacity only. Blur is never animated and the backdrop is never scaled
+      (that was the ghost box: the backdrop shrank into a box while fading out).
+   4. Power is kept where an action leaves the page (big CTAs keep their shape change); quiet controls only press slightly. */
+:root{
+--e-liq:cubic-bezier(.3,1.1,.4,1);--e-liq-m:cubic-bezier(.25,1.06,.4,1);--e-liq-s:cubic-bezier(.2,1,.3,1);--e-press:cubic-bezier(.2,0,0,1);
+--liq:260ms var(--e-liq);--liq-m:360ms var(--e-liq-m);--liq-s:500ms var(--e-liq-s);--press:90ms var(--e-press);--rad:200ms var(--e-press);
+--fast:260ms var(--e-liq);--sp:340ms var(--e-liq-m);--slow:480ms var(--e-liq-s)}
+
+/* reveals: short, soft rise, no squash */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+@keyframes seatin{from{opacity:0;transform:scale(.85) rotate(-8deg)}}
+@keyframes phin{from{opacity:0;scale:.96}}
+@keyframes dout{to{opacity:0;transform:scale(.97)}}
+@keyframes noteup{from{opacity:0;translate:0 8px}}
+@keyframes iconin{from{scale:.85;opacity:0}}
+@keyframes blobin{from{scale:.8;rotate:-20deg;opacity:0}}
+@keyframes hb{0%,100%{scale:1}35%{scale:1.12}60%{scale:1.03}}
+@keyframes drift{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.rv,.dc>*,.pdt>*{transform-origin:50% 50%}
+.nsheet.in>*{animation:up 320ms var(--out) calc(60ms + var(--k,0)*30ms) backwards}
+
+/* backdrops: opacity only, blur is static, never scaled. This is the ghost-box fix. */
+@keyframes bdin{from{opacity:0}}
+@keyframes bdout{to{opacity:0}}
+@keyframes fade{from{opacity:0}}
+.nsheet::backdrop,dialog#dlg::backdrop{background:rgba(18,12,9,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nsheet.in::backdrop,dialog#dlg[open]::backdrop{animation:bdin 300ms var(--e-press) backwards}
+.nsheet.out::backdrop,dialog#dlg.out::backdrop{animation:bdout 180ms var(--e-press) forwards}
+.scrim{-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);transition:opacity .25s var(--e-press)}
+
+/* a note opens: a soft grow from the tapped row, one gentle settle */
+@keyframes nsin{0%{opacity:0;scale:.92 .88}60%{opacity:1;scale:1.015 .99}100%{scale:1 1}}
+@keyframes nsout{to{opacity:0;scale:.96 .94}}
+.nsheet.in{animation:nsin 360ms var(--e-press) both}
+.nsheet.out{animation:nsout 180ms var(--e-press) both}
+
+/* download dialog */
+dialog#dlg[open]{animation:pop var(--liq-m) both}
+dialog#dlg.out{animation:dout 180ms var(--e-press) forwards}
+dialog#dlg[open] .opt.best{animation:up var(--liq-s) .04s backwards}
+dialog#dlg[open] .opts .opt,dialog#dlg[open] .more a{animation:up var(--liq-s) calc(.06s + var(--n,0)*30ms) backwards}
+/* the phone sheet slides up on a plain ease-out: a bounce would open a gap under it */
+@media(max-width:600px){dialog#dlg[open]{animation:sheetin 380ms var(--out) both}dialog#dlg.out{animation:sheetout 200ms var(--e-press) forwards}}
+
+/* news switch (Blogs / Notes): the pill stretches a little on its way across and settles, nothing more */
+@keyframes liqa{0%{scale:.97 .94}35%{scale:1.1 .96}70%{scale:.99 1.02}100%{scale:1 1}}
+@keyframes liqb{0%{scale:.97 .94}35%{scale:1.1 .96}70%{scale:.99 1.02}100%{scale:1 1}}
+.seg::before{transition:translate 400ms var(--e-liq-m),scale 200ms var(--e-liq)}
+.seg.press::before{scale:.97 .94;transition:translate 400ms var(--e-liq-m),scale 120ms var(--e-press)}
+.seg.liq-a::before,.seg.liq-b::before{animation-duration:420ms;animation-timing-function:var(--e-press)}
+.seg button:active{transform:scale(.97,.94)}
+
+/* the doc strips: small moves, no squash-and-stretch */
+@keyframes dockin{from{opacity:0;translate:0 24px;scale:.97}}
+@keyframes dockout{to{opacity:0;translate:0 24px;scale:.97}}
+.tick.dock.on{animation:dockin 420ms var(--out) both}
+.tick.dock.off{animation:dockout 260ms var(--e-press) both}
+@keyframes tkoff{to{opacity:0;translate:0 -30%}}
+@keyframes tickbye{0%{height:56px}100%{height:0;opacity:0}}
+.tick.bye{animation-duration:360ms}
+.tick.bye>*{animation-duration:200ms}
+
+/* the menu: drops out of the logo, a short settle, the links follow */
+.drop{transform:translateY(-6px) scale(.94,.8)}
+.drop a{transform:translateY(6px) scale(.98,.94)}
+.drop.open a{transition:background-color var(--fx),color var(--fx),opacity .25s calc(var(--i)*.025s + .04s),transform var(--liq-m) calc(var(--i)*.025s + .04s)}
+
+/* the theme switch keeps its look, with a lighter squeeze */
+.tgl:active .th{scale:1.08 .9}
+
+/* press: a small squeeze, bigger only on the icon buttons */
+.btn:active,.acts .btn:active,.icb:active,.ib:active,.back:active,.pdt .rb:active,.ns-x:active,.tk-x:active,.sa:active,.vw-nav:active:not(:disabled),.opts .opt:active,.shots2 button:active,.logo:active{scale:.98 .96}
+.icb:active,.ib:active,.ns-x:active,.tk-x:active,.sa:active,.pdt .rb:active{scale:.94 .92}
+.app:active,.pc:active,.nc:active{scale:.985 .97}
+.ns-l:active{scale:.98 .95}
+
+/* focal points: news banners and background shapes only move when you are on them */
+.art,.art::before{animation:none}
+.pcw.in .blob{animation:blobin .6s var(--out) backwards}
+.pc:hover .art,.pc:hover .art::before{animation:dots 24s linear infinite}
+.pdt .art,.pdt .art::before{animation:none}
+.deco{animation:drift 16s ease-in-out infinite,spin 120s linear infinite}
+.sdeco{animation:drift 22s ease-in-out infinite,spin 200s linear infinite}
+.dx svg{animation:drift 18s ease-in-out infinite,spin 160s linear infinite}
+.dx.b svg{animation-direction:normal,reverse}
+.sb.a{animation:spin 220s linear infinite}
+.sb.b{animation:spin 180s linear infinite reverse}
+.bs{transition:rotate 700ms var(--e-press),scale 700ms var(--e-press)}
+
+/* hover: less travel, calm shapes, quiet siblings only dim a little */
+@media(hover:hover){
+.app:hover{translate:0 -3px;border-radius:32px 28px 32px 28px}
+.grid:has(.app:hover) .app:not(:hover){filter:saturate(.8)}
+.app:hover .go{rotate:-45deg}
+.app:hover h3{translate:2px 0}
+.nc:hover{translate:0 -1px}
+.nc:hover .lgb,.ns-l:hover .lgb{rotate:-4deg;scale:1.04;border-radius:12px}
+.nc:hover .nb{rotate:-6deg}
+.pc:hover .blob{rotate:12deg}
+.icb:hover{border-radius:36%}
+.btn.big:hover .fb>svg:first-child{rotate:20deg;scale:1.03}
+.btn.sup:hover .hrt>svg:first-child{rotate:14deg;scale:1.03}
+footer a:hover{translate:2px 0}
+#getbtn:hover .i,.opt.best:hover .go svg{animation-duration:1.2s}
+}
+
+/* view transitions (theme change, opening a post): same calm timing */
+::view-transition-group(*){animation-duration:440ms;animation-timing-function:var(--e-press)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s;animation-timing-function:var(--e-press)}
+
+/* ===== Patch 04 ===== */
+/* app grid: hovering one app softly desaturates the others again; the focus follows the pointer quickly */
+.app,.js .app.rv,.js .app.rv.in{transition:scale var(--liq),filter 110ms var(--e-press) 60ms,translate var(--liq-m),border-radius var(--rad),opacity .4s var(--e-press),transform .45s var(--e-press)}
+@media(hover:hover){
+.grid:has(.app:hover) .app{transition-delay:0s,0s,0s,0s,0s,0s}
+.grid:has(.app:hover) .app:not(:hover){filter:saturate(.45)}
+}
+
+/* opening a news article: slow and calm. The note pop-up grows gently, the post page takes its time. */
+@keyframes nsin{0%{opacity:0;scale:.94 .9}100%{opacity:1;scale:1 1}}
+@keyframes nsout{to{opacity:0;scale:.97 .95}}
+.nsheet.in{animation:nsin 640ms var(--out) both}
+.nsheet.out{animation:nsout 300ms var(--e-press) both}
+.nsheet.in::backdrop{animation:bdin 520ms var(--e-press) backwards}
+.nsheet.out::backdrop{animation:bdout 300ms var(--e-press) forwards}
+.nsheet.in>*{animation:up 520ms var(--out) calc(140ms + var(--k,0)*70ms) backwards}
+.pdt>*{animation:up 640ms var(--out) calc(var(--k,0)*90ms) backwards}
+html.vt-post::view-transition-group(post-art){animation-duration:900ms;animation-timing-function:cubic-bezier(.22,.8,.25,1)}
+html.vt-post::view-transition-old(root),html.vt-post::view-transition-new(root){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,0,0,1)}
+
+/* the notice strip after its notice is dismissed: the strip stays, quiet, with a way back */
+.tick.leave>*{animation:tkoff 220ms var(--e-press) forwards}
+.tick.swapin>*{animation:fade 320ms var(--e-press) backwards}
+.tk-idle{flex:1;min-width:0;padding:0 8px;font:800 17px/1 var(--font);letter-spacing:-.02em;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-undo{height:36px;padding:0 16px;border:0;border-radius:var(--pill);background:color-mix(in srgb,var(--on-ink) 14%,transparent);color:var(--on-ink);font:700 13px/1 var(--font);cursor:pointer;transition:background-color var(--fx),scale var(--liq)}
+.tk-undo:active{scale:.96}
+.tk-undo:focus-visible{outline:3px solid var(--on-ink);outline-offset:2px}
+@media(hover:hover){.tk-undo:hover{background:color-mix(in srgb,var(--on-ink) 24%,transparent)}}

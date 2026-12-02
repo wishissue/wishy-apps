@@ -327,7 +327,7 @@ function renderTiles(){grid.innerHTML="";heroArt();
 /* ---------- detail page ---------- */
 var dlg=$("dlg");
 /* closing plays a short exit, so open and close feel the same every time */
-function shut(){if(!dlg.open||dlg.classList.contains("out"))return;if(calm){dlg.close();return}dlg.classList.add("out");setTimeout(function(){dlg.classList.remove("out");dlg.close()},180)}
+function shut(){if(!dlg.open||dlg.classList.contains("out"))return;if(calm){dlg.close();return}dlg.classList.add("out");setTimeout(function(){dlg.close();dlg.classList.remove("out")},200)}
 dlg.addEventListener("click",function(e){if(e.target===dlg)shut()});
 dlg.addEventListener("cancel",function(e){e.preventDefault();shut()});
 dlg.querySelector("form").addEventListener("submit",function(e){e.preventDefault();shut()});
@@ -479,7 +479,7 @@ var lastKind="home",routed=0;
 function kindOf(){return /^#\/post\//.test(location.hash)?"post":/^#\/app\//.test(location.hash)?"app":"home"}
 /* opening or leaving a post morphs; everything else stays instant */
 function route(){var k=kindOf(),vt=routed&&k!==lastKind&&(k==="post"||lastKind==="post")&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
- routed=1;lastKind=k;if(vt)document.startViewTransition(routeNow);else routeNow()}
+ routed=1;lastKind=k;if(vt){var rt=document.documentElement,tr;rt.classList.add("vt-post");tr=document.startViewTransition(routeNow);tr.finished.then(function(){rt.classList.remove("vt-post")},function(){rt.classList.remove("vt-post")})}else routeNow()}
 function routeNow(){closeViewer(true);var pm=location.hash.match(/^#\/post\/(\d+)/);if(pm){showPost(+pm[1]);return}var m=location.hash.match(/^#\/app\/([^/?#]+)/),k=null;
  if(m){try{k=decodeURIComponent(m[1]).toLowerCase()}catch(e){k=m[1].toLowerCase()}}
  if(k){home.hidden=true;det.hidden=false;scrollTo(0,0);
