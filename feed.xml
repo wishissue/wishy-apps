@@ -5,8 +5,33 @@
   <link href="https://wishissue.github.io/wishy-apps/"/>
   <link rel="self" type="application/atom+xml" href="https://wishissue.github.io/wishy-apps/feed.xml"/>
   <id>https://wishissue.github.io/wishy-apps/</id>
-  <updated>2026-11-30T04:32:48.000Z</updated>
+  <updated>2026-12-02T05:21:22.904Z</updated>
   <author><name>Wishissue</name></author>
+  <entry>
+    <title>Wishi Files is getting a native Material look</title>
+    <link href="https://wishissue.github.io/wishy-apps/#/post/2"/>
+    <id>https://wishissue.github.io/wishy-apps/#/post/2</id>
+    <published>2026-12-02T05:21:22.904Z</published>
+    <updated>2026-12-02T05:21:22.904Z</updated>
+    <category term="blog"/>
+    <summary type="text">A new look for Wishi Files is on the way. I&#39;m rebuilding its interface to feel like a truly native Material 3 Expressive app: warm tonal surfaces, rounded shapes and bolder,…</summary>
+    <content type="html">&lt;p&gt;A new look for &lt;strong&gt;Wishi Files&lt;/strong&gt; is on the way. I&amp;#39;m rebuilding its interface to feel like a truly native Material 3 Expressive app: warm tonal surfaces, rounded shapes and bolder, calmer type.&lt;/p&gt;
+&lt;h4&gt;What&amp;#39;s changing&lt;/h4&gt;
+&lt;ul&gt;&lt;li&gt;A friendlier, more expressive interface that follows your light or dark theme&lt;/li&gt;&lt;li&gt;Smoother, springier motion that respects reduced-motion settings&lt;/li&gt;&lt;li&gt;Same tiny size, same promise: no ads, no accounts, no cloud&lt;/li&gt;&lt;/ul&gt;
+&lt;h4&gt;When&lt;/h4&gt;
+&lt;p&gt;Soon. It&amp;#39;s still in progress, and I&amp;#39;ll post here as soon as the first build is ready to try.&lt;/p&gt;
+&lt;div class=&quot;pics n1&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/wishissue/wishifiles/main/images/wishifiles1.svg&quot; alt=&quot;Wishi Files is getting a native Material look 1&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/div&gt;&lt;p&gt;&lt;a href=&quot;https://wishissue.github.io/wishy-apps/#/app/wishifiles&quot;&gt;See Wishi Files&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Example notification</title>
+    <link href="https://wishissue.github.io/wishy-apps/#/post/1"/>
+    <id>https://wishissue.github.io/wishy-apps/#/post/1</id>
+    <published>2026-12-02T05:21:22.841Z</published>
+    <updated>2026-12-02T05:21:22.841Z</updated>
+    <category term="notification"/>
+    <summary type="text">This is how a notice looks on the site. Tap the × to dismiss it. It also disappears on its own after 14 days.</summary>
+    <content type="html">&lt;p&gt;This is how a notice looks on the site. Tap the × to dismiss it. It also disappears on its own after 14 days.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>WishyClip 1.2.17</title>
     <link href="https://github.com/wishissue/WishyClip/releases/tag/v1.2.17"/>

@@ -36,6 +36,8 @@ function main() {
   const releases = readJSON(file('data', 'releases.json'), { repos: {} });
 
   writeIfChanged(file('data', 'posts.json'), JSON.stringify(store, null, 2) + '\n');
+  // Same data as a script, so the page also works when index.html is opened straight from disk (file://).
+  writeIfChanged(file('data', 'posts.js'), 'window.WISHY_POSTS = ' + JSON.stringify(store) + ';\n');
   writeIfChanged(file('POSTS.md'), posts.indexMarkdown(store));
   writeIfChanged(file('feed.xml'), buildFeed(config, catalog.apps || [], releases.repos || {}, posts.ordered(store)));
   // Reset only after everything above worked.

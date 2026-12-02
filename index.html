@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,800;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
+<script src="data/posts.js"></script>
 <style>
 /* app cards: calmer, shorter, less to read */
 .grid .app{min-height:clamp(210px,26vh,260px);gap:6px}
@@ -33,7 +34,7 @@
 <span class="sp"></span>
 <button class="tgl" id="tgl" data-theme-toggle type="button" role="switch" aria-checked="false" aria-label="Dark theme"><svg class="th" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path data-ck="8,.14,.84"/></svg></button>
 <a class="btn sm sup" href="donate.html" aria-label="Support"><span class="hrt"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path data-ck="9,.075,1"/></svg><svg class="i" aria-hidden="true"><use href="#i-favorite"/></svg></span>Support</a>
-<div class="drop" id="drop" role="menu"><a role="menuitem" href="#apps" style="--i:0">Apps</a><a role="menuitem" href="#story" style="--i:1">Story</a><a role="menuitem" href="#promise" style="--i:2">Promise</a><hr><a role="menuitem" data-l="discord" href="https://discord.com/invite/B5scEa987Y" target="_blank" rel="noopener" style="--i:3">Discord</a><a role="menuitem" data-l="youtube" href="https://www.youtube.com/@wishismachine" target="_blank" rel="noopener" style="--i:4">YouTube</a><a role="menuitem" data-l="github" href="https://github.com/wishissue" target="_blank" rel="noopener" style="--i:5">GitHub</a></div>
+<div class="drop" id="drop" role="menu"><a role="menuitem" href="#apps" style="--i:0">Apps</a><a role="menuitem" href="#story" style="--i:1">Story</a><a role="menuitem" href="#promise" style="--i:2">Promise</a><a role="menuitem" href="#news" id="mnews" hidden style="--i:3">News</a><hr><a role="menuitem" data-l="discord" href="https://discord.com/invite/B5scEa987Y" target="_blank" rel="noopener" style="--i:3">Discord</a><a role="menuitem" data-l="youtube" href="https://www.youtube.com/@wishismachine" target="_blank" rel="noopener" style="--i:4">YouTube</a><a role="menuitem" data-l="github" href="https://github.com/wishissue" target="_blank" rel="noopener" style="--i:5">GitHub</a></div>
 </nav></div></header>
 
 <main id="top" tabindex="-1">
@@ -45,8 +46,6 @@
 
 <section id="apps"><div class="wrap"><div class="shd"><h2>Pick an app.<br>Install it.</h2></div><div class="grid" id="grid" aria-live="polite"></div></div></section>
 
-<section id="news" hidden style="padding-bottom:0"><div class="wrap"><div class="shd"><h2 class="rv">News.</h2></div><div class="posts" id="posts"></div></div></section>
-
 <section id="story"><div class="sband"><svg class="sdeco" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path data-ck="9,.075,1"/></svg><div class="wrap sw"><div class="story"><h2 class="rv">I built these for people like me.</h2><div class="tx rv" style="--d:.1s"><p>Every useful app wanted a subscription, my data, or both. So I started making the tools I wished existed and gave them away.</p><p>Everything is open source. Check how it works, copy it, or send a fix. I never collect your information, so I have nothing to sell. The apps stay free, and they keep going because people choose to chip in.</p></div></div></div></div></section>
 
 <section id="promise"><div class="wrap"><h2 class="rv promise-h">What you can count on.</h2><div class="bento">
@@ -56,7 +55,9 @@
 <div class="bc b4 rv" style="--d:.24s"><svg class="bs" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path data-ck="5,.16,.84"/></svg><h3>Made for everyone</h3><p>Simple, accessible and light on older devices.</p></div>
 </div></div></section>
 
-<section id="support"><div class="wrap"><div class="give rv"><div><h2>Help keep Wishissue free.</h2><p>Feel the new update.</p><div class="ggoal" id="goal" hidden><span id="gt"></span><div class="bar"><i id="gf"></i></div></div></div><div class="acts"><a class="btn ink" href="donate.html"><svg class="i" aria-hidden="true"><use href="#i-paid"/></svg>Ways to give</a><a class="icb" id="kofi" href="https://ko-fi.com/wishismachine" target="_blank" rel="noopener" aria-label="Tip on Ko-fi" data-tip="Ko-fi"><svg class="i" aria-hidden="true"><use href="#i-kofi"/></svg></a></div></div></div></section>
+<section id="news" hidden style="padding-top:0"><div class="wrap"><h2 class="rv promise-h">News &amp; notes.</h2><div class="posts" id="posts"></div></div></section>
+
+<section id="support"><div class="wrap"><div class="give rv"><div><h2>Help keep Wishissue free.</h2><p>Fuel the new update.</p><div class="ggoal" id="goal" hidden><span id="gt"></span><div class="bar"><i id="gf"></i></div></div></div><div class="acts"><a class="btn ink" href="donate.html"><svg class="i" aria-hidden="true"><use href="#i-paid"/></svg>Ways to give</a><a class="icb" id="kofi" href="https://ko-fi.com/wishismachine" target="_blank" rel="noopener" aria-label="Tip on Ko-fi" data-tip="Ko-fi"><svg class="i" aria-hidden="true"><use href="#i-kofi"/></svg></a></div></div></div></section>
 </div>
 <section id="detail" hidden><div class="wrap"></div></section>
 </main>
@@ -311,9 +312,9 @@ function platIcon(p){p=String(p||"");return /tv/i.test(p)?"tv":/android/i.test(p
 function platIcons(p){p=String(p||"");var o=[];if(/android/i.test(p))o.push("android");if(/tv/i.test(p))o.push("tv");if(/web/i.test(p))o.push("language");if(/windows/i.test(p))o.push("desktop_windows");if(/linux/i.test(p))o.push("terminal");return o}
 function platChip(p,cls){var o=platIcons(p);if(!p)return"";return o.length?'<span class="pf pi'+(cls?" "+cls:"")+'" role="img" aria-label="'+esc(p)+'" title="'+esc(p)+'">'+o.map(function(n){return ic(n)}).join("")+'</span>':'<span class="pf'+(cls?" "+cls:"")+'">'+esc(p)+'</span>'}
 function chips(a){return platChip(a.platform)+[a.version,a.beta?"Beta":""].filter(Boolean).map(function(t){return"<span>"+esc(t)+"</span>"}).join("")}
-/* app cards stay light: icon, name, one short line and a single version chip. Platforms live on the detail page. */
+/* app cards stay light: icon, name and one short line. Version, platform and dates live on the detail page. */
 function brief(t){t=String(t||"").trim();var m=t.match(/^.+?[.!?](\s|$)/);return (m?m[0]:t).trim().replace(/\.$/,"")}
-function tileChips(a){var t=[a.version,a.beta?"Beta":""].filter(Boolean);return t.length?'<div class="chips">'+t.map(function(x){return"<span>"+esc(x)+"</span>"}).join("")+'</div>':""}
+function tileChips(a){return""}
 function tile(a,i){var el=document.createElement("a");el.className="app rv t"+(i%3);el.setAttribute("data-slug",a.slug);el.href="#/app/"+a.slug;
  el.innerHTML=seat(a)+'<span class="go">'+ic("arrow_forward")+'</span><h3>'+esc(a.name)+'</h3><p class="tg">'+esc(brief(a.tagline))+'</p>'+tileChips(a);paint(el,a);return el}
 function heroArt(){var st=$("stage");if(!st)return;[].forEach.call(st.querySelectorAll(".ph"),function(n){n.remove()})}
@@ -347,7 +348,7 @@ var curApp=null,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function openDl(a){curApp=a;dlg.classList.remove("t0","t1","t2");dlg.classList.add(tone(a));dlg.setAttribute("data-slug",a.slug);paint(dlg,a);
  dlg.classList.remove("ok");
  var dl=(a.downloads||[]).slice(),best=dl.filter(function(d){return d.url===a.primary.href})[0]||dl[0],
- sub=[a.platform,a.version].filter(Boolean).join(" \u00b7 ");
+ sub=a.platform||"";
  $("dh").innerHTML=seat(a,"sm")+'<div><h3 id="dt">Get '+esc(a.name)+'</h3><p>'+esc(sub)+'</p></div>';
  if(best){$("best").outerHTML='<a class="opt best" id="best" data-dl="1" href="'+esc(best.url)+'"><span class="oi">'+ic(OSI[best.os]||OSI.Other)+'</span><span class="ot"><b>'+esc(best.os==="Other"?"Download":best.os)+'</b><small>'+esc(["Recommended",SHELF.formatSize(best.size)].filter(Boolean).join(" \u00b7 "))+'</small></span><span class="go">'+ic("download")+'</span></a>'}
  else $("best").outerHTML='<a class="opt best" id="best" href="'+esc(a.primary.href)+'"><span class="oi">'+ic("download")+'</span><span class="ot"><b>'+esc(a.primary.long)+'</b><small>From GitHub</small></span><span class="go">'+ic("download")+'</span></a>';
@@ -375,7 +376,7 @@ dlg.addEventListener("close",function(){dlg.classList.remove("ok")});
 function fb(n){return'<span class="fb"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path d="'+flowerPath(9,.075,1)+'"/></svg>'+ic(n)+'</span>'}
 function iconLink(href,n,tip){return'<a class="icb" href="'+esc(href)+'" target="_blank" rel="noopener" aria-label="'+tip+'" data-tip="'+tip+'">'+ic(n)+'</a>'}
 function page(a){closeViewer(true);var dl=a.downloads||[];
- var stats=[["Version",a.version],["Updated",a.updated?SHELF.timeAgo(a.updated):""],["License",a.license]].filter(function(r){return r[1]}).map(function(r){return '<div><b'+(r[0]==="License"?' class="nw"':'')+'>'+esc(r[1])+'</b><small>'+r[0]+'</small></div>'}).join("");
+ var ver=String(a.version||"").slice(0,18),fine=[ver,a.updated?"Updated "+SHELF.timeAgo(a.updated):"",a.license].filter(Boolean).map(esc).join(" \u00b7 ");
  var back='<div class="ah" style="--k:0"><a class="icb" href="#apps" aria-label="All apps" data-tip="All apps">'+ic("arrow_back")+'</a>'+platChip(a.platform,"big")+(a.beta?'<span class="pf big beta">Beta</span>':"")+'<span class="ahs">'+seat(a,"sm")+'</span></div>';
  var openOnly=a.primary.external&&!dl.length,
   dlBtn=openOnly?'<a class="btn big" href="'+esc(a.primary.href)+'" target="_blank" rel="noopener">'+fb("open_in_new")+'<span class="bl">Open app</span></a>':'<button class="btn big" type="button" id="getbtn">'+fb("download")+'<span class="bl">Download</span></button>';
@@ -383,7 +384,7 @@ function page(a){closeViewer(true);var dl=a.downloads||[];
  var strip=shots.length?'<div class="shotw"><div class="shots2" id="strip">'+shots.map(function(s,i){return '<button type="button" style="--k:'+i+'" aria-label="View screenshot '+(i+1)+' of '+shots.length+'"><img src="'+esc(s.url)+'" alt="'+esc(s.alt||a.name+" screenshot "+(i+1))+'" decoding="async"></button>'}).join("")+'</div><button type="button" class="sa l" aria-label="Previous screenshots" hidden>'+ic("chevron_left")+'</button><button type="button" class="sa r" aria-label="Next screenshots" hidden>'+ic("chevron_right")+'</button></div>':'';
  box.innerHTML='<div class="dt '+tone(a)+'" data-slug="'+esc(a.slug)+'"><div class="dc">'+back+'<h1 style="--k:2"><span>Get yourself</span> <em>'+esc(a.name)+'.</em></h1>'+
  ((a.tagline||about)?'<p class="lede" style="--k:3">'+esc(about||a.tagline)+'</p>':'')+
- '<div class="acts" style="--k:4">'+dlBtn+iconLink(a.repoUrl,"code","Source code")+(a.releasesUrl?iconLink(a.releasesUrl,"sell","Releases"):"")+'</div><div class="stats" style="--k:5">'+stats+'</div></div>'+
+ '<div class="acts" style="--k:4">'+dlBtn+iconLink(a.repoUrl,"code","Source code")+(a.releasesUrl?iconLink(a.releasesUrl,"sell","Releases"):"")+'</div>'+(fine?'<p class="fine" style="--k:5">'+fine+'</p>':"")+'</div>'+
  '<div class="db"><div class="dx a"><svg viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path d="'+flowerPath(8,.17,.84)+'"/></svg></div><div class="dx b"><svg viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path d="'+flowerPath(5,.16,.84)+'"/></svg></div><div class="lg">'+seat(a,"xl")+'</div>'+strip+'</div></div>';
  paint(box.querySelector(".dt"),a);
  var gb=$("getbtn");if(gb)gb.onclick=function(){
@@ -498,38 +499,40 @@ var MS={bell:"notifications",campaign:"campaign",article:"article",clock:"schedu
 function mi(n){return '<svg class="mi" aria-hidden="true"><use href="#i-'+MS[n]+'"/></svg>'}
 /* scalloped "cookie" shape: r = 1 + a*cos(n*t) */
 function cookie(n,a){return flowerPath(n,a,1)}
-function kind(p){return p.type==="notification"?{n:8,a:.07,i:"bell",t:"Notice"}:p.type==="blog"?{n:10,a:.05,i:"article",t:"Blog"}:{n:6,a:.1,i:"campaign",t:"Update"}}
-function shape(p,soft){var k=kind(p);return '<span class="sh'+(soft?" soft":"")+'" title="'+k.t+'" role="img" aria-label="'+k.t+'"><svg class="ck" viewBox="-1.2 -1.2 2.4 2.4" aria-hidden="true"><path d="'+cookie(k.n,k.a)+'"/></svg>'+mi(k.i)+'</span>'}
+function kind(p){return p.type==="notification"?{i:"bell",t:"Notice"}:p.type==="blog"?{i:"article",t:"Blog"}:{i:"campaign",t:"Update"}}
+function shape(p){var k=kind(p);return '<span class="tag">'+mi(k.i)+k.t+'</span>'}
 function kc(p){return p.type==="notification"||p.type==="blog"?p.type:"post"}
 function live(p){return !p.expires||Date.parse(p.expires)>Date.now()}
 function ago(iso){var s=(Date.now()-Date.parse(iso))/1000,m=s/60,h=m/60,d=h/24;if(s<90)return"now";if(m<60)return Math.round(m)+"m";if(h<24)return Math.round(h)+"h";if(d<7)return Math.round(d)+"d";return new Date(iso).toLocaleDateString(undefined,{month:"short",day:"numeric"})}
 function mins(p){var w=String(p.body||"").trim().split(/\s+/).length;return Math.max(1,Math.round(w/200))}
 function meta(p){return '<time class="tm" datetime="'+esc(p.created)+'" title="'+esc(new Date(p.created).toLocaleString())+'">'+ago(p.created)+'</time>'+(p.type==="blog"?'<span class="tm" title="Reading time">'+mi("clock")+mins(p)+' min</span>':"")+(p.pinned?'<span class="tm" title="Pinned">'+mi("pin")+'</span>':"")}
 function pbtn(p){return safe(p.link)?'<a class="btn sm" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.button||"Open")+mi("open")+'</a>':""}
-function postCard(p,i){var el=document.createElement("article"),blog=p.type==="blog";el.className="pc rv k-"+kc(p)+" "+(blog?"blog":"short")+" "+esc(p.type);el.style.setProperty("--d",(.04+i*.06)+"s");
- if(blog){var c=p.images&&safe(p.images[0])?'<a class="cv wvimg" href="#/post/'+p.id+'" tabindex="-1" aria-hidden="true"><img src="'+esc(p.images[0])+'" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>':"";
-  el.innerHTML=c+'<div class="pi"><div class="ph">'+shape(p)+meta(p)+'<span class="sp"></span><a class="go" href="#/post/'+p.id+'" aria-label="Read: '+esc(p.title)+'">'+mi("next")+'</a></div><h3><a href="#/post/'+p.id+'">'+esc(p.title)+'</a></h3><p class="ex">'+esc(p.excerpt||"")+'</p></div>';
- }else{el.innerHTML='<div class="pi"><div class="ph">'+shape(p)+meta(p)+'</div>'+(p.title?'<h3><a href="#/post/'+p.id+'">'+esc(p.title)+'</a></h3>':"")+'<div class="pb">'+(p.html||"")+'</div>'+pbtn(p)+'</div>'}
+function postCard(p,i){var el=document.createElement("article"),blog=p.type==="blog",img=blog&&p.images&&safe(p.images[0]),head='<div class="pm">'+shape(p)+meta(p)+'</div>',href='#/post/'+p.id;
+ el.className="pc rv k-"+kc(p)+" "+(blog?"blog":"short");el.style.setProperty("--d",(.04+i*.06)+"s");
+ el.innerHTML=blog?'<div class="px">'+head+'<h3><a href="'+href+'">'+esc(p.title)+'</a></h3><p class="ex">'+esc(p.excerpt||"")+'</p><span class="rd">Read post'+mi("next")+'</span></div>'+(img?'<img class="th" src="'+esc(p.images[0])+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':"")
+  :'<div class="px">'+head+(p.title?'<h3><a href="'+href+'">'+esc(p.title)+'</a></h3>':"")+'<div class="pb">'+(p.html||"")+'</div>'+pbtn(p)+'</div>';
  return el}
-function renderPosts(){var list=posts.filter(live),sec=$("news"),box2=$("posts");
- sec.hidden=!list.length;box2.innerHTML="";
- list.slice(0,6).forEach(function(p,i){var c=postCard(p,i);box2.appendChild(c);reveal(c)});
+function renderPosts(){var list=posts.filter(live),cards=list.filter(function(p){return p.type!=="notification"}),sec=$("news"),box2=$("posts");
+ sec.hidden=!cards.length;box2.innerHTML="";
+ ["fnews","mnews"].forEach(function(id){var l=$(id);if(l)l.hidden=!cards.length});
+ cards.slice(0,6).forEach(function(p,i){var c=postCard(p,i);box2.appendChild(c);reveal(c)});
  renderNote(list)}
 function dismissed(){try{return JSON.parse(localStorage.getItem(DIS_KEY))||[]}catch(e){return[]}}
 function renderNote(list){var n=$("note"),gone=dismissed(),p=list.filter(function(x){return x.type==="notification"&&gone.indexOf(x.id+":"+x.updated)<0})[0];
  if(!p){n.hidden=true;n.innerHTML="";return}
- n.hidden=false;n.innerHTML='<div role="status" class="k-notification">'+shape(p)+'<a class="nb" href="#/post/'+p.id+'">'+esc(p.title||p.excerpt)+'</a><button type="button" aria-label="Dismiss">'+mi("close")+'</button></div>';
+ var t=p.title?'<b>'+esc(p.title)+'</b>'+(p.excerpt&&p.excerpt!==p.title?'<small>'+esc(p.excerpt)+'</small>':""):'<b>'+esc(p.excerpt)+'</b>';
+ n.hidden=false;n.innerHTML='<div role="status" class="k-notification"><span class="nd" aria-hidden="true">'+mi("bell")+'</span><a class="nb" href="#/post/'+p.id+'">'+t+'</a><button type="button" aria-label="Dismiss notification" title="Dismiss">'+mi("close")+'</button></div>';
  n.querySelector("button").onclick=function(){var d=dismissed();d.push(p.id+":"+p.updated);try{localStorage.setItem(DIS_KEY,JSON.stringify(d.slice(-50)))}catch(e){}renderNote(list)}}
 function showPost(id){home.hidden=true;det.hidden=false;scrollTo(0,0);
  var back='<a class="rb" href="#news" aria-label="Back to news">'+mi("back")+'</a>',p=posts.filter(function(x){return x.id===id&&live(x)})[0];
  if(!p){box.innerHTML='<div class="pdt"><div class="top">'+back+'</div><p class="empty" style="margin-top:28px">'+(postsReady?"Not found. It may have expired.":"…")+'</p></div>';return}
- var hero=p.type==="blog"&&p.images&&safe(p.images[0])?'<img class="hero-img" src="'+esc(p.images[0])+'" alt="" decoding="async" onerror="this.remove()">':"";
+ var hero=p.type==="blog"&&p.images&&safe(p.images[0])?'<img class="hero-img" src="'+esc(p.images[0])+'" alt="" decoding="async" onload="if(this.naturalWidth<this.naturalHeight*1.4)this.classList.add(\'sq\')" onerror="this.remove()">':"";
  box.innerHTML='<article class="pdt k-'+kc(p)+(hero?" hasHero":"")+'"><div class="top">'+back+shape(p)+meta(p)+'</div>'+(p.title?'<h1>'+esc(p.title)+'</h1>':"")+hero+'<div class="pb">'+(p.html||"")+'</div>'+pbtn(p)+'</article>';
  document.title=(p.title||p.excerpt||"News")+" — "+((cfg&&cfg.title)||"Wishissue")}
 function loadPosts(){
  function use(j){posts=(j&&j.posts||[]).filter(function(p){return p&&p.id&&p.html!=null&&p.created});posts.sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)||Date.parse(b.created)-Date.parse(a.created)});postsReady=true;renderPosts();if(/^#\/post\//.test(location.hash))route()}
  fetch("data/posts.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){try{localStorage.setItem(POST_KEY,JSON.stringify(j))}catch(e){}use(j)})
- .catch(function(){var s=null;try{s=JSON.parse(localStorage.getItem(POST_KEY))}catch(e){}use(s)})}
+ .catch(function(){var s=window.WISHY_POSTS||null;if(!s)try{s=JSON.parse(localStorage.getItem(POST_KEY))}catch(e){}use(s)})}
 
 /* ---------- boot ---------- */
 var FALLBACK_CFG={owner:"wishissue",title:"Wishissue",apps:[
