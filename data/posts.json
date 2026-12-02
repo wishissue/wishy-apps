@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "next": 4,
+  "next": 5,
   "posts": [
     {
       "id": 2,
@@ -33,6 +33,23 @@
       "expires": "2027-01-01T05:50:39.134Z",
       "html": "<p>If you are an artist and are willing to give your art to the community, please contact me on Discord.</p>",
       "excerpt": "If you are an artist and are willing to give your art to the community, please contact me on Discord."
+    },
+    {
+      "id": 4,
+      "type": "blog",
+      "title": "Wishi Files now has a Material 3 Expressive look",
+      "body": "**Wishi Files** now has a brand-new **Material 3 Expressive** look, and it's out now.\n\n## What's new\n\n- A friendlier, more expressive interface with warm tonal surfaces, rounded shapes and bolder, calmer type\n- Follows your light or dark theme automatically\n- Smoother, springier motion that respects reduced-motion settings\n- Same tiny size, same promise: no ads, no accounts, no cloud\n\n## Get it\n\nUpdate Wishi Files to the latest version, or grab it from the app page. If you spot anything that looks off, tell me on Discord and I'll fix it.\n--",
+      "images": [
+        "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/wishifiles1.svg"
+      ],
+      "link": "https://wishissue.github.io/wishy-apps/#/app/wishifiles",
+      "button": "See Wishi Files",
+      "pinned": false,
+      "created": "2026-12-02T13:19:42.016Z",
+      "updated": "2026-12-02T13:19:42.016Z",
+      "expires": null,
+      "html": "<p><strong>Wishi Files</strong> now has a brand-new <strong>Material 3 Expressive</strong> look, and it&#39;s out now.</p>\n<h4>What&#39;s new</h4>\n<ul><li>A friendlier, more expressive interface with warm tonal surfaces, rounded shapes and bolder, calmer type</li><li>Follows your light or dark theme automatically</li><li>Smoother, springier motion that respects reduced-motion settings</li><li>Same tiny size, same promise: no ads, no accounts, no cloud</li></ul>\n<h4>Get it</h4>\n<p>Update Wishi Files to the latest version, or grab it from the app page. If you spot anything that looks off, tell me on Discord and I&#39;ll fix it.<br>--</p>\n<div class=\"pics n1\"><img src=\"https://raw.githubusercontent.com/wishissue/wishifiles/main/images/wishifiles1.svg\" alt=\"Wishi Files now has a Material 3 Expressive look 1\" loading=\"lazy\" decoding=\"async\"></div>",
+      "excerpt": "Wishi Files now has a brand-new Material 3 Expressive look, and it's out now. What's new A friendlier, more expressive interface with warm tonal surfaces, rounded shapes and…"
     }
   ]
 }

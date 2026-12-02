@@ -5,8 +5,23 @@
   <link href="https://wishissue.github.io/wishy-apps/"/>
   <link rel="self" type="application/atom+xml" href="https://wishissue.github.io/wishy-apps/feed.xml"/>
   <id>https://wishissue.github.io/wishy-apps/</id>
-  <updated>2026-12-02T05:50:39.134Z</updated>
+  <updated>2026-12-02T13:19:42.016Z</updated>
   <author><name>Wishissue</name></author>
+  <entry>
+    <title>Wishi Files now has a Material 3 Expressive look</title>
+    <link href="https://wishissue.github.io/wishy-apps/#/post/4"/>
+    <id>https://wishissue.github.io/wishy-apps/#/post/4</id>
+    <published>2026-12-02T13:19:42.016Z</published>
+    <updated>2026-12-02T13:19:42.016Z</updated>
+    <category term="blog"/>
+    <summary type="text">Wishi Files now has a brand-new Material 3 Expressive look, and it&#39;s out now. What&#39;s new A friendlier, more expressive interface with warm tonal surfaces, rounded shapes and…</summary>
+    <content type="html">&lt;p&gt;&lt;strong&gt;Wishi Files&lt;/strong&gt; now has a brand-new &lt;strong&gt;Material 3 Expressive&lt;/strong&gt; look, and it&amp;#39;s out now.&lt;/p&gt;
+&lt;h4&gt;What&amp;#39;s new&lt;/h4&gt;
+&lt;ul&gt;&lt;li&gt;A friendlier, more expressive interface with warm tonal surfaces, rounded shapes and bolder, calmer type&lt;/li&gt;&lt;li&gt;Follows your light or dark theme automatically&lt;/li&gt;&lt;li&gt;Smoother, springier motion that respects reduced-motion settings&lt;/li&gt;&lt;li&gt;Same tiny size, same promise: no ads, no accounts, no cloud&lt;/li&gt;&lt;/ul&gt;
+&lt;h4&gt;Get it&lt;/h4&gt;
+&lt;p&gt;Update Wishi Files to the latest version, or grab it from the app page. If you spot anything that looks off, tell me on Discord and I&amp;#39;ll fix it.&lt;br&gt;--&lt;/p&gt;
+&lt;div class=&quot;pics n1&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/wishissue/wishifiles/main/images/wishifiles1.svg&quot; alt=&quot;Wishi Files now has a Material 3 Expressive look 1&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/div&gt;&lt;p&gt;&lt;a href=&quot;https://wishissue.github.io/wishy-apps/#/app/wishifiles&quot;&gt;See Wishi Files&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>I&#39;m looking for an artist to design a new logo for WishyClip</title>
     <link href="https://wishissue.github.io/wishy-apps/#/post/3"/>
