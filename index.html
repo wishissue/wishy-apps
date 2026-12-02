@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 <script src="data/posts.js"></script>
+<script src="posts-ui.js"></script>
 <style>
 /* app cards: calmer, shorter, less to read */
 .grid .app{min-height:clamp(210px,26vh,260px);gap:6px}
@@ -34,7 +35,7 @@
 <span class="sp"></span>
 <button class="tgl" id="tgl" data-theme-toggle type="button" role="switch" aria-checked="false" aria-label="Dark theme"><svg class="th" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path data-ck="8,.14,.84"/></svg></button>
 <a class="btn sm sup" href="donate.html" aria-label="Support"><span class="hrt"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path data-ck="9,.075,1"/></svg><svg class="i" aria-hidden="true"><use href="#i-favorite"/></svg></span>Support</a>
-<div class="drop" id="drop" role="menu"><a role="menuitem" href="#apps" style="--i:0">Apps</a><a role="menuitem" href="#story" style="--i:1">Story</a><a role="menuitem" href="#promise" style="--i:2">Promise</a><a role="menuitem" href="#news" id="mnews" hidden style="--i:3">News</a><hr><a role="menuitem" data-l="discord" href="https://discord.com/invite/B5scEa987Y" target="_blank" rel="noopener" style="--i:3">Discord</a><a role="menuitem" data-l="youtube" href="https://www.youtube.com/@wishismachine" target="_blank" rel="noopener" style="--i:4">YouTube</a><a role="menuitem" data-l="github" href="https://github.com/wishissue" target="_blank" rel="noopener" style="--i:5">GitHub</a></div>
+<div class="drop" id="drop" role="menu"><a role="menuitem" href="#apps" style="--i:0">Apps</a><a role="menuitem" href="#story" style="--i:1">Story</a><a role="menuitem" href="#promise" style="--i:2">Promise</a><a role="menuitem" href="news.html" id="mnews" hidden style="--i:3">News</a><hr><a role="menuitem" data-l="discord" href="https://discord.com/invite/B5scEa987Y" target="_blank" rel="noopener" style="--i:3">Discord</a><a role="menuitem" data-l="youtube" href="https://www.youtube.com/@wishismachine" target="_blank" rel="noopener" style="--i:4">YouTube</a><a role="menuitem" data-l="github" href="https://github.com/wishissue" target="_blank" rel="noopener" style="--i:5">GitHub</a></div>
 </nav></div></header>
 
 <main id="top" tabindex="-1">
@@ -42,7 +43,7 @@
 <div class="hero wrap"><div class="hcopy"><h1 class="rv" style="--d:0s">Free to use, free to <em>create.</em></h1>
 <div class="hero-foot"><div class="cta rv" style="--d:.12s"><a class="btn big" href="#apps"><span class="fb"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path data-ck="9,.075,1"/></svg><svg class="i" aria-hidden="true"><use href="#i-apps"/></svg></span>See the apps</a><a class="btn big sec" href="#story"><span class="fb"><svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><path data-ck="9,.075,1"/></svg><svg class="i" aria-hidden="true"><use href="#i-article"/></svg></span>My story</a></div></div></div><div class="stage" id="stage" aria-hidden="true"></div></div>
 
-<div id="note" class="note wrap" hidden></div>
+<div id="tick" class="tick" hidden></div>
 
 <section id="apps"><div class="wrap"><div class="shd"><h2>Pick an app.<br>Install it.</h2></div><div class="grid" id="grid" aria-live="polite"></div></div></section>
 
@@ -55,7 +56,7 @@
 <div class="bc b4 rv" style="--d:.24s"><svg class="bs" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path data-ck="5,.16,.84"/></svg><h3>Made for everyone</h3><p>Simple, accessible and light on older devices.</p></div>
 </div></div></section>
 
-<section id="news" hidden style="padding-top:0"><div class="wrap"><h2 class="rv promise-h">News &amp; notes.</h2><div class="posts" id="posts"></div></div></section>
+<section id="news" hidden style="padding-top:0"><div class="wrap"><div class="nh"><h2 class="rv promise-h">News &amp; notes.</h2><div class="nav2"><button type="button" class="icb" id="rp" aria-label="Scroll news left"><svg class="i" aria-hidden="true"><use href="#i-chevron_left"/></svg></button><button type="button" class="icb" id="rn" aria-label="Scroll news right"><svg class="i" aria-hidden="true"><use href="#i-chevron_right"/></svg></button><a class="btn t" href="news.html">All posts</a></div></div><div class="rail" id="posts"></div></div></section>
 
 <section id="support"><div class="wrap"><div class="give rv"><div><h2>Help keep Wishissue free.</h2><p>Fuel the new update.</p><div class="ggoal" id="goal" hidden><span id="gt"></span><div class="bar"><i id="gf"></i></div></div></div><div class="acts"><a class="btn ink" href="donate.html"><svg class="i" aria-hidden="true"><use href="#i-paid"/></svg>Ways to give</a><a class="icb" id="kofi" href="https://ko-fi.com/wishismachine" target="_blank" rel="noopener" aria-label="Tip on Ko-fi" data-tip="Ko-fi"><svg class="i" aria-hidden="true"><use href="#i-kofi"/></svg></a></div></div></div></section>
 </div>
@@ -63,7 +64,7 @@
 </main>
 
 <footer><div class="wrap"><div class="fg">
-<div><h4>Quick links</h4><a href="#apps">Apps</a><a href="#news" id="fnews" hidden>News</a><a href="#story">Story</a><a href="#promise">Promise</a><a href="donate.html">Support</a></div>
+<div><h4>Quick links</h4><a href="#apps">Apps</a><a href="news.html" id="fnews" hidden>News</a><a href="#story">Story</a><a href="#promise">Promise</a><a href="donate.html">Support</a></div>
 <div><h4>Elsewhere</h4><a data-l="discord" href="https://discord.com/invite/B5scEa987Y" target="_blank" rel="noopener">Discord</a><a data-l="youtube" href="https://www.youtube.com/@wishismachine" target="_blank" rel="noopener">YouTube</a><a data-l="github" href="https://github.com/wishissue" target="_blank" rel="noopener">GitHub</a><a href="feed.xml">Updates (RSS)</a></div>
 <div><h4>Apps</h4><span id="fapps"></span></div></div>
 <div class="wm" aria-hidden="true">wishissue</div>
@@ -474,7 +475,12 @@ function endDrag(e){if(!pt||e.pointerId!==pt.id)return;var p=pt;pt=null;
  var dt=Math.max(1,Date.now()-p.t);if(Math.abs(p.dx)>vs.clientWidth*.15||Math.abs(p.dx)/dt>.45)goTo(V.i+(p.dx<0?1:-1))}
 vs.addEventListener("pointerup",endDrag);vs.addEventListener("pointercancel",endDrag);
 
-function route(){closeViewer(true);var pm=location.hash.match(/^#\/post\/(\d+)/);if(pm){showPost(+pm[1]);return}var m=location.hash.match(/^#\/app\/([^/?#]+)/),k=null;
+var lastKind="home",routed=0;
+function kindOf(){return /^#\/post\//.test(location.hash)?"post":/^#\/app\//.test(location.hash)?"app":"home"}
+/* opening or leaving a post morphs; everything else stays instant */
+function route(){var k=kindOf(),vt=routed&&k!==lastKind&&(k==="post"||lastKind==="post")&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
+ routed=1;lastKind=k;if(vt)document.startViewTransition(routeNow);else routeNow()}
+function routeNow(){closeViewer(true);var pm=location.hash.match(/^#\/post\/(\d+)/);if(pm){showPost(+pm[1]);return}var m=location.hash.match(/^#\/app\/([^/?#]+)/),k=null;
  if(m){try{k=decodeURIComponent(m[1]).toLowerCase()}catch(e){k=m[1].toLowerCase()}}
  if(k){home.hidden=true;det.hidden=false;scrollTo(0,0);
   if(!ready){box.innerHTML='<a class="back" href="#apps">'+ic("arrow_back")+'All apps</a><p class="empty">Loading…</p>';return}
@@ -491,48 +497,35 @@ function renderSupport(c){c=c||DEF;
  var g=+c.goal;if(g>0){var r=Math.max(0,+c.raised||0),cs=c.currency||"$";$("goal").hidden=false;$("gt").textContent=cs+r+" of "+cs+g+(c.month?" in "+c.month:"");requestAnimationFrame(function(){$("gf").style.width=Math.min(100,r/g*100)+"%"})}
  setLinks(c.links)}
 
-/* ---------- news, posts and notices (data/posts.json) ---------- */
-var posts=[],postsReady=false,POST_KEY="wishy:posts:v1",DIS_KEY="wishy:dismissed";
-/* Material Symbols Rounded (Apache 2.0), 960 grid */
-/* post icons come from the Material Symbols sprite */
-var MS={bell:"notifications",campaign:"campaign",article:"article",clock:"schedule",pin:"keep",open:"open_in_new",close:"close",back:"arrow_back",next:"arrow_forward"};
-function mi(n){return '<svg class="mi" aria-hidden="true"><use href="#i-'+MS[n]+'"/></svg>'}
-/* scalloped "cookie" shape: r = 1 + a*cos(n*t) */
-function cookie(n,a){return flowerPath(n,a,1)}
-function kind(p){return p.type==="notification"?{i:"bell",t:"Notice"}:p.type==="blog"?{i:"article",t:"Blog"}:{i:"campaign",t:"Update"}}
-function shape(p){var k=kind(p);return '<span class="tag">'+mi(k.i)+k.t+'</span>'}
-function kc(p){return p.type==="notification"||p.type==="blog"?p.type:"post"}
-function live(p){return !p.expires||Date.parse(p.expires)>Date.now()}
-function ago(iso){var s=(Date.now()-Date.parse(iso))/1000,m=s/60,h=m/60,d=h/24;if(s<90)return"now";if(m<60)return Math.round(m)+"m";if(h<24)return Math.round(h)+"h";if(d<7)return Math.round(d)+"d";return new Date(iso).toLocaleDateString(undefined,{month:"short",day:"numeric"})}
-function mins(p){var w=String(p.body||"").trim().split(/\s+/).length;return Math.max(1,Math.round(w/200))}
-function meta(p){return '<time class="tm" datetime="'+esc(p.created)+'" title="'+esc(new Date(p.created).toLocaleString())+'">'+ago(p.created)+'</time>'+(p.type==="blog"?'<span class="tm" title="Reading time">'+mi("clock")+mins(p)+' min</span>':"")+(p.pinned?'<span class="tm" title="Pinned">'+mi("pin")+'</span>':"")}
-function pbtn(p){return safe(p.link)?'<a class="btn sm" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.button||"Open")+mi("open")+'</a>':""}
-function postCard(p,i){var el=document.createElement("article"),blog=p.type==="blog",img=blog&&p.images&&safe(p.images[0]),head='<div class="pm">'+shape(p)+meta(p)+'</div>',href='#/post/'+p.id;
- el.className="pc rv k-"+kc(p)+" "+(blog?"blog":"short");el.style.setProperty("--d",(.04+i*.06)+"s");
- el.innerHTML=blog?'<div class="px">'+head+'<h3><a href="'+href+'">'+esc(p.title)+'</a></h3><p class="ex">'+esc(p.excerpt||"")+'</p><span class="rd">Read post'+mi("next")+'</span></div>'+(img?'<img class="th" src="'+esc(p.images[0])+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':"")
-  :'<div class="px">'+head+(p.title?'<h3><a href="'+href+'">'+esc(p.title)+'</a></h3>':"")+'<div class="pb">'+(p.html||"")+'</div>'+pbtn(p)+'</div>';
- return el}
-function renderPosts(){var list=posts.filter(live),cards=list.filter(function(p){return p.type!=="notification"}),sec=$("news"),box2=$("posts");
- sec.hidden=!cards.length;box2.innerHTML="";
+/* ---------- news, posts and notices (data/posts.json) ----------
+   Drawing lives in posts-ui.js (shared with news.html). Here: the notice bar, the rail, and opening a post. */
+var posts=[],postsReady=false,POST_KEY="wishy:posts:v1",WP=window.WishyPosts;
+function appsLite(){return apps.map(function(a){return{slug:a.slug,name:a.name,iconUrl:iconSrc(a)}})}
+function renderNote(list){WP.bar($("tick"),list)}
+function renderPosts(){var list=posts.filter(WP.live),cards=list.filter(function(p){return p.type!=="notification"}),sec=$("news"),rail=$("posts"),al=appsLite(),shown=cards.slice(0,6);
+ sec.hidden=!cards.length;
  ["fnews","mnews"].forEach(function(id){var l=$(id);if(l)l.hidden=!cards.length});
- cards.slice(0,6).forEach(function(p,i){var c=postCard(p,i);box2.appendChild(c);reveal(c)});
+ if(rail._d)rail._d();rail.innerHTML="";
+ shown.forEach(function(p,i){rail.appendChild(WP.card(p,WP.appFor(p,al),i))});
+ rail.scrollLeft=0;WP.drift(rail);
  renderNote(list)}
-function dismissed(){try{return JSON.parse(localStorage.getItem(DIS_KEY))||[]}catch(e){return[]}}
-function renderNote(list){var n=$("note"),gone=dismissed(),p=list.filter(function(x){return x.type==="notification"&&gone.indexOf(x.id+":"+x.updated)<0})[0];
- if(!p){n.hidden=true;n.innerHTML="";return}
- var t=p.title?'<b>'+esc(p.title)+'</b>'+(p.excerpt&&p.excerpt!==p.title?'<small>'+esc(p.excerpt)+'</small>':""):'<b>'+esc(p.excerpt)+'</b>';
- n.hidden=false;n.innerHTML='<div role="status" class="k-notification"><span class="nd" aria-hidden="true">'+mi("bell")+'</span><a class="nb" href="#/post/'+p.id+'">'+t+'</a><button type="button" aria-label="Dismiss notification" title="Dismiss">'+mi("close")+'</button></div>';
- n.querySelector("button").onclick=function(){var d=dismissed();d.push(p.id+":"+p.updated);try{localStorage.setItem(DIS_KEY,JSON.stringify(d.slice(-50)))}catch(e){}renderNote(list)}}
+$("rp").onclick=function(){WP.nudge($("posts"),-1)};$("rn").onclick=function(){WP.nudge($("posts"),1)};
 function showPost(id){home.hidden=true;det.hidden=false;scrollTo(0,0);
- var back='<a class="rb" href="#news" aria-label="Back to news">'+mi("back")+'</a>',p=posts.filter(function(x){return x.id===id&&live(x)})[0];
- if(!p){box.innerHTML='<div class="pdt"><div class="top">'+back+'</div><p class="empty" style="margin-top:28px">'+(postsReady?"Not found. It may have expired.":"…")+'</p></div>';return}
- var hero=p.type==="blog"&&p.images&&safe(p.images[0])?'<img class="hero-img" src="'+esc(p.images[0])+'" alt="" decoding="async" onload="if(this.naturalWidth<this.naturalHeight*1.4)this.classList.add(\'sq\')" onerror="this.remove()">':"";
- box.innerHTML='<article class="pdt k-'+kc(p)+(hero?" hasHero":"")+'"><div class="top">'+back+shape(p)+meta(p)+'</div>'+(p.title?'<h1>'+esc(p.title)+'</h1>':"")+hero+'<div class="pb">'+(p.html||"")+'</div>'+pbtn(p)+'</article>';
+ var p=posts.filter(function(x){return x.id===id&&WP.live(x)})[0];
+ if(!p){box.innerHTML='<div class="pdt"><div class="top"><a class="rb" href="#news" aria-label="Back to news">'+WP.mi("back")+'</a></div><p class="empty">'+(postsReady?"Not found. It may have expired.":"…")+'</p></div>';return}
+ box.innerHTML=WP.detail(p,WP.appFor(p,appsLite()),{back:"#news",backLabel:"Back to news",all:true});WP.harden(box);
  document.title=(p.title||p.excerpt||"News")+" — "+((cfg&&cfg.title)||"Wishissue")}
+/* a card's art grows into the post's header: both carry the same view-transition name for the moment of the click */
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-post]");if(!a)return;
+ [].forEach.call(document.querySelectorAll(".art"),function(n){n.style.viewTransitionName=""});
+ var c=a.closest(".pc"),art=c&&c.querySelector(".art");if(art)art.style.viewTransitionName="post-art"});
 function loadPosts(){
- function use(j){posts=(j&&j.posts||[]).filter(function(p){return p&&p.id&&p.html!=null&&p.created});posts.sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)||Date.parse(b.created)-Date.parse(a.created)});postsReady=true;renderPosts();if(/^#\/post\//.test(location.hash))route()}
+ function use(j){posts=(j&&j.posts||[]).filter(function(p){return p&&p.id&&p.html!=null&&p.created});posts.sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)||Date.parse(b.created)-Date.parse(a.created)});postsReady=true;
+  renderNote(posts.filter(WP.live));if(ready)renderPosts(); /* the notice shows at once; cards wait for the app icons so they are drawn only once */
+  if(/^#\/post\//.test(location.hash))route()}
  fetch("data/posts.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){try{localStorage.setItem(POST_KEY,JSON.stringify(j))}catch(e){}use(j)})
  .catch(function(){var s=window.WISHY_POSTS||null;if(!s)try{s=JSON.parse(localStorage.getItem(POST_KEY))}catch(e){}use(s)})}
+function appsReady(){ready=true;renderTiles();if(postsReady)renderPosts();route()}
 
 /* ---------- boot ---------- */
 var FALLBACK_CFG={owner:"wishissue",title:"Wishissue",apps:[
@@ -552,8 +545,8 @@ function useConfig(c){cfg=c;
  $("made").textContent="\u00a9 "+new Date().getFullYear()+" "+(c.title||"Wishissue")}
 SHELF.loadConfig().catch(function(){return SHELF.normalizeConfig(FALLBACK_CFG)}).then(function(c){useConfig(c);
  return SHELF.loadApps().catch(function(){return {apps:c.apps.map(function(e){return SHELF.minimalApp(c,e)})}})}).then(function(r){
- apps=r.apps&&r.apps.length?r.apps:offline().apps;fillIcons();tintAll().then(function(){ready=true;renderTiles();route()})}).catch(function(e){
- console.error(e);apps=offline().apps;fillIcons();tintAll().then(function(){ready=true;renderTiles();route()})});
+ apps=r.apps&&r.apps.length?r.apps:offline().apps;fillIcons();tintAll().then(appsReady)}).catch(function(e){
+ console.error(e);apps=offline().apps;fillIcons();tintAll().then(appsReady)});
 route();
 })();
 </script>
