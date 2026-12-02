@@ -341,20 +341,16 @@
       "iconUrl": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/wishifiles1.svg",
       "shots": [
         {
-          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/tv-home.png",
-          "alt": "Home screen with Files, Transfer, Install, Theme and About tiles"
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/store/banner-2-send-anything.png",
+          "alt": "Send it over: the transfer screen with its QR code, the web page it serves, and received files"
         },
         {
-          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/tv-files.png",
-          "alt": "Storage and shortcuts"
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/store/banner-3-install-safely.png",
+          "alt": "Install safely: the list of app files, compatibility checks, blocked installs and success"
         },
         {
-          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/tv-folder.png",
-          "alt": "Inside a folder"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/tv-transfer.png",
-          "alt": "Transfer"
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/store/banner-4-truly-yours.png",
+          "alt": "Truly yours: the theme picker, the home screen in other themes, and privacy settings"
         }
       ],
       "downloads": [

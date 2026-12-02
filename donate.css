@@ -164,3 +164,7 @@ footer{margin-top:clamp(56px,10svh,120px)}
 /* calmer pop-ups and presses on this page */
 .sheet-body{scale:.96 .94}
 .dn-tool:active,a.ib.nav-back:active{scale:.94 .9}
+
+/* ===== Patch 05 ===== */
+/* on phones and tablets the band hugs its content instead of stretching to a full screen of empty colour */
+@media(max-width:899px){.dgrid{min-height:0;padding-bottom:clamp(36px,9vw,64px)}}

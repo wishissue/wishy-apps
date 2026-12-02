@@ -1036,3 +1036,16 @@ html.vt-post::view-transition-old(root),html.vt-post::view-transition-new(root){
 .tk-undo:active{scale:.96}
 .tk-undo:focus-visible{outline:3px solid var(--on-ink);outline-offset:2px}
 @media(hover:hover){.tk-undo:hover{background:color-mix(in srgb,var(--on-ink) 24%,transparent)}}
+
+/* ===== Patch 05: touch targets ===== */
+/* links and buttons that were under 40px tall get a comfortable finger-sized hit area on touch screens, without changing how they look */
+@media(pointer:coarse){
+footer a{padding:9px 0}
+.nall{padding:13px 8px;margin:-9px -4px}
+.tk-undo{height:40px}
+}
+
+/* ===== Patch 06 ===== */
+/* "You're all caught up": the line box was exactly one font-size tall, so overflow:hidden clipped the descenders (p, g, y).
+   Give it a real line height and a little room, and keep the strip's own height fixed. */
+.tk-idle{line-height:1.4;padding-block:2px}

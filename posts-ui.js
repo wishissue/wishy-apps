@@ -329,21 +329,21 @@
     d.setAttribute('aria-label', 'Notice');
     d.inert = true;
     document.body.appendChild(d);
-    function check(rect) { setDock(d, !el.hidden && !d.hidden && rect.bottom < 0 && rect.height > 0); }
+    function check(rect) { var on = !el.hidden && !d.hidden && rect.bottom < 0 && rect.height > 0; setDock(d, on, !on); }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { var e = es[es.length - 1]; check(e.isIntersecting ? { bottom: 1, height: 1 } : e.boundingClientRect); }).observe(el);
     }
     d._check = function () { check(el.getBoundingClientRect()); };
     return d;
   }
-  function setDock(d, on) {
-    if (on === !!d._on) return;
+  function setDock(d, on, instant) {
+    if (on === !!d._on) { if (instant && !on && d.classList.contains('off')) { clearTimeout(d._t); d.classList.remove('off'); } return; }
     d._on = on;
     clearTimeout(d._t);
     d.inert = !on;
     if (on) { d.classList.remove('off'); d.classList.add('on'); return; }
     d.classList.remove('on');
-    if (reduced) return;
+    if (reduced || instant) { d.classList.remove('off'); return; }
     d.classList.add('off');
     d._t = setTimeout(function () { d.classList.remove('off'); }, 420);
   }
