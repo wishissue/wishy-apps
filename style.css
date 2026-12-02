@@ -329,13 +329,30 @@ html.vw-lock,html.vw-lock body{overflow:hidden}
 .tk-x{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:var(--on-ink);opacity:.7;cursor:pointer;transition:opacity var(--fx),background-color var(--fx),transform var(--fast)}
 .tk-x:active{transform:scale(.9)}
 .tk-x .mi{width:20px;height:20px}
+/* dismissing: the strip folds shut while its contents lift away */
+.tick.bye{animation:tickbye 440ms cubic-bezier(.6,0,.35,1) forwards;pointer-events:none}
+.tick.bye>*{animation:tkoff 260ms cubic-bezier(.4,0,1,1) forwards}
+@keyframes tickbye{0%{height:56px}22%{height:60px}100%{height:0;opacity:0}}
+@keyframes tkoff{to{opacity:0;translate:0 -45%;scale:.92}}
+.tick.hi{animation:tickhi 520ms var(--out) both}
+@keyframes tickhi{from{height:0;opacity:0}}
+/* once the strip is scrolled past, a floating copy docks at the bottom of the screen: springs in, sinks out */
+.tick.dock{position:fixed;z-index:24;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));display:none;width:min(calc(100% - 24px),680px);height:52px;margin-inline:auto;border-radius:var(--pill);contain:none;box-shadow:0 14px 34px -16px rgba(0,0,0,.55)}
+.tick.dock.on,.tick.dock.off{display:flex}
+.tick.dock.on{animation:dockin 640ms cubic-bezier(.25,.8,.3,1) both}
+.tick.dock.off{animation:dockout 400ms cubic-bezier(.5,0,.75,0) both;pointer-events:none}
+@keyframes dockin{0%{opacity:0;translate:0 140%;scale:.6 .45}50%{opacity:1;translate:0 -8%;scale:1.04 .94}75%{translate:0 2%;scale:.99 1.03}100%{translate:0 0;scale:1 1}}
+@keyframes dockout{0%{translate:0 0;scale:1 1}30%{translate:0 -6%;scale:1.03 .94}100%{opacity:0;translate:0 140%;scale:.75 .55}}
+.tick.dock .tk-cap.l{padding-left:16px}
+.tick.dock .tk-cap.r{padding-right:6px}
+.tick.dock .tk-t,.tick.dock .tk-e{font-size:17px}
 
 /* ---- news accent: the site's own plum (tertiary) tokens, so this area is its own section but still the same palette ---- */
 :root{--n-a:var(--ter);--n-on:var(--on-ter);--n-c:var(--ter-c);--n-oc:var(--on-ter-c);--n-band:color-mix(in srgb,var(--ter-c) 62%,var(--bg));--n-dot:color-mix(in srgb,var(--on) 15%,transparent)}
 .mono{font-family:ui-monospace,"SF Mono","Geist Mono",Menlo,Consolas,"Liberation Mono",monospace}
 
 /* ---- banners: a dotted panel, a flower-shaped blob, the picture on top ---- */
-.art{position:relative;overflow:hidden;display:grid;place-items:center;aspect-ratio:7/5;border-radius:28px;background-color:light-dark(#FFFDF9,var(--bg));background-image:radial-gradient(circle,var(--n-dot) 1.3px,transparent 1.7px);background-size:22px 22px;background-position:11px 11px;animation:dots 16s linear infinite}
+.art{position:relative;overflow:hidden;display:grid;place-items:center;aspect-ratio:16/10;border-radius:var(--r-md);background-color:light-dark(#FFFDF9,var(--bg));background-image:radial-gradient(circle,var(--n-dot) 1.3px,transparent 1.7px);background-size:22px 22px;background-position:11px 11px;animation:dots 16s linear infinite}
 @keyframes dots{to{background-position:33px 33px}}
 /* a patch of brighter dots that follows the mouse (mouse only; it needs a hover) */
 .art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,var(--n-a) 1.8px,transparent 2.3px);background-size:22px 22px;background-position:11px 11px;opacity:0;transition:opacity .35s;-webkit-mask-image:radial-gradient(circle 120px at var(--mx,50%) var(--my,50%),#000,transparent);mask-image:radial-gradient(circle 120px at var(--mx,50%) var(--my,50%),#000,transparent);pointer-events:none;animation:dots 16s linear infinite}
@@ -352,28 +369,25 @@ html.vw-lock,html.vw-lock body{overflow:hidden}
 .art .bi{border-radius:22%}
 .art .bl{font:800 clamp(56px,11vw,96px)/1 var(--font);letter-spacing:-.04em;color:var(--n-on)}
 .art.wide{aspect-ratio:2/1;border-radius:36px}
+/* an opened post is for reading: its banner keeps still (no drifting dots, no spinning or melting blob) */
+.pdt .art,.pdt .art::before,.pdt .art .blob{animation:none}
 .art.wide .blob{width:42%}
 .art.wide .bi,.art.wide .bp{width:22%}
 .pm{font:500 12.5px/1.3 ui-monospace,"SF Mono","Geist Mono",Menlo,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--on-v)}
 
-/* ---- the round arrow shared by cards and notes ---- */
-.go{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--s3);color:var(--on);transition:background-color var(--fx),color var(--fx),translate var(--sp),border-radius var(--sp),scale var(--fast)}
-.go .mi{width:22px;height:22px}
+.lgb{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--on-ink);transition:rotate var(--sp),scale var(--fast),border-radius var(--sp)}
+.lgb .mi{width:54%;height:54%}
 
-/* ---- blog cards ---- */
+/* ---- blog cards: the compact card from before (fixed size, centred text), with the reactive banner on top ---- */
 .pcw{min-width:0;display:flex;flex-direction:column}
-.pc{position:relative;flex:1;display:flex;flex-direction:column;gap:14px;padding:10px;border-radius:36px;background:var(--s1);color:var(--on);text-decoration:none;transition:background-color var(--fx),translate var(--sp),scale var(--fast)}
+.pc{position:relative;flex:1;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:var(--r-lg);background:var(--s2);color:var(--on);text-decoration:none;transition:background-color var(--fx),translate var(--sp),scale var(--fast)}
 .pc:active{scale:.985}
 .pc:active .blob{rotate:16deg;scale:.96}
-.pc:active .go,.nc:active .go{scale:.9}
 .pc:focus-visible{outline:3px solid var(--n-a);outline-offset:3px}
-.pc .px{display:grid;gap:10px;align-content:start;padding:2px 14px 12px;text-align:left}
-.pr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
-.pr time{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-v);white-space:nowrap}
-.chip{min-width:0;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 14px;border-radius:var(--pill);background:var(--s3);color:var(--on-v);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase}
-.pc h3{margin:0;font-size:clamp(23px,2.2vw,27px);line-height:1.12;letter-spacing:-.035em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pf2{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
-.pc .ex{flex:1;min-width:0;margin:0;color:var(--on-v);font-size:15.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .px{display:grid;gap:8px;align-content:start;justify-items:center;text-align:center;padding:12px 14px 16px}
+.pc h3{margin:0;font-size:clamp(21px,2vw,25px);line-height:1.15;letter-spacing:-.03em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .ex{margin:0;color:var(--on-v);font-size:15px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .pm{margin-top:4px;font:600 13px/1.2 var(--font);letter-spacing:.01em;text-transform:none}
 
 /* ---- the news area on the home page: its own tinted band; "All posts" is a small quiet link beside the heading ---- */
 .nband{position:relative;background:var(--n-band);border-radius:clamp(32px,5vw,64px);padding:clamp(40px,6.5vw,88px) 0 clamp(28px,5vw,64px)}
@@ -385,35 +399,17 @@ html.vw-lock,html.vw-lock body{overflow:hidden}
 .nall:focus-visible{outline:3px solid var(--n-a);outline-offset:2px}
 .nband .pgrid{padding:0}
 
-/* ---- the grid of blog cards fills the width; one or two cards become wide, side-by-side cards instead of leaving empty space ---- */
-.pgrid{display:grid;gap:clamp(12px,1.6vw,20px);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-@media(min-width:760px){
-.pgrid[data-n="1"] .pc{flex-direction:row;align-items:stretch}
-.pgrid[data-n="1"] .art{flex:1.15 1 0;aspect-ratio:auto;min-height:clamp(300px,30vw,460px)}
-.pgrid[data-n="1"] .px{flex:1 1 0;align-self:center;padding:clamp(16px,3vw,44px)}
-.pgrid[data-n="1"] .pc h3{font-size:clamp(30px,3.4vw,52px)}
-.pgrid[data-n="1"] .pc .ex{-webkit-line-clamp:4;font-size:clamp(16px,1.4vw,19px)}
-.pgrid[data-n="1"] .art .blob{width:clamp(200px,26vw,380px)}
-.pgrid[data-n="1"] .art .bi,.pgrid[data-n="1"] .art .bp{width:clamp(80px,10vw,150px)}
-.pgrid[data-n="1"] .pf2{margin-top:clamp(8px,2vw,24px)}
-}
-@media(min-width:1180px){
-.pgrid[data-n="2"] .pc{flex-direction:row;align-items:stretch}
-.pgrid[data-n="2"] .art{flex:1 1 0;aspect-ratio:auto;min-height:340px}
-.pgrid[data-n="2"] .px{flex:1 1 0;align-self:center;padding:clamp(16px,2vw,32px)}
-.pgrid[data-n="2"] .pc h3{font-size:clamp(26px,2.4vw,38px)}
-.pgrid[data-n="2"] .art .blob{width:clamp(190px,19vw,300px)}
-.pgrid[data-n="2"] .art .bi,.pgrid[data-n="2"] .art .bp{width:clamp(76px,8vw,120px)}
-}
+/* ---- the grid: cards keep their own size (they never stretch to fill the band); more cards simply wrap into new rows ---- */
+.pgrid{display:grid;gap:clamp(12px,1.6vw,18px);grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),340px));justify-content:start}
 
 /* ---- loading placeholders ---- */
-.sk{display:flex;flex-direction:column;gap:14px;padding:10px 10px 26px;border-radius:36px;background:var(--s1)}
+.sk{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 8px 24px;border-radius:var(--r-lg);background:var(--s2)}
 .sk i{display:block;height:16px;border-radius:var(--pill);background-color:var(--s3);background-image:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--bg) 60%,transparent) 50%,transparent 70%);background-size:240% 100%;animation:shim 1.5s ease-in-out infinite}
-.sk .sk-a{height:auto;aspect-ratio:7/5;border-radius:28px;margin-bottom:6px}
-.sk .sk-l{margin:0 14px;width:calc(100% - 28px)}
+.sk .sk-a{align-self:stretch;height:auto;aspect-ratio:16/10;border-radius:var(--r-md);margin-bottom:8px}
+.sk .sk-l{width:72%}
 .sk .sk-l.s{width:55%}
-.sk-n{flex-direction:row;align-items:center;gap:16px;padding:14px;border-radius:32px}
-.sk-n .sk-c{flex:none;width:52px;height:52px;border-radius:50%}
+.sk-n{flex-direction:row;align-items:center;gap:12px;padding:10px;border-radius:24px;background:var(--s1)}
+.sk-n .sk-c{flex:none;width:40px;height:40px;border-radius:50%}
 .sk-n span{flex:1;display:grid;gap:10px}
 @keyframes shim{from{background-position:160% 0}to{background-position:-60% 0}}
 
@@ -424,26 +420,73 @@ html.vw-lock,html.vw-lock body{overflow:hidden}
 .nhero h1{margin:0;font-size:clamp(46px,9vw,128px);line-height:.98}
 .nhero .lead{margin-top:14px;max-width:46ch;color:var(--on-v);font-size:clamp(16px,1.9vw,20px)}
 .seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;margin-top:clamp(22px,3.5vw,36px);border-radius:var(--pill);background:color-mix(in srgb,var(--bg) 62%,transparent)}
-.seg::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 14px)/2);border-radius:var(--pill);background:var(--n-a);translate:calc(var(--i,0)*(100% + 4px)) 0;transition:translate var(--sp)}
+.seg::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 14px)/2);border-radius:var(--pill);background:var(--n-a);translate:calc(var(--i,0)*(100% + 4px)) 0;scale:1 1;transition:translate 560ms cubic-bezier(.3,1.35,.45,1),scale 260ms cubic-bezier(.3,1.5,.5,1)}
+/* liquid: pressing squeezes the pill, switching stretches it like a drop on its way across, then it wobbles back into shape */
+.seg.press::before{scale:.93 .84;transition:translate 560ms cubic-bezier(.3,1.35,.45,1),scale 160ms cubic-bezier(.2,0,0,1)}
+.seg.liq-a::before{animation:liqa 640ms cubic-bezier(.25,.8,.3,1)}
+.seg.liq-b::before{animation:liqb 640ms cubic-bezier(.25,.8,.3,1)}
+@keyframes liqa{0%{scale:.93 .84}28%{scale:1.38 .74}52%{scale:.9 1.12}72%{scale:1.05 .95}88%{scale:.99 1.02}100%{scale:1 1}}
+@keyframes liqb{0%{scale:.93 .84}28%{scale:1.38 .74}52%{scale:.9 1.12}72%{scale:1.05 .95}88%{scale:.99 1.02}100%{scale:1 1}}
 .seg button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:116px;height:46px;padding:0 22px;border:0;border-radius:var(--pill);background:none;color:var(--on-v);font:700 15px/1 var(--font);cursor:pointer;transition:color var(--fx),transform var(--fast)}
-.seg button:active{transform:scale(.96)}
+.seg button:active{transform:scale(.95,.9)}
 .seg button[aria-pressed=true]{color:var(--n-on)}
 .seg button:focus-visible{outline:3px solid var(--n-a);outline-offset:2px}
 .seg b{font:600 12px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;opacity:.7}
 .npage .pgrid{padding:clamp(22px,3.4vw,40px) 0 clamp(40px,6vw,72px)}
-.pgrid.notes{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.pgrid.notes{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),420px));gap:10px}
+.pgrid.notes>.pcw.in{animation:noteup 520ms var(--out) var(--d,0s) backwards}
+@keyframes noteup{from{opacity:0;translate:0 14px;scale:.96 .9}}
 
-/* ---- notes: one row each, no thumbnail ---- */
-.nc{display:flex;align-items:center;gap:16px;padding:14px;border-radius:32px;background:var(--s1);color:var(--on);text-decoration:none;transition:background-color var(--fx),translate var(--sp),scale var(--fast)}
-.nc:active{scale:.99}
-.nc .nb{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--n-c);color:var(--n-oc)}
-.nc .nb .mi{width:24px;height:24px}
-.nc .nx{flex:1;min-width:0;display:grid;gap:4px;line-height:1.3}
-.nc .nt2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-v)}
-.nc .nx b{font-size:17.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.nc .nd{font-size:14.5px;color:var(--on-v);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.nc .go{width:44px;height:44px}
+/* ---- notes: one small row each; the logo on the right is where its link goes ---- */
+.nc{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:24px;background:var(--s1);color:var(--on);text-decoration:none;transition:background-color var(--fx),translate var(--sp),scale var(--fast),border-radius var(--sp)}
+.nc:active{scale:.98;border-radius:30px}
+.nc .nb{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--n-c);color:var(--n-oc);transition:rotate var(--sp)}
+.nc .nb .mi{width:21px;height:21px}
+.nc .nx{flex:1;min-width:0;display:grid;gap:2px;line-height:1.3}
+.nc .nx b{font-size:15px;font-weight:800;letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nc .nd{font-size:13.5px;color:var(--on-v);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nc .nt2{font:500 11px/1.3 ui-monospace,"SF Mono","Geist Mono",Menlo,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--on-v);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nc:active .lgb{scale:.9}
 .nc:focus-visible{outline:3px solid var(--n-a);outline-offset:3px}
+
+/* ---- a note, opened: a small popup that grows out of the tapped row with a little squash and stretch ---- */
+.nsheet{width:min(calc(100vw - 32px),420px);max-height:min(82vh,600px);overflow:auto;overscroll-behavior:contain;margin:auto;padding:20px 20px 20px;border:0;border-radius:28px;background:var(--s1);color:var(--on)}
+/* the page behind goes soft and dim in the same motion as the popup opening, so the note is all you look at */
+.nsheet::backdrop{background:rgba(18,12,9,.38);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+.nsheet.in{animation:nsin 560ms cubic-bezier(.25,.8,.3,1) both}
+.nsheet.in::backdrop{animation:bdin 560ms cubic-bezier(.25,.8,.3,1) both}
+.nsheet.out{animation:nsout 220ms cubic-bezier(.5,0,.8,.3) both}
+.nsheet.out::backdrop{animation:bdout 220ms cubic-bezier(.5,0,.8,.3) both}
+@keyframes nsin{0%{opacity:0;scale:.5 .3}40%{opacity:1;scale:1.04 .96}65%{scale:.985 1.02}85%{scale:1.005 .995}100%{scale:1 1}}
+@keyframes nsout{0%{scale:1 1}35%{scale:1.03 .95}100%{opacity:0;scale:.7 .45}}
+@keyframes bdin{from{background:rgba(18,12,9,0);-webkit-backdrop-filter:blur(0) saturate(1);backdrop-filter:blur(0) saturate(1)}}
+@keyframes bdout{to{background:rgba(18,12,9,0);-webkit-backdrop-filter:blur(0) saturate(1);backdrop-filter:blur(0) saturate(1)}}
+.nsheet>*{animation:none}
+.nsheet.in>*{animation:up 420ms var(--out) calc(80ms + var(--k,0)*45ms) backwards}
+.nsheet>:nth-child(2){--k:1}.nsheet>:nth-child(3){--k:2}.nsheet>:nth-child(4){--k:3}
+.ns-top{display:flex;align-items:center;gap:10px}
+.ns-top .nb{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--n-c);color:var(--n-oc)}
+.ns-top .nb .mi{width:19px;height:19px}
+.ns-m{flex:1;min-width:0;font:500 11px/1.3 ui-monospace,"SF Mono","Geist Mono",Menlo,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--on-v)}
+.ns-x{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--s3);color:var(--on);cursor:pointer;transition:background-color var(--fx),transform var(--fast),border-radius var(--sp)}
+.ns-x .mi{width:18px;height:18px}
+.ns-x:active{transform:scale(.9);border-radius:12px}
+.ns-h{margin:16px 2px 0;font-size:21px;font-weight:800;line-height:1.28;letter-spacing:-.02em;text-wrap:balance}
+.ns-b{margin:10px 2px 0;font-size:16px;line-height:1.65;color:color-mix(in srgb,var(--on) 86%,var(--on-v))}
+.ns-b>:first-child{margin-top:0}.ns-b>:last-child{margin-bottom:0}
+.ns-b p{margin:0 0 10px}
+.ns-b a{color:var(--n-a)}
+.ns-b img{display:block;max-width:100%;height:auto;border-radius:16px}
+.ns-l{display:flex;align-items:center;gap:12px;margin-top:16px;padding:7px 14px 7px 7px;border-radius:var(--pill);background:var(--s3);color:var(--on);text-decoration:none;transition:background-color var(--fx),scale var(--fast),border-radius var(--sp)}
+.ns-l .lgb{width:40px;height:40px}
+.ns-lt{flex:1;min-width:0;display:grid;line-height:1.25}
+.ns-lt b{font-size:14.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ns-lt small{font-size:12px;color:var(--on-v);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ns-l>.mi{width:18px;height:18px;color:var(--on-v)}
+.ns-l:active{scale:.97;border-radius:22px}
+.ns-l:active .lgb{scale:.88}
+.ns-l:focus-visible,.ns-x:focus-visible{outline:3px solid var(--n-a);outline-offset:2px}
+@media(max-width:600px){.nsheet{margin-bottom:max(16px,env(safe-area-inset-bottom))}}
 .pempty{color:var(--on-v);padding:24px 0 60px}
 
 /* ---- an opened post: like a page of a book ---- */
@@ -481,11 +524,13 @@ html.vw-lock,html.vw-lock body{overflow:hidden}
 
 /* hover only where a real pointer exists, so touch screens never get a stuck hover state */
 @media(hover:hover){
-.pc:hover{background:var(--s2);translate:0 -4px}
 .pc:hover .blob{rotate:28deg;scale:1.07}
 .pc:hover .bi,.pc:hover .bp{scale:1.07}
-.pc:hover .go,.nc:hover .go{background:var(--n-a);color:var(--n-on);translate:2px -2px;border-radius:18px}
-.art:hover::before{opacity:1}
+.nc:hover .lgb,.ns-l:hover .lgb{rotate:-8deg;scale:1.08;border-radius:14px}
+.nc:hover .nb{rotate:-12deg}
+.ns-l:hover{background:var(--s4)}
+.ns-x:hover{background:var(--s4)}
+.art:hover::before,.pc:hover .art::before{opacity:1}
 .nc:hover{background:var(--s2);translate:0 -2px}
 .nall:hover{color:var(--n-a)}
 .tk-x:hover{opacity:1;background:color-mix(in srgb,var(--on-ink) 16%,transparent)}

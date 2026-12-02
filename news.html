@@ -70,7 +70,13 @@ function renderList(){var l=live(),g=$("pgrid"),show;
  renderFilters(l);g.className="pgrid"+(filter==="notes"?" notes":"");g.setAttribute("data-n",filter==="blog"?show.length:0);g.innerHTML="";
  if(!show.length){g.innerHTML='<p class="pempty">'+(filter==="blog"?"No blog posts yet.":"No notes right now.")+'</p>';return}
  show.forEach(function(p,i){g.appendChild(filter==="notes"?WP.notice(p,i):WP.card(p,WP.appFor(p,apps),i))})}
-$("filt").addEventListener("click",function(e){var b=e.target.closest("button[data-f]");if(!b)return;filter=b.getAttribute("data-f");renderList()});
+/* the switch is liquid: a press squeezes the pill, a change stretches it across and lets it wobble back into shape */
+var seg=$("filt");
+seg.addEventListener("pointerdown",function(e){if(e.target.closest("button[data-f]"))seg.classList.add("press")});
+["pointerup","pointercancel","pointerleave"].forEach(function(t){seg.addEventListener(t,function(){seg.classList.remove("press")})});
+seg.addEventListener("click",function(e){var b=e.target.closest("button[data-f]"),f,k;if(!b)return;f=b.getAttribute("data-f");
+ if(f!==filter){k=seg.classList.contains("liq-a")?"liq-b":"liq-a";seg.classList.remove("liq-a");seg.classList.remove("liq-b");seg.classList.add(k)}
+ seg.classList.remove("press");filter=f;renderList()});
 function renderOne(id){var p=live().filter(function(x){return x.id===id})[0],w=one.firstElementChild;
  if(!p){w.innerHTML='<div class="pdt"><div class="top"><a class="rb" href="news.html" aria-label="Back to all posts">'+WP.mi("back")+'</a></div><p class="empty">'+(posts.length?"Not found. It may have expired.":"…")+'</p></div>';return}
  w.innerHTML=WP.detail(p,WP.appFor(p,apps),{back:"news.html",backLabel:"Back to all posts"});WP.harden(w);
