@@ -1,30 +1,26 @@
-# Wishy compose v1.0
-# Fill this in, commit it to main, and the site does the rest. The file then resets itself.
-# Lines starting with # are ignored. Leave a field empty to skip it.
-#
-# type:     blog | notification | post     (post = short update, like a tweet)
-# title:    needed for a blog, optional for the others
-# pin:      yes keeps it at the top
-# expires:  a number of days, a date like 2026-12-31, or never.
-#           Empty = notifications vanish after 14 days, everything else stays.
-# link:     optional button link (and button: its label)
-# images:   one image link per line, each starting with "- ". Images are never copied.
-# delete:   post numbers to remove, like  delete: #3, #5
-# edit:     a post number to change. Only the fields you fill in are changed.
-# The text goes under the --- line. Markdown works: **bold**, *italic*, [link](https://...),
-# ## heading, - list, > quote, ![picture](https://...)
-
-type: post
-title:
+type: blog
+title: Wishi Files now has a Material 3 Expressive look
 pin: no
 expires:
-link:
-button:
+link: https://wishissue.github.io/wishy-apps/#/app/wishifiles
+button: See Wishi Files
 images:
--
--
+- https://raw.githubusercontent.com/wishissue/wishifiles/main/images/wishifiles1.svg
 delete:
 edit:
 
 ---
+**Wishi Files** now has a brand-new **Material 3 Expressive** look, and it's out now.
+
+## What's new
+
+- A friendlier, more expressive interface with warm tonal surfaces, rounded shapes and bolder, calmer type
+- Follows your light or dark theme automatically
+- Smoother, springier motion that respects reduced-motion settings
+- Same tiny size, same promise: no ads, no accounts, no cloud
+
+## Get it
+
+Update Wishi Files to the latest version, or grab it from the app page. If you spot anything that looks off, tell me on Discord and I'll fix it.
+--
 
