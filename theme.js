@@ -1,11 +1,12 @@
 /* Shared theme for every page (index.html, donate.html, ...).
-   Load it in <head> without defer so the saved theme is applied before first paint.
+   Load it in <head> without defer so the theme is applied before first paint.
 
-   The choice is kept in localStorage ("wishissue-theme") and, as a backup, in window.name,
-   which survives page-to-page navigation in the same tab even where localStorage is
-   per-file (some browsers when the site is opened straight from disk).
-   Pages stay in step: other open tabs update through the "storage" event, and a page
-   restored with the Back button re-reads the theme on "pageshow". */
+   The theme FOLLOWS THE VISITOR'S DEVICE (prefers-color-scheme) and updates live when the
+   device switches between light and dark (manual, sunset schedule, etc.).
+   The toggle button is only a temporary override for the current tab: it is kept in
+   window.name so it carries across pages of this site, and it is dropped the moment the
+   device changes theme or the tab is closed. Nothing is stored permanently, so a returning
+   visitor always gets what their device is set to. */
 (function () {
   var KEY = 'wishissue-theme', NAME_RE = /(?:^|;)wishissue-theme=(light|dark)(?:;|$)/;
   var root = document.documentElement;
@@ -14,19 +15,19 @@
   function valid(t) { return t === 'light' || t === 'dark' ? t : null; }
 
   function readSaved() {
-    var t = null;
-    try { t = valid(localStorage.getItem(KEY)); } catch (e) { /* storage blocked */ }
-    if (!t) { var m = NAME_RE.exec(window.name || ''); if (m) t = m[1]; }
-    return t;
+    var m = NAME_RE.exec(window.name || '');
+    return m ? m[1] : null;
   }
 
   function writeSaved(t) {
-    try { localStorage.setItem(KEY, t); } catch (e) { /* storage blocked */ }
     try {
       var rest = (window.name || '').replace(NAME_RE, ';').replace(/^;+|;+$/g, '');
-      window.name = (rest ? rest + ';' : '') + KEY + '=' + t;
+      window.name = (rest ? rest + ';' : '') + (t ? KEY + '=' + t : '');
     } catch (e) { /* ignore */ }
   }
+
+  /* forget any theme saved by earlier versions of this script */
+  try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
 
   function current() { return root.dataset.theme || (mq.matches ? 'dark' : 'light'); }
 
@@ -57,7 +58,6 @@
   var saved = readSaved();
   if (saved) root.dataset.theme = saved;
   root.className = 'js';
-  if (saved) writeSaved(saved); /* copy into both stores so the next page finds it either way */
 
   /* 2. once the page exists: wire every toggle */
   function init() {
@@ -74,9 +74,11 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   /* 3. keep every page in step */
-  window.addEventListener('storage', function (e) { if (e.key === KEY) apply(e.newValue, true); });
   window.addEventListener('pageshow', function () { apply(readSaved(), false); });
-  if (mq.addEventListener) mq.addEventListener('change', syncToggles);
+  /* the device changed theme: drop any manual override and follow the device again */
+  function onDeviceChange() { writeSaved(null); apply(null, true); }
+  if (mq.addEventListener) mq.addEventListener('change', onDeviceChange);
+  else if (mq.addListener) mq.addListener(onDeviceChange);
 
-  window.wishTheme = { get: current, set: function (t) { writeSaved(t); apply(t, true); } };
+  window.wishTheme = { get: current, set: function (t) { writeSaved(valid(t)); apply(t, true); } };
 })();
