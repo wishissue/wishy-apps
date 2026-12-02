@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T10:12:36.431Z",
+  "generated": "2026-12-02T15:47:10.030Z",
   "schema": 2,
   "site": "2.5",
   "apps": [
@@ -279,7 +279,7 @@
       "name": "Telewish",
       "tagline": "Peer-to-peer chat with end-to-end encryption, right in your browser.",
       "about": "Telewish is a free, open-source peer-to-peer chat app with end-to-end AES-256 encryption. No servers, no accounts just direct WebRTC messaging.",
-      "platform": "Android",
+      "platform": "Web",
       "beta": false,
       "iconUrl": "https://raw.githubusercontent.com/wishissue/telewish/main/telewish.svg",
       "shots": [
@@ -304,32 +304,23 @@
           "alt": "Listen together with lyrics"
         }
       ],
-      "downloads": [
-        {
-          "name": "telewish.apk",
-          "url": "https://github.com/wishissue/telewish/releases/download/v1/telewish.apk",
-          "size": 2114142,
-          "os": "Android",
-          "rank": 2,
-          "hint": ""
-        }
-      ],
+      "downloads": [],
       "primary": {
-        "href": "https://github.com/wishissue/telewish/releases/download/v1/telewish.apk",
-        "label": "Get",
-        "long": "Download for Android",
-        "external": false
+        "href": "https://wishissue.github.io/telewish/",
+        "label": "Open",
+        "long": "Open app",
+        "external": true
       },
       "forced": false,
-      "web": "https://wishissue.github.io/telewish/",
-      "version": "v1",
-      "updated": "2026-10-03T08:18:03Z",
-      "size": 2114142,
+      "web": "",
+      "version": "",
+      "updated": "2026-12-01T11:08:45Z",
+      "size": 0,
       "license": "GPL-3.0",
       "repoUrl": "https://github.com/wishissue/telewish",
       "releasesUrl": "https://github.com/wishissue/telewish/releases",
       "issuesUrl": "https://github.com/wishissue/telewish/issues",
-      "androidApk": true
+      "androidApk": false
     },
     {
       "slug": "wishifiles",
@@ -339,41 +330,28 @@
       "platform": "Android",
       "beta": false,
       "iconUrl": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/wishifiles1.svg",
-      "shots": [
-        {
-          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/store/banner-2-send-anything.png",
-          "alt": "Send it over: the transfer screen with its QR code, the web page it serves, and received files"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/store/banner-3-install-safely.png",
-          "alt": "Install safely: the list of app files, compatibility checks, blocked installs and success"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/store/banner-4-truly-yours.png",
-          "alt": "Truly yours: the theme picker, the home screen in other themes, and privacy settings"
-        }
-      ],
+      "shots": [],
       "downloads": [
         {
-          "name": "WishiFiles-1.4.0.apk",
-          "url": "https://github.com/wishissue/wishifiles/releases/download/v1.4%2C0/WishiFiles-1.4.0.apk",
-          "size": 193513,
+          "name": "WishiFiles-1.5.0-build4.apk",
+          "url": "https://github.com/wishissue/wishifiles/releases/download/v1.5.0.4/WishiFiles-1.5.0-build4.apk",
+          "size": 214385,
           "os": "Android",
           "rank": 2,
           "hint": ""
         }
       ],
       "primary": {
-        "href": "https://github.com/wishissue/wishifiles/releases/download/v1.4%2C0/WishiFiles-1.4.0.apk",
+        "href": "https://github.com/wishissue/wishifiles/releases/download/v1.5.0.4/WishiFiles-1.5.0-build4.apk",
         "label": "Get",
         "long": "Download for Android",
         "external": false
       },
       "forced": false,
       "web": "",
-      "version": "v1.4,0",
-      "updated": "2026-10-30T05:40:41Z",
-      "size": 193513,
+      "version": "v1.5.0.4",
+      "updated": "2026-12-02T06:57:42Z",
+      "size": 214385,
       "license": "GPL-3.0",
       "repoUrl": "https://github.com/wishissue/wishifiles",
       "releasesUrl": "https://github.com/wishissue/wishifiles/releases",

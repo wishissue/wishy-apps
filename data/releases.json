@@ -134,16 +134,22 @@
       }
     ],
     "wishwa": [],
-    "telewish": [
-      {
-        "tag": "v1",
-        "title": "v1",
-        "url": "https://github.com/wishissue/telewish/releases/tag/v1",
-        "date": "2026-10-03T08:18:03Z",
-        "body": "this is just a webwrapper of the og file still can be used like a app"
-      }
-    ],
+    "telewish": [],
     "wishifiles": [
+      {
+        "tag": "v1.5.0.4",
+        "title": "Wishi Files v1.5.0.4",
+        "url": "https://github.com/wishissue/wishifiles/releases/tag/v1.5.0.4",
+        "date": "2026-12-02T06:57:42Z",
+        "body": "**Full Changelog**: https://github.com/wishissue/wishifiles/compare/v1.5.0.1...v1.5.0.4"
+      },
+      {
+        "tag": "v1.5.0.1",
+        "title": "Wishi Files v1.5.0.1",
+        "url": "https://github.com/wishissue/wishifiles/releases/tag/v1.5.0.1",
+        "date": "2026-12-02T06:47:21Z",
+        "body": "**Full Changelog**: https://github.com/wishissue/wishifiles/compare/v1...v1.5.0.1"
+      },
       {
         "tag": "v1.4,0",
         "title": "better ui and ux",

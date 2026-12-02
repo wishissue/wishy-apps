@@ -23,6 +23,24 @@
 &lt;div class=&quot;pics n1&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/wishissue/wishifiles/main/images/wishifiles1.svg&quot; alt=&quot;Wishi Files now has a Material 3 Expressive look 1&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/div&gt;&lt;p&gt;&lt;a href=&quot;https://wishissue.github.io/wishy-apps/#/app/wishifiles&quot;&gt;See Wishi Files&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
+    <title>Wishi Files v1.5.0.4</title>
+    <link href="https://github.com/wishissue/wishifiles/releases/tag/v1.5.0.4"/>
+    <id>https://github.com/wishissue/wishifiles/releases/tag/v1.5.0.4</id>
+    <published>2026-12-02T06:57:42.000Z</published>
+    <updated>2026-12-02T06:57:42.000Z</updated>
+    <category term="release"/>
+    <content type="text">**Full Changelog**: https://github.com/wishissue/wishifiles/compare/v1.5.0.1...v1.5.0.4</content>
+  </entry>
+  <entry>
+    <title>Wishi Files v1.5.0.1</title>
+    <link href="https://github.com/wishissue/wishifiles/releases/tag/v1.5.0.1"/>
+    <id>https://github.com/wishissue/wishifiles/releases/tag/v1.5.0.1</id>
+    <published>2026-12-02T06:47:21.000Z</published>
+    <updated>2026-12-02T06:47:21.000Z</updated>
+    <category term="release"/>
+    <content type="text">**Full Changelog**: https://github.com/wishissue/wishifiles/compare/v1...v1.5.0.1</content>
+  </entry>
+  <entry>
     <title>I&#39;m looking for an artist to design a new logo for WishyClip</title>
     <link href="https://wishissue.github.io/wishy-apps/#/post/3"/>
     <id>https://wishissue.github.io/wishy-apps/#/post/3</id>
@@ -290,15 +308,6 @@ Wishy Browser 4.0 is here with a lighter browser engine, improved privacy contro
 ### Important
 
 Wishy Browser now uses Android System WebView instead of bundling GeckoView. This reduces bundled components, but extensions like uBlock Origin are no longer included, and some ads may still appear.</content>
-  </entry>
-  <entry>
-    <title>Telewish v1</title>
-    <link href="https://github.com/wishissue/telewish/releases/tag/v1"/>
-    <id>https://github.com/wishissue/telewish/releases/tag/v1</id>
-    <published>2026-10-03T08:18:03.000Z</published>
-    <updated>2026-10-03T08:18:03.000Z</updated>
-    <category term="release"/>
-    <content type="text">this is just a webwrapper of the og file still can be used like a app</content>
   </entry>
   <entry>
     <title>WishTube v1</title>
