@@ -313,7 +313,7 @@
     function done() {
       $('live').textContent = 'Link copied';
       var sb = $('link-share');
-      if (sb) { var tip = sb.getAttribute('data-tip'); sb.setAttribute('data-tip', 'Link copied'); sb.classList.add('done'); setTimeout(function () { sb.classList.remove('done'); sb.setAttribute('data-tip', tip); }, 2200); }
+      if (sb) { sb.classList.add('done'); sb.setAttribute('data-tip', 'Link copied'); setTimeout(function () { sb.classList.remove('done'); sb.setAttribute('data-tip', 'Share'); }, 2200); }
       burstFrom(origin, 20, true);
     }
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(data.url).then(done, function () {});
@@ -341,7 +341,7 @@
     renderSupporters();
 
     $('kofi-link').addEventListener('click', function (e) { burst(e.clientX, e.clientY, 18, true); buzz(10); });
-    $('heart').addEventListener('click', function () { var h = $('heart'); h.classList.remove('beat'); void h.offsetWidth; h.classList.add('beat'); burstFrom(h, 16, true); buzz([10, 30, 10]); });
+    if ($('heart')) $('heart').addEventListener('click', function () { var h = $('heart'); h.classList.remove('beat'); void h.offsetWidth; h.classList.add('beat'); burstFrom(h, 16, true); buzz([10, 30, 10]); });
     $('link-share').addEventListener('click', function () { sharePage($('link-share')); });
 
     opener.addEventListener('click', openSheet);
@@ -352,21 +352,7 @@
     $('addr').addEventListener('focus', selectAddr);
   }
 
-  /* ---------- Theme toggle (remembered, shared with the home page) ---------- */
-  function initTheme() {
-    var tog = $('tog'), r = document.documentElement, mq = window.matchMedia('(prefers-color-scheme: dark)');
-    if (!tog) return;
-    function cur() { return r.dataset.theme || (mq.matches ? 'dark' : 'light'); }
-    function sync() { tog.setAttribute('aria-checked', cur() === 'dark'); }
-    sync();
-    if (mq.addEventListener) mq.addEventListener('change', sync);
-    tog.addEventListener('click', function () {
-      var next = cur() === 'dark' ? 'light' : 'dark';
-      function apply() { r.dataset.theme = next; sync(); }
-      try { localStorage.setItem('wishissue-theme', next); } catch (e) { /* private mode */ }
-      if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply); else apply();
-    });
-  }
+  /* Theme toggle: handled by theme.js, shared with every page. */
 
   /* ---------- Menu (same behaviour as the home page) ---------- */
   function initMenu() {
@@ -387,9 +373,7 @@
   function setHref(id, href) { var a = $(id); if (a && /^https?:\/\//i.test(href || '')) a.href = href; }
   function initFooter() {
     $('made').textContent = '\u00a9 ' + new Date().getFullYear() + ' Wishissue';
-    fetch('data/catalog.json').then(function (r) { return r.json(); }).then(function (c) {
-      $('fapps').innerHTML = (c.apps || []).map(function (a) { var l = document.createElement('a'); l.href = 'index.html#/app/' + encodeURIComponent(a.slug); l.textContent = a.name; return l.outerHTML; }).join('');
-    }).catch(function () { /* the footer list is optional */ });
+    loadApps().then(renderApps);
     var wm = document.querySelector('.wm');
     if (!wm || !window.matchMedia('(hover: hover)').matches || reduceMotion) return;
     wm.innerHTML = wm.textContent.split('').map(function (c) { return '<span>' + c + '</span>'; }).join('');
@@ -399,6 +383,46 @@
       if (e.clientY < b.top - 120 || e.clientY > b.bottom + 120) { ws.forEach(function (s) { s.style.transform = ''; }); return; }
       ws.forEach(function (s) { var r = s.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2)), k = Math.max(0, 1 - d / 160); s.style.transform = 'translateY(' + (-k * 26).toFixed(1) + 'px) scale(' + (1 + k * 0.18).toFixed(3) + ')'; });
     }, { passive: true });
+  }
+
+
+  /* ---------- Apps (footer list) ----------
+     Same data as the home page: data/catalog.json, then the copy the home page saved in this
+     browser, then site.json, then a built-in list, so the list is never empty. */
+  var APPS_FALLBACK = [
+    { slug: 'wishyclip', name: 'WishyClip', iconUrl: 'https://raw.githubusercontent.com/wishissue/WishyClip/main/images/icon.png' },
+    { slug: 'wishtube', name: 'WishTube', iconUrl: 'https://raw.githubusercontent.com/wishissue/wishtube/master/wishtube.svg' },
+    { slug: 'wishybrowser', name: 'WishyBrowser', iconUrl: 'https://raw.githubusercontent.com/wishissue/WishyBrowser/main/images/icon.svg' },
+    { slug: 'wishwa', name: 'Wishwa', iconUrl: 'https://raw.githubusercontent.com/wishissue/wishwa/main/wishwa.svg' },
+    { slug: 'telewish', name: 'Telewish', iconUrl: 'https://raw.githubusercontent.com/wishissue/telewish/main/telewish.svg' },
+    { slug: 'wishifiles', name: 'Wishi Files', iconUrl: 'https://raw.githubusercontent.com/wishissue/wishifiles/main/images/wishifiles1.svg' }
+  ];
+  function okList(a) { return Array.isArray(a) && a.length && a.every(function (x) { return x && x.slug && x.name; }); }
+  function loadApps() {
+    return fetch('data/catalog.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (c) { if (!okList(c && c.apps)) throw 0; return c.apps; })
+      .catch(function () {
+        try { var saved = JSON.parse(localStorage.getItem('wishy:catalog:v2')); if (okList(saved && saved.apps)) return saved.apps; } catch (e) { /* none saved */ }
+        return fetch('site.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (s) {
+          var hide = s.hide || [], ov = s.overrides || {};
+          var list = (s.order || s.include || []).filter(function (n) { return hide.indexOf(n) < 0; }).map(function (n) {
+            var known = APPS_FALLBACK.filter(function (a) { return a.slug === n.toLowerCase(); })[0] || {};
+            return { slug: n.toLowerCase(), name: (ov[n] && ov[n].name) || known.name || n, iconUrl: known.iconUrl || '' };
+          });
+          if (!okList(list)) throw 0;
+          return list;
+        });
+      })
+      .catch(function () { return APPS_FALLBACK; });
+  }
+  function appHref(a) { return 'index.html#/app/' + encodeURIComponent(a.slug); }
+  function renderApps(apps) {
+    var f = $('fapps');
+    if (f) {
+      f.textContent = '';
+      apps.forEach(function (a) { var l = document.createElement('a'); l.href = appHref(a); l.textContent = a.name; f.appendChild(l); });
+    }
   }
 
   /* ---------- Scroll reveal ---------- */
@@ -412,7 +436,6 @@
   }
 
   initShapes();
-  initTheme();
   initMenu();
   initFooter();
   initReveal();

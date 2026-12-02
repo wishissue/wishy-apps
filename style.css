@@ -1,15 +1,15 @@
 /* Wishissue: Material 3 Expressive. Tokens from Expressive Kit (MIT, github.com/dinoy-raj/material-3-expressive-skill):
    tonal surfaces, restrained accents, rounded shapes, spring motion. Shared by index.html and donate.html. */
 :root{
---bg:#F6F8FA;--s1:#F3F6FA;--s2:#EAF0F6;--s3:#E1E8F0;--s4:#D7E0EA;
+--bg:#FBF6EE;--s1:#F6EFE6;--s2:#F1E9DF;--s3:#EBE2D6;--s4:#E4DACD;
 --pri:#4A6B8F;--on-pri:#fff;--pri-c:#DFE9F3;--on-pri-c:#17334D;
 --sec:#2C6765;--on-sec:#fff;--sec-c:#BDEEEA;--on-sec-c:#00201F;
 --ter:#7A4E8F;--on-ter:#fff;--ter-c:#F3DAFF;--on-ter-c:#2E0A42;
 --hl:#FC9500;--on-hl:#2B1700;
---on:#1F1A16;--on-v:#5C6672;--ol:#7F8A96;--ok:#1B6D3B;--er:#BA1A1A;
---ink:#1F1A16;--on-ink:#F2F5F8;
+--on:#1F1A16;--on-v:#54463D;--ol:#85736A;--ok:#1B6D3B;--er:#BA1A1A;
+--ink:#1F1A16;--on-ink:#FBF6EE;
 --line:color-mix(in srgb,var(--on) 12%,transparent);
---shadow:rgba(18,32,50,.28);
+--shadow:rgba(31,26,22,.22);
 --r-badge:4px;--r-ctl:8px;--r-sm:12px;--r-btn:16px;--r-md:20px;--r-lg:28px;--r-hero:32px;--r-media:48px;--pill:999px;
 --fast:360ms cubic-bezier(.34,1.56,.64,1);
 --sp:430ms cubic-bezier(.34,1.4,.64,1);
@@ -20,8 +20,8 @@
 --fat:"Bagel Fat One","Plus Jakarta Sans",system-ui,sans-serif;
 --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Cpath d='M0 10Q7 2 14 10T28 10' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E");
 color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141110;--s1:#1B1E22;--s2:#232830;--s3:#2F3640;--s4:#3A434F;--pri:#97B9DA;--on-pri:#0E2436;--pri-c:#20364C;--on-pri-c:#C8DCEE;--sec:#97D1CE;--on-sec:#003736;--sec-c:#1D4E4C;--on-sec-c:#BDEEEA;--ter:#E3B6FB;--on-ter:#44235A;--ter-c:#5B3A6C;--on-ter-c:#F3DAFF;--hl:#FFB84D;--on-hl:#3A1F00;--on:#EEF1F5;--on-v:#A3ADB9;--ol:#8A96A3;--ok:#7FD9A3;--er:#FFB4AB;--ink:#EEF1F5;--on-ink:#141110;--shadow:rgba(0,0,0,.6);color-scheme:dark}}
-:root[data-theme=dark]{--bg:#141110;--s1:#1B1E22;--s2:#232830;--s3:#2F3640;--s4:#3A434F;--pri:#97B9DA;--on-pri:#0E2436;--pri-c:#20364C;--on-pri-c:#C8DCEE;--sec:#97D1CE;--on-sec:#003736;--sec-c:#1D4E4C;--on-sec-c:#BDEEEA;--ter:#E3B6FB;--on-ter:#44235A;--ter-c:#5B3A6C;--on-ter-c:#F3DAFF;--hl:#FFB84D;--on-hl:#3A1F00;--on:#EEF1F5;--on-v:#A3ADB9;--ol:#8A96A3;--ok:#7FD9A3;--er:#FFB4AB;--ink:#EEF1F5;--on-ink:#141110;--shadow:rgba(0,0,0,.6);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1A1210;--s1:#221815;--s2:#271D19;--s3:#322723;--s4:#3D312C;--pri:#97B9DA;--on-pri:#0E2436;--pri-c:#20364C;--on-pri-c:#C8DCEE;--sec:#97D1CE;--on-sec:#003736;--sec-c:#1D4E4C;--on-sec-c:#BDEEEA;--ter:#E3B6FB;--on-ter:#44235A;--ter-c:#5B3A6C;--on-ter-c:#F3DAFF;--hl:#FFB84D;--on-hl:#3A1F00;--on:#F0E1D9;--on-v:#D8C3B8;--ol:#A28E85;--ok:#7FD9A3;--er:#FFB4AB;--ink:#F0E1D9;--on-ink:#1A1210;--shadow:rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1A1210;--s1:#221815;--s2:#271D19;--s3:#322723;--s4:#3D312C;--pri:#97B9DA;--on-pri:#0E2436;--pri-c:#20364C;--on-pri-c:#C8DCEE;--sec:#97D1CE;--on-sec:#003736;--sec-c:#1D4E4C;--on-sec-c:#BDEEEA;--ter:#E3B6FB;--on-ter:#44235A;--ter-c:#5B3A6C;--on-ter-c:#F3DAFF;--hl:#FFB84D;--on-hl:#3A1F00;--on:#F0E1D9;--on-v:#D8C3B8;--ol:#A28E85;--ok:#7FD9A3;--er:#FFB4AB;--ink:#F0E1D9;--on-ink:#1A1210;--shadow:rgba(0,0,0,.6);color-scheme:dark}
 @supports (transition-timing-function:linear(0,1)){:root{--fast:360ms linear(0, 0.029, 0.1041, 0.2089, 0.33, 0.4562, 0.5794, 0.6934, 0.7945, 0.8803, 0.9503, 1.0046, 1.0444, 1.0713, 1.0872, 1.0941, 1.094, 1.0887, 1.0799, 1.069, 1.0572, 1.0453, 1.034, 1.0238, 1.015, 1.0076, 1.0018, 0.9974, 0.9943, 0.9923, 0.9913, 0.991, 0.9913, 0.992, 0.993, 0.994, 0.9952, 0.9963, 0.9973, 0.9982, 1);--sp:430ms linear(0, 0.02, 0.0713, 0.1429, 0.2265, 0.3152, 0.4044, 0.4905, 0.5712, 0.6449, 0.7108, 0.7688, 0.8189, 0.8614, 0.897, 0.9262, 0.9499, 0.9686, 0.9832, 0.9942, 1.0023, 1.0079, 1.0117, 1.0139, 1.015, 1.0151, 1.0147, 1.0138, 1.0127, 1.0114, 1.0101, 1.0087, 1.0074, 1.0062, 1.0051, 1.0042, 1.0033, 1.0026, 1.002, 1.0014, 1);--slow:600ms linear(0, 0.02, 0.0714, 0.1433, 0.2269, 0.3158, 0.4051, 0.4913, 0.572, 0.6457, 0.7116, 0.7696, 0.8196, 0.8621, 0.8976, 0.9267, 0.9503, 0.969, 0.9835, 0.9944, 1.0024, 1.0081, 1.0117, 1.0139, 1.015, 1.0151, 1.0147, 1.0138, 1.0127, 1.0114, 1.01, 1.0087, 1.0074, 1.0062, 1.0051, 1.0041, 1.0033, 1.0025, 1.0019, 1.0014, 1);--fx:230ms linear(0, 0.0227, 0.0783, 0.1523, 0.2348, 0.3192, 0.4012, 0.4783, 0.549, 0.6126, 0.6691, 0.7188, 0.762, 0.7994, 0.8314, 0.8587, 0.882, 0.9016, 0.9182, 0.9321, 0.9437, 0.9534, 0.9615, 0.9683, 0.9739, 0.9785, 0.9823, 0.9855, 0.9881, 0.9903, 0.992, 0.9935, 0.9947, 0.9957, 0.9965, 0.9971, 0.9976, 0.9981, 0.9984, 0.9987, 1)}}
 .t0{--a:var(--pri);--ao:var(--on-pri);--ac:var(--pri-c);--aco:var(--on-pri-c)}
 .t1{--a:var(--sec);--ao:var(--on-sec);--ac:var(--sec-c);--aco:var(--on-sec-c)}
@@ -597,3 +597,32 @@ dialog#dlg .opts .opt:nth-child(6),dialog#dlg .more a:nth-child(6){--n:6}
 @media(max-width:480px){.btn.sup{font-size:0;gap:0;padding:0 6px}}
 @media(max-width:350px){.logo{font-size:17px;gap:6px;padding:9px 8px 9px 8px}}
 @media(max-width:360px){.dc .acts{gap:8px}.dc .acts .icb{width:48px;height:48px}.dc .acts .btn.big{--bh:56px;font-size:15px}}
+
+/* ===== phones: no sideways scrolling, tighter hero ===== */
+/* The viewport itself never scrolls sideways. body keeps overflow-x:clip (so sticky/scroll still work);
+   html adds hidden as the guard for browsers without clip support (older iOS Safari / Android WebView). */
+html{overflow-x:hidden}
+body{max-width:100%}
+/* Safari can let rotating/drifting decor escape a rounded overflow:hidden box; paint containment stops it */
+.sband,.bc,.hero,.stage,footer{contain:paint}
+img,svg,video{max-width:100%}
+@media(max-width:600px){
+  .wrap{padding-inline:16px}
+  .hero{padding-inline:16px;gap:20px;min-height:auto;padding-top:96px}
+  .hero h1{font-size:clamp(42px,13vw,64px);margin-bottom:22px}
+  .hcopy .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .hcopy .cta .btn.big{--bh:58px;width:100%;min-width:0;padding:0 14px 0 8px;gap:8px;font-size:15px;justify-content:flex-start}
+  .hcopy .cta .btn.big .fb{width:34px;height:34px}
+  .hero .stage{flex:0 0 auto;height:clamp(64px,18vw,110px);margin-inline:-16px;padding:0}
+  .sband{border-radius:28px}
+  .sband .wrap{padding-inline:20px}
+  #apps{min-height:0;padding:40px 0 56px}
+  section{padding:40px 0}
+}
+
+/* ===== Expressive Kit pass: warm tonal surfaces, flat containment =====
+   Primary stays Wishissue blue; everything else follows the kit (see the brand notes in the repo README of material-3-expressive-skill). */
+/* containment by tone, not shadow: the nav and menu keep their blur but lose the drop shadow */
+header nav{box-shadow:none;background:color-mix(in srgb,var(--s1) 82%,transparent)}
+.drop{box-shadow:0 18px 40px -24px var(--shadow)}
+.tgl{box-shadow:none}
