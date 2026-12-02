@@ -504,9 +504,9 @@ function appsLite(){return apps.map(function(a){return{slug:a.slug,name:a.name,i
 function renderNote(list){WP.bar($("tick"),list)}
 /* show placeholders straight away when there are posts to come, so the area does not pop in late */
 function newsSkeleton(){var s=window.WISHY_POSTS,n=0;try{if(!s)s=JSON.parse(localStorage.getItem(POST_KEY))}catch(e){}
- n=((s&&s.posts)||[]).filter(function(p){return p&&p.type!=="notification"&&WP.live(p)}).length;if(!n)return;n=Math.min(n,6);
+ n=((s&&s.posts)||[]).filter(function(p){return p&&p.type==="blog"&&WP.live(p)}).length;if(!n)return;n=Math.min(n,3);
  $("news").hidden=false;$("posts").setAttribute("data-n",n);$("posts").innerHTML=WP.skeleton(n)}
-function renderPosts(){var list=posts.filter(WP.live),cards=list.filter(function(p){return p.type!=="notification"}),sec=$("news"),rail=$("posts"),al=appsLite(),shown=cards.slice(0,6);
+function renderPosts(){var list=posts.filter(WP.live),cards=list.filter(function(p){return p.type==="blog"}).sort(function(a,b){return Date.parse(b.created)-Date.parse(a.created)}),sec=$("news"),rail=$("posts"),al=appsLite(),shown=cards.slice(0,3); /* home shows only the 3 newest blogs; news.html lists everything */
  sec.hidden=!cards.length;
  ["fnews","mnews"].forEach(function(id){var l=$(id);if(l)l.hidden=!cards.length});
  rail.innerHTML="";
