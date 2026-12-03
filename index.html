@@ -42,7 +42,7 @@ main #home .hcopy .cta{margin:0;justify-content:flex-start;flex-wrap:wrap}
 /* shapes: a cluster behind the headline, sized in em. The wrapper handles position, drift and entrance; the svg spins and squishes like jelly */
 .hart{--amp:.45;position:absolute;inset:0;z-index:-1;pointer-events:none}
 .hart .sh{position:absolute;display:block;will-change:transform;animation:var(--fl,fl1) var(--ft,11s) ease-in-out calc(var(--sd,0s) * -14) infinite}
-.hart .sh svg{display:block;width:100%;height:100%;filter:drop-shadow(0 .05em .1em color-mix(in srgb,var(--on) 9%,transparent));animation:spin var(--sp,150s) linear infinite,squish var(--sq,7s) ease-in-out infinite}
+.hart .sh svg{display:block;width:100%;height:100%;animation:spin var(--sp,150s) linear infinite,squish var(--sq,7s) ease-in-out infinite}
 .hart path{fill:currentColor}
 .hart .a{width:3.7em;height:3.7em;left:1.55em;top:-.9em;color:var(--pri-c);--sd:.05s;--fl:fl1;--ft:21s;--sp:240s;--sq:13s}
 .hart .b{width:1.9em;height:1.9em;left:-.5em;top:-.7em;color:var(--sec-c);--sd:.2s;--fl:fl2;--ft:16s;--sp:160s;--sq:10s}
