@@ -1137,3 +1137,17 @@ header nav .nav-back .hrt .i{position:relative;width:22px;height:22px;transition
 header nav a.ib.nav-back:active{scale:.92}
 @media(hover:hover){header nav a.ib.nav-back:hover,header nav a.ib.nav-back:focus-visible{background:var(--pri);color:var(--on-pri);border-radius:36%}header nav .nav-back:hover .hrt>svg:first-child{rotate:40deg;scale:1.12}header nav .nav-back:hover .hrt .i{translate:-3px 0}}
 @media(prefers-reduced-motion:reduce){header nav,header nav *{transition:none!important}}
+
+/* phones: keep blocks and buttons centred */
+@media(max-width:699px){
+  .pgrid,.pgrid.notes{grid-template-columns:minmax(0,420px);justify-content:center}
+  .give{flex-direction:column;justify-content:center;text-align:center}
+  .give>*{max-width:100%}
+  .give h2,.give p,.give .ggoal{margin-left:auto;margin-right:auto}
+  .give .ggoal{width:100%;max-width:340px}
+  .give .acts{justify-content:center}
+}
+@media(max-width:480px){
+  header nav .btn.sm.sup{width:var(--bh);min-width:0;padding:0;gap:0;justify-content:center}
+  header nav .btn.sup .hrt{margin:0}
+}
