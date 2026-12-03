@@ -292,36 +292,15 @@
 
   /* ---------- the notice strip ---------- */
   function ticker(el, p, onDismiss) {
-    var parts = [[p.title, 'tk-t'], [p.excerpt && p.excerpt !== p.title ? p.excerpt : '', 'tk-e']].filter(function (x) { return x[0]; }),
-      block = '<span class="tk-b">' + parts.map(function (x) { return '<span class="' + x[1] + '">' + esc(x[0]) + '</span><i class="tk-d" aria-hidden="true"></i>'; }).join('') + '</span>',
-      plain = parts.map(function (x) { return x[0]; }).join('. '), main, track, raf = 0;
+    var title = p.title || p.excerpt || 'Notice';
     if (el._ro) { el._ro.disconnect(); el._ro = null; }
     el.className = 'tick' + (el._dockOf ? ' dock' + (el._on ? ' on' : '') : '');
     el.hidden = false;
     NOTES[p.id] = p;
-    el.innerHTML = '<span class="tk-cap l" aria-hidden="true">' + mi('bell') + '</span>' +
-      '<a class="tk-main" href="#/post/' + p.id + '" data-note="' + p.id + '" aria-haspopup="dialog" aria-label="Notice: ' + esc(plain) + '. Open"><div class="tk-track" aria-hidden="true"></div></a>' +
-      '<span class="tk-cap r"><button type="button" class="tk-x" aria-label="Dismiss notice" title="Dismiss">' + mi('close') + '</button></span>';
-    main = el.querySelector('.tk-main');
-    track = el.querySelector('.tk-track');
-    /* The message is repeated until one group is wider than the strip, then the group is doubled and slid left by exactly
-       one group, so the loop never shows a gap. The speed is fixed, so a long message simply takes longer to go round. */
-    function fit() {
-      var w, reps, g = '', i;
-      if (!main.clientWidth) return;
-      track.style.animation = 'none';
-      track.innerHTML = '<div class="tk-g">' + block + '</div>';
-      w = track.firstChild.offsetWidth || 1;
-      reps = Math.max(1, Math.ceil((main.clientWidth + 40) / w));
-      for (i = 0; i < reps; i++) g += block;
-      track.innerHTML = '<div class="tk-g">' + g + '</div><div class="tk-g">' + g + '</div>';
-      track.style.setProperty('--dur', Math.max(14, Math.round(w * reps / TICKER_SPEED)) + 's');
-      void track.offsetWidth;
-      track.style.animation = '';
-    }
-    function soon() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; fit(); }); }
-    if ('ResizeObserver' in window) { el._ro = new ResizeObserver(soon); el._ro.observe(main); } else { soon(); addEventListener('resize', soon); }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+    el.innerHTML = '<a class="tk-main" href="#/post/' + p.id + '" data-note="' + p.id + '" aria-haspopup="dialog" aria-label="Notice: ' + esc(title) + '. Open">' +
+      '<span class="tk-badge" aria-hidden="true"><svg class="fl" viewBox="-1.25 -1.25 2.5 2.5"><path d="M1.100 0.000L1.094 0.057L1.075 0.113L1.046 0.166L1.008 0.214L0.966 0.259L0.922 0.299L0.879 0.337L0.840 0.374L0.806 0.411L0.779 0.450L0.759 0.493L0.744 0.540L0.731 0.592L0.720 0.648L0.707 0.707L0.690 0.766L0.666 0.823L0.635 0.874L0.596 0.918L0.550 0.953L0.497 0.976L0.440 0.987L0.379 0.988L0.319 0.980L0.259 0.966L0.201 0.948L0.147 0.930L0.096 0.914L0.047 0.904L0.000 0.900L-0.047 0.904L-0.096 0.914L-0.147 0.930L-0.201 0.948L-0.259 0.966L-0.319 0.980L-0.379 0.988L-0.440 0.987L-0.497 0.976L-0.550 0.953L-0.596 0.918L-0.635 0.874L-0.666 0.823L-0.690 0.766L-0.707 0.707L-0.720 0.648L-0.731 0.592L-0.744 0.540L-0.759 0.493L-0.779 0.450L-0.806 0.411L-0.840 0.374L-0.879 0.337L-0.922 0.299L-0.966 0.259L-1.008 0.214L-1.046 0.166L-1.075 0.113L-1.094 0.057L-1.100 0.000L-1.094 -0.057L-1.075 -0.113L-1.046 -0.166L-1.008 -0.214L-0.966 -0.259L-0.922 -0.299L-0.879 -0.337L-0.840 -0.374L-0.806 -0.411L-0.779 -0.450L-0.759 -0.493L-0.744 -0.540L-0.731 -0.592L-0.720 -0.648L-0.707 -0.707L-0.690 -0.766L-0.666 -0.823L-0.635 -0.874L-0.596 -0.918L-0.550 -0.953L-0.497 -0.976L-0.440 -0.987L-0.379 -0.988L-0.319 -0.980L-0.259 -0.966L-0.201 -0.948L-0.147 -0.930L-0.096 -0.914L-0.047 -0.904L-0.000 -0.900L0.047 -0.904L0.096 -0.914L0.147 -0.930L0.201 -0.948L0.259 -0.966L0.319 -0.980L0.379 -0.988L0.440 -0.987L0.497 -0.976L0.550 -0.953L0.596 -0.918L0.635 -0.874L0.666 -0.823L0.690 -0.766L0.707 -0.707L0.720 -0.648L0.731 -0.592L0.744 -0.540L0.759 -0.493L0.779 -0.450L0.806 -0.411L0.840 -0.374L0.879 -0.337L0.922 -0.299L0.966 -0.259L1.008 -0.214L1.046 -0.166L1.075 -0.113L1.094 -0.057Z"/></svg>' + mi('bell') + '</span><span class="tk-t">' + esc(title) + '</span>' +
+      '<span class="tk-go" aria-hidden="true">' + mi('next') + '</span></a>' +
+      '<button type="button" class="tk-x" aria-label="Dismiss notice" title="Dismiss">' + mi('close') + '</button>';
     el.querySelector('.tk-x').onclick = function (e) { e.preventDefault(); e.stopPropagation(); if (onDismiss) onDismiss(p); };
   }
   var DIS_KEY = 'wishy:dismissed';
@@ -339,11 +318,12 @@
     d.setAttribute('aria-label', 'Notice');
     d.inert = true;
     document.body.appendChild(d);
+    var hero = document.querySelector('.hero') || el;
     function check(rect) { var on = !el.hidden && !d.hidden && rect.bottom < 0 && rect.height > 0; setDock(d, on, !on); }
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { var e = es[es.length - 1]; check(e.isIntersecting ? { bottom: 1, height: 1 } : e.boundingClientRect); }).observe(el);
+      new IntersectionObserver(function (es) { var e = es[es.length - 1]; check(e.isIntersecting ? { bottom: 1, height: 1 } : e.boundingClientRect); }).observe(hero);
     }
-    d._check = function () { check(el.getBoundingClientRect()); };
+    d._check = function () { check(hero.getBoundingClientRect()); };
     return d;
   }
   function setDock(d, on, instant) {
@@ -360,23 +340,7 @@
   function clear(el) { if (el._ro) { el._ro.disconnect(); el._ro = null; } el.hidden = true; el.innerHTML = ''; el.removeAttribute('data-pid'); }
   var DIS_KEY = 'wishy:dismissed';
   function dismissed() { try { return JSON.parse(localStorage.getItem(DIS_KEY)) || []; } catch (e) { return []; } }
-  function idle(el, list, again) {
-    if (el.getAttribute('data-pid') === 'idle' && !el.hidden) return;
-    if (el._ro) { el._ro.disconnect(); el._ro = null; }
-    el.setAttribute('data-pid', 'idle');
-    el.className = 'tick idle' + (again ? ' swapin' : '');
-    el.hidden = false;
-    el.innerHTML = '<span class="tk-cap l" aria-hidden="true">' + mi('bell') + '</span>' +
-      '<span class="tk-idle">You\u2019re all caught up</span>' +
-      '<span class="tk-cap r"><button type="button" class="tk-undo">Show again</button></span>';
-    el.querySelector('.tk-undo').onclick = function () {
-      var g = dismissed().filter(function (k) { return !list.some(function (x) { return x.type === 'notification' && k === x.id + ':' + x.updated; }); });
-      try { localStorage.setItem(DIS_KEY, JSON.stringify(g)); } catch (e) { /* storage unavailable: fine */ }
-      el.setAttribute('data-pid', '');
-      el.classList.add('leave');
-      setTimeout(function () { bar(el, list); }, reduced ? 0 : 200);
-    };
-  }
+  function idle(el) { clear(el); }
   function bar(el, list) {
     var gone = dismissed(), d = dockFor(el), p, id, again = el.classList.contains('leave');
     p = list.filter(function (x) { return x.type === 'notification' && gone.indexOf(x.id + ':' + x.updated) < 0; })[0];
