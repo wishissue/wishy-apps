@@ -1120,3 +1120,20 @@ header nav .btn.sup .hrt .i{width:20px;height:20px}
 header .drop{top:calc(100% + 12px);border:0;border-radius:28px;background:var(--s2);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 2px color-mix(in srgb,var(--shadow) 60%,transparent),0 4px 12px 4px color-mix(in srgb,var(--shadow) 30%,transparent)}
 @media(max-width:480px){header nav{height:70px;padding:0 10px 0 8px}header nav .btn.sup{--bh:52px;gap:0;padding:0 8px;font-size:0}header nav .logo{font-size:21px}header nav .tgl{width:66px;height:40px}header nav .tgl .th{width:30px;height:30px}header nav .tgl[aria-checked=true] .th{translate:26px 0}}
 @media(max-width:350px){header nav .logo{font-size:17px;gap:6px;padding:11px 8px}}
+
+/* top nav motion: only where it already changes size by itself (the 480px breakpoint folds the Support label and trims the island). Those steps now ease on the site's springs instead of jumping */
+header nav{transition:height var(--sp),padding var(--sp),box-shadow var(--fx)}
+header nav .logo{transition:background-color var(--fx),color var(--fx),font-size var(--sp),padding var(--sp),gap var(--sp),scale var(--fast),transform var(--fast)}
+header nav .tgl{transition:background-color var(--fx),box-shadow var(--fx),width var(--sp),height var(--sp)}
+header nav .tgl .th{transition:translate var(--liq-m),rotate var(--liq-s),scale var(--liq),fill var(--fx),width var(--sp),height var(--sp)}
+header nav .btn.sup{transition:background-color var(--fx),color var(--fx),height var(--sp),padding var(--sp),gap var(--sp),scale var(--fast)}
+header nav .lb{display:inline-block;overflow:hidden;white-space:nowrap;max-width:6em;transition:max-width var(--sp),opacity var(--fx)}
+@media(max-width:480px){header nav .btn.sup{font-size:17px;gap:0}header nav .lb{max-width:0;opacity:0}}
+
+/* top nav back arrow: same language as the Support button next to it: a filled Material button with the flower badge behind the icon */
+header nav a.ib.nav-back{width:56px;height:56px;border-radius:50%;background:var(--pri);color:var(--on-pri);transition:background-color var(--fx),color var(--fx),border-radius var(--sp),scale var(--fast)}
+header nav .nav-back .hrt{width:40px;height:40px}
+header nav .nav-back .hrt .i{position:relative;width:22px;height:22px;transition:translate var(--sp)}
+header nav a.ib.nav-back:active{scale:.92}
+@media(hover:hover){header nav a.ib.nav-back:hover,header nav a.ib.nav-back:focus-visible{background:var(--pri);color:var(--on-pri);border-radius:36%}header nav .nav-back:hover .hrt>svg:first-child{rotate:40deg;scale:1.12}header nav .nav-back:hover .hrt .i{translate:-3px 0}}
+@media(prefers-reduced-motion:reduce){header nav,header nav *{transition:none!important}}

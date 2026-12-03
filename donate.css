@@ -75,12 +75,6 @@ h2{font-size:clamp(28px,4.6vw,40px)}
 @media(max-width:420px){.dgrid{gap:18px;padding-top:92px}.dn-seg{padding:0 12px;font-size:14.5px}}
 footer{margin-top:clamp(96px,18svh,200px)}
 
-/* back button (header): a 44px tonal circle, same size as the other nav controls, that morphs to a squircle and nudges the arrow on hover */
-a.ib.nav-back{background:var(--pri-c);color:var(--on-pri-c);transition:border-radius var(--sp),background-color var(--fx),color var(--fx),transform var(--fast)}
-a.ib.nav-back .i{width:22px;height:22px;transition:translate var(--fast)}
-a.ib.nav-back:hover,a.ib.nav-back:focus-visible{background:color-mix(in srgb,var(--pri-c),var(--on-pri-c) 12%);color:var(--on-pri-c);border-radius:16px}
-a.ib.nav-back:hover .i,a.ib.nav-back:focus-visible .i{translate:-2px 0}
-a.ib.nav-back:active{transform:scale(.92)}
 
 /* crypto dialog: one calm centred card. Flat tones only, no gradients, no springs. */
 .sheet{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--on);overflow:hidden}
