@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T15:47:10.030Z",
+  "generated": "2026-12-04T14:05:46.028Z",
   "schema": 2,
   "site": "2.5",
   "apps": [
@@ -330,7 +330,36 @@
       "platform": "Android",
       "beta": false,
       "iconUrl": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/wishifiles1.svg",
-      "shots": [],
+      "shots": [
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/01-home.jpg",
+          "alt": ""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/02-files.jpg",
+          "alt": ""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/03-install-list.jpg",
+          "alt": ""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/04-install-details.jpg",
+          "alt": ""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/05-themes.jpg",
+          "alt": ""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/06-transfer.jpg",
+          "alt": ""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishifiles/main/images/wishifiles1.png",
+          "alt": ""
+        }
+      ],
       "downloads": [
         {
           "name": "WishiFiles-1.5.0-build4.apk",
