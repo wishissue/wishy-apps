@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T14:05:46.028Z",
+  "generated": "2026-12-05T12:37:08.414Z",
   "schema": 2,
   "site": "2.5",
   "apps": [
@@ -245,7 +245,7 @@
       "shots": [
         {
           "url": "https://raw.githubusercontent.com/wishissue/wishwa/main/screenshots/main-ui.webp",
-          "alt": "Wishwa main interface with the template gallery"
+          "alt": "Wishwa main interface"
         },
         {
           "url": "https://raw.githubusercontent.com/wishissue/wishwa/main/screenshots/effects-tab.webp",
@@ -266,7 +266,7 @@
       "forced": false,
       "web": "",
       "version": "",
-      "updated": "2026-12-01T07:54:29Z",
+      "updated": "2026-12-05T11:16:41Z",
       "size": 0,
       "license": "",
       "repoUrl": "https://github.com/wishissue/wishwa",
@@ -314,7 +314,7 @@
       "forced": false,
       "web": "",
       "version": "",
-      "updated": "2026-12-01T11:08:45Z",
+      "updated": "2026-12-05T11:40:34Z",
       "size": 0,
       "license": "GPL-3.0",
       "repoUrl": "https://github.com/wishissue/telewish",
