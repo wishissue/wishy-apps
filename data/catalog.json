@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T12:37:08.414Z",
+  "generated": "2026-12-06T11:44:15.940Z",
   "schema": 2,
   "site": "2.5",
   "apps": [
@@ -245,15 +245,15 @@
       "shots": [
         {
           "url": "https://raw.githubusercontent.com/wishissue/wishwa/main/screenshots/main-ui.webp",
-          "alt": "Wishwa main interface"
+          "alt": "Wishwa main interface: blue poster with a frosted glass card, a textured 3D sphere and a glass star"
         },
         {
           "url": "https://raw.githubusercontent.com/wishissue/wishwa/main/screenshots/effects-tab.webp",
-          "alt": "Effects studio with looks, glow and shadow stacks"
+          "alt": "Effects studio with built-in looks and an active neon, reflection and bloom stack"
         },
         {
-          "url": "https://raw.githubusercontent.com/wishissue/wishwa/main/screenshots/asset-search.webp",
-          "alt": "Asset search showing photos and icons with license credits"
+          "url": "https://raw.githubusercontent.com/wishissue/wishwa/main/screenshots/solids-3d.webp",
+          "alt": "Textured 3D cube selected, with rotation, proportion and texture controls"
         }
       ],
       "downloads": [],
@@ -266,7 +266,7 @@
       "forced": false,
       "web": "",
       "version": "",
-      "updated": "2026-12-05T11:16:41Z",
+      "updated": "2026-12-06T07:48:42Z",
       "size": 0,
       "license": "",
       "repoUrl": "https://github.com/wishissue/wishwa",
@@ -314,7 +314,7 @@
       "forced": false,
       "web": "",
       "version": "",
-      "updated": "2026-12-05T11:40:34Z",
+      "updated": "2026-12-06T06:26:38Z",
       "size": 0,
       "license": "GPL-3.0",
       "repoUrl": "https://github.com/wishissue/telewish",
