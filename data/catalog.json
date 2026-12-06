@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T11:44:15.940Z",
+  "generated": "2026-12-06T20:22:58.538Z",
   "schema": 2,
   "site": "2.5",
   "apps": [
@@ -314,7 +314,7 @@
       "forced": false,
       "web": "",
       "version": "",
-      "updated": "2026-12-06T06:26:38Z",
+      "updated": "2026-12-06T12:19:15Z",
       "size": 0,
       "license": "GPL-3.0",
       "repoUrl": "https://github.com/wishissue/telewish",
