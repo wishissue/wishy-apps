@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T15:14:37.500Z",
+  "generated": "2026-12-26T19:40:16.296Z",
   "schema": 2,
   "site": "2.5",
   "apps": [
@@ -13,31 +13,31 @@
       "iconUrl": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/icon.png",
       "shots": [
         {
-          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/brushes.png",
-          "alt": ""
-        },
-        {
-          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/editor.png",
-          "alt": ""
+          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/home.png",
+          "alt": "Project list"
         },
         {
           "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/editor2.png",
-          "alt": ""
+          "alt": "Editor with onion skin and the tool dock"
         },
         {
-          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/home.png",
-          "alt": ""
+          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/brushes.png",
+          "alt": "Brush picker"
         },
         {
           "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/projectsettings.png",
-          "alt": ""
-        },
-        {
-          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/settings.png",
-          "alt": ""
+          "alt": "New project screen"
         },
         {
           "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/text.png",
+          "alt": "Text editor"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/settings.png",
+          "alt": "Settings"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/WishyClip/main/images/editor.png",
           "alt": ""
         }
       ],
@@ -79,23 +79,23 @@
       "shots": [
         {
           "url": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/home.png",
-          "alt": ""
-        },
-        {
-          "url": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/resources.png",
-          "alt": ""
+          "alt": "Home"
         },
         {
           "url": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/serch.png",
-          "alt": ""
+          "alt": "Search"
         },
         {
           "url": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/video.png",
-          "alt": ""
+          "alt": "Video page"
         },
         {
           "url": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/videoplayer.png",
-          "alt": ""
+          "alt": "Player"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/wishtube/master/images/resources.png",
+          "alt": "Sources settings"
         }
       ],
       "downloads": [
@@ -282,7 +282,28 @@
       "platform": "Web",
       "beta": false,
       "iconUrl": "https://raw.githubusercontent.com/wishissue/telewish/main/telewish.svg",
-      "shots": [],
+      "shots": [
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/telewish/main/main.png",
+          "alt": "Telewish home screen"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/telewish/main/chats.png",
+          "alt": "A conversation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/telewish/main/qr.png",
+          "alt": "QR pairing"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/telewish/main/detecting.png",
+          "alt": "Detecting nearby devices"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wishissue/telewish/main/music.png",
+          "alt": "Listen together with lyrics"
+        }
+      ],
       "downloads": [],
       "primary": {
         "href": "https://wishissue.github.io/telewish/",
