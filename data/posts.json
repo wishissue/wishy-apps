@@ -20,21 +20,6 @@
       "excerpt": "A new look for Wishi Files is on the way. I'm rebuilding its interface to feel like a truly native Material 3 Expressive app: warm tonal surfaces, rounded shapes and bolder,…"
     },
     {
-      "id": 3,
-      "type": "notification",
-      "title": "I'm looking for an artist to design a new logo for WishyClip",
-      "body": "If you are an artist and are willing to give your art to the community, please contact me on Discord.",
-      "images": [],
-      "link": "https://discord.com/invite/B5scEa987Y",
-      "button": "Contact me on Discord",
-      "pinned": false,
-      "created": "2026-12-02T05:50:39.134Z",
-      "updated": "2026-12-02T05:50:39.134Z",
-      "expires": "2027-01-01T05:50:39.134Z",
-      "html": "<p>If you are an artist and are willing to give your art to the community, please contact me on Discord.</p>",
-      "excerpt": "If you are an artist and are willing to give your art to the community, please contact me on Discord."
-    },
-    {
       "id": 4,
       "type": "blog",
       "title": "Wishi Files now has a Material 3 Expressive look",
